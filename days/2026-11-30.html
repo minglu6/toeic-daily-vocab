@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日托业单词 · 11/30 ×30</title>
+<style>
+
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #F2EDE6;
+    --bg-card: #FFFcf8;
+    --accent: #3D7A5C;
+    --accent-soft: #E4EFE8;
+    --text-primary: #0f0e0e;
+    --text-body: #4a525a;
+    --text-muted: #8b949e;
+    --rule: #E6E0D6;
+    --dark: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FAF7F2;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  #sheet {
+    width: min(816px, 100%);
+    margin: 0 auto;
+    background: var(--bg-page);
+    padding: 0 0 40px;
+    min-height: 100vh;
+  }
+  .cover {
+    background: var(--dark);
+    color: #f5f2ec;
+    padding: 36px 44px 32px;
+  }
+  .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8b5a0;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #b8b2a8;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #7a8078;
+  }
+  .list { padding: 28px 44px 0; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(15,14,14,0.03);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .word {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .ipa {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .pos {
+    margin-left: 2px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding-top: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .meaning { color: var(--text-primary); font-weight: 500; }
+  .collos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-primary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+  .ex { margin-top: 2px; }
+  .ex en {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .ex zh {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .footer {
+    margin: 22px 44px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .kaodian {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .label.kaodian-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 0 18px;
+  }
+
+</style>
+<link rel="stylesheet" href="../assets/speak.css" />
+</head>
+<body>
+<div id="sheet">
+  <header class="cover">
+    <div class="tag">TOEIC · Daily Vocab</div>
+    <h1>今日托业单词</h1>
+    <p class="sub">商务高频 ×30 · 词义 / 词根 / 词源 / 考点 / 搭配 / 例句</p>
+    <div class="meta">
+      <span>2026.11.30</span>
+      <span>风</span>
+    </div>
+  </header>
+
+  <div class="list">
+    <div class="accent-bar"></div>
+    <article class="card">
+      <div class="head">
+        <span class="num">01</span>
+        <span class="word">elevator-pitch</span>
+        <span class="ipa">/ˈelɪveɪtər pɪtʃ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">电梯陈述；极短的自我或项目推介</div>
+        <div class="label">词根</div><div>elevator（电梯）+ pitch（推介、推销话术）→ 乘电梯那么短的时间内完成的推介</div>
+        <div class="label">词源</div><div>pitch 在推销语境中源自 19 世纪美国口语，指商贩的叫卖说辞；elevator pitch 约 20 世纪末起用于商务，比喻在乘电梯的短暂时间里说清楚要点</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">商务社交高频：give an elevator pitch（做电梯陈述）；prepare an elevator pitch（准备电梯陈述）；a 30-second elevator pitch（一段30秒的电梯陈述）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">give an elevator pitch（做电梯陈述）</span><span class="chip">a concise elevator pitch（简洁的电梯陈述）</span><span class="chip">refine your elevator pitch（打磨电梯陈述）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/abc0a4f38029a470.mp3">She delivered a clear elevator pitch to the investor on the way to the conference hall.</en>
+          <zh>她在前往会议厅的路上，向投资人做了一段清晰的电梯陈述。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">02</span>
+        <span class="word">follow-up-email</span>
+        <span class="ipa">/ˈfɑːloʊ ʌp ˌiːmeɪl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">跟进邮件；后续确认邮件</div>
+        <div class="label">词根</div><div>follow up（跟进）+ email（电子邮件）→ 会后或事后发出的补充、确认类邮件</div>
+        <div class="label">词源</div><div>follow up 源自动词短语 follow（跟随）+ up，表示继续追踪某事；与 email 组合后成为职场高频邮件类型</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">商务邮件高频：send a follow-up email（发送跟进邮件）；a follow-up email to the client（给客户的跟进邮件）；in my follow-up email（在我的跟进邮件中）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">send a follow-up email（发送跟进邮件）</span><span class="chip">a polite follow-up email（一封礼貌的跟进邮件）</span><span class="chip">await a follow-up email（等待跟进邮件）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/2f023efcda4f3bdc.mp3">Please send a follow-up email with the meeting recap and the revised schedule.</en>
+          <zh>请发一封跟进邮件，附上会议纪要和修订后的日程。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">03</span>
+        <span class="word">meeting-recap</span>
+        <span class="ipa">/ˈmiːtɪŋ ˈriːkæp/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">会议要点回顾；会议纪要摘要</div>
+        <div class="label">词根</div><div>meeting（会议）+ recap（概括、复述）→ 会后对讨论要点的简要回顾</div>
+        <div class="label">词源</div><div>recap 是 recapitulate 的缩略形式，来自拉丁语 recapitulare（逐条重述）；商务英语中 meeting recap 指会后发出的要点摘要</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会后沟通高频：share a meeting recap（分享会议要点回顾）；the meeting recap summarizes（会议回顾总结了）；attach the meeting recap（附上会议要点回顾）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">share a meeting recap（分享会议要点回顾）</span><span class="chip">a brief meeting recap（简短的会议回顾）</span><span class="chip">circulate the meeting recap（传阅会议要点回顾）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d173a99f51e4338c.mp3">The assistant circulated a meeting recap listing the action items and deadlines.</en>
+          <zh>助理传阅了一份会议要点回顾，列出了待办事项和截止日期。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">04</span>
+        <span class="word">information-session</span>
+        <span class="ipa">/ˌɪnfərˈmeɪʃn ˌseʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">说明会；信息介绍会</div>
+        <div class="label">词根</div><div>information（信息）+ session（一场、一节）→ 向听众介绍情况或政策的专场说明会</div>
+        <div class="label">词源</div><div>session 来自拉丁语 sessio（就座、开会）；information session 在招聘、招生和客户说明场合中广泛使用</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘/活动高频：attend an information session（参加说明会）；hold an information session（举办说明会）；an information session for applicants（面向申请人的说明会）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">attend an information session（参加说明会）</span><span class="chip">hold an information session（举办说明会）</span><span class="chip">a virtual information session（线上说明会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ea6ab074cb9f5ec1.mp3">All shortlisted candidates are invited to attend an information session next Tuesday.</en>
+          <zh>所有入围候选人均获邀参加下周二的说明会。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">05</span>
+        <span class="word">conference-agenda</span>
+        <span class="ipa">/ˈkɑːnfərəns əˌdʒendə/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">会议议程；大会日程</div>
+        <div class="label">词根</div><div>conference（会议、大会）+ agenda（议程）→ 大会各场次与时间安排的总日程</div>
+        <div class="label">词源</div><div>conference 来自拉丁语 conferre（聚在一起商讨）；agenda 来自拉丁语 agendum（应做之事），后固定指会议事项表</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议材料高频：the conference agenda is attached（会议议程已附上）；review the conference agenda（查阅大会日程）；a change to the conference agenda（大会议程的变更）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">review the conference agenda（查阅大会日程）</span><span class="chip">an updated conference agenda（更新后的大会议程）</span><span class="chip">publish the conference agenda（公布大会日程）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/1a8a228e5dc506f4.mp3">An updated conference agenda will be posted at the registration desk this afternoon.</en>
+          <zh>更新后的大会日程将于今天下午在报到处公布。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">06</span>
+        <span class="word">resignation</span>
+        <span class="ipa">/ˌrezɪɡˈneɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">辞职；辞呈</div>
+        <div class="label">词根</div><div>resign（辞职）+ -ation（名词后缀）→ 辞去职务的行为或书面通知</div>
+        <div class="label">词源</div><div>来自拉丁语 resignare（撤销封印、交回），由 re-（回）+ signare（盖章）构成；进入英语后引申为放弃职位</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR 高频：tender a resignation（递交辞呈）；a letter of resignation（辞职信）；accept a resignation（接受辞职）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">tender a resignation（递交辞呈）</span><span class="chip">a letter of resignation（辞职信）</span><span class="chip">accept a resignation（接受辞职）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/6aa2c4f9cdc3ff36.mp3">He submitted his letter of resignation two weeks before his last day in the office.</en>
+          <zh>他在最后工作日前两周提交了辞职信。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">07</span>
+        <span class="word">attendance-policy</span>
+        <span class="ipa">/əˈtendəns ˌpɑːləsi/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">出勤制度；考勤政策</div>
+        <div class="label">词根</div><div>attendance（出勤、出席）+ policy（政策、制度）→ 关于出勤、迟到与缺勤的公司规定</div>
+        <div class="label">词源</div><div>attendance 来自古法语 atendance，源于拉丁语 attendere（注意、到场）；policy 来自希腊语 politeia（政体、管理），后指组织的规章</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR 规章高频：comply with the attendance policy（遵守出勤制度）；a strict attendance policy（严格的考勤政策）；revise the attendance policy（修订出勤制度）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">comply with the attendance policy（遵守出勤制度）</span><span class="chip">a strict attendance policy（严格的考勤政策）</span><span class="chip">violate the attendance policy（违反出勤制度）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/4d83ea89c58ce2ff.mp3">The revised attendance policy requires employees to report unexpected absences before 9 a.m.</en>
+          <zh>修订后的出勤制度要求员工在上午9点前报告突发缺勤。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">08</span>
+        <span class="word">business-attire</span>
+        <span class="ipa">/ˈbɪznɪs əˌtaɪər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">商务正装；商务着装</div>
+        <div class="label">词根</div><div>business（商务的）+ attire（服装、装束）→ 商务场合要求的正式服装</div>
+        <div class="label">词源</div><div>attire 源自古法语 atirier（安排、装扮），进入英语后指衣着；business attire 是职场着装规范中的常用语</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">职场着装高频：wear business attire（穿商务正装）；business attire is required（须着商务正装）；a business attire dress code（商务正装着装规定）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">wear business attire（穿商务正装）</span><span class="chip">business attire is required（须着商务正装）</span><span class="chip">formal business attire（正式商务装）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e60a2c9e280468ca.mp3">Visitors are requested to wear business attire when touring the executive offices.</en>
+          <zh>参观行政办公区时，访客须穿着商务正装。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">09</span>
+        <span class="word">salary-negotiation</span>
+        <span class="ipa">/ˈsæləri nɪˌɡoʊʃiˈeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">薪资谈判；薪酬协商</div>
+        <div class="label">词根</div><div>salary（薪水）+ negotiation（谈判）→ 就薪酬待遇进行的协商</div>
+        <div class="label">词源</div><div>salary 来自拉丁语 salarium（原指发给士兵的盐钱）；negotiation 来自拉丁语 negotiatio（商业交易），后泛指协商过程</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘高频：enter salary negotiation（进入薪资谈判）；a successful salary negotiation（一次成功的薪资协商）；during the salary negotiation（在薪资谈判期间）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">enter salary negotiation（进入薪资谈判）</span><span class="chip">a salary negotiation meeting（薪资谈判会议）</span><span class="chip">reopen salary negotiation（重新启动薪资协商）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/07443369f19a7371.mp3">The candidate requested a salary negotiation after receiving the initial offer letter.</en>
+          <zh>该候选人在收到初步录用通知后，要求进行薪资谈判。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">10</span>
+        <span class="word">performance-bonus</span>
+        <span class="ipa">/pərˈfɔːrməns ˌboʊnəs/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">绩效奖金；业绩奖金</div>
+        <div class="label">词根</div><div>performance（业绩、表现）+ bonus（奖金）→ 根据工作表现发放的额外酬劳</div>
+        <div class="label">词源</div><div>bonus 来自拉丁语 bonus（好的），19 世纪起在英语中指额外给付的款项；与 performance 组合后特指与业绩挂钩的奖金</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬福利高频：receive a performance bonus（获得绩效奖金）；an annual performance bonus（年度绩效奖金）；qualify for a performance bonus（有资格获得绩效奖金）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">receive a performance bonus（获得绩效奖金）</span><span class="chip">an annual performance bonus（年度绩效奖金）</span><span class="chip">award a performance bonus（发放绩效奖金）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/12f1bcb0f39db91f.mp3">Staff who exceed their quarterly targets will receive a performance bonus in December.</en>
+          <zh>超额完成季度目标的员工将在12月获得绩效奖金。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="word">travel-expense</span>
+        <span class="ipa">/ˈtrævl ɪkˌspens/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">差旅费；出差费用</div>
+        <div class="label">词根</div><div>travel（差旅、出行）+ expense（费用）→ 因公务出行产生的费用</div>
+        <div class="label">词源</div><div>expense 来自拉丁语 expensa（花掉的钱），源于 expendere（支付、称出）；travel expense 是报销与财务管理中的标准科目</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">报销高频：submit travel expenses（提交差旅费报销）；reimburse travel expenses（报销差旅费）；a travel expense report（差旅费报销单）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">submit travel expenses（提交差旅费报销）</span><span class="chip">reimburse travel expenses（报销差旅费）</span><span class="chip">a travel expense claim（差旅费报销申请）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a7a7ddddf810b42e.mp3">Please attach all receipts when you submit your travel expense report.</en>
+          <zh>提交差旅费报销单时，请附上所有发票。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="word">commercial-invoice</span>
+        <span class="ipa">/kəˈmɜːrʃl ˈɪnvɔɪs/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">商业发票；货物发票</div>
+        <div class="label">词根</div><div>commercial（商业的）+ invoice（发票）→ 国际贸易或供货中列明货物与价款的正式发票</div>
+        <div class="label">词源</div><div>invoice 可能源自法语 envois（发送的货物）的复数形式；commercial invoice 是报关与结算中的核心单证</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">贸易单证高频：issue a commercial invoice（开具商业发票）；attach the commercial invoice（附上商业发票）；the commercial invoice lists（商业发票列明了）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">issue a commercial invoice（开具商业发票）</span><span class="chip">a commercial invoice for customs（用于报关的商业发票）</span><span class="chip">check the commercial invoice（核对商业发票）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/936b15d8ec782539.mp3">The shipping clerk attached the commercial invoice to the customs documents.</en>
+          <zh>货运文员把商业发票附在了报关文件上。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="word">standing-order</span>
+        <span class="ipa">/ˈstændɪŋ ˌɔːrdər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">定期自动付款指示；长期订单</div>
+        <div class="label">词根</div><div>standing（长期有效的）+ order（指示、订单）→ 事先设定、按固定周期自动执行的付款或订货安排</div>
+        <div class="label">词源</div><div>standing 在此表示“持续有效的”；order 可指银行付款指示或采购订单。英美商务中 standing order 既可指银行定期转账，也可指长期供货订单</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">金融/采购双义：set up a standing order（设置定期付款指示）；cancel a standing order（取消定期付款指示）；a standing order for supplies（物料的长期订单）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">set up a standing order（设置定期付款指示）</span><span class="chip">cancel a standing order（取消定期付款指示）</span><span class="chip">a monthly standing order（每月一次的定期付款）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/8366ec71ea9e58f2.mp3">The company set up a standing order to pay the office rent on the first of each month.</en>
+          <zh>公司设置了定期付款指示，于每月1日支付办公室租金。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">14</span>
+        <span class="word">budget-approval</span>
+        <span class="ipa">/ˈbʌdʒɪt əˌpruːvl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">预算审批；预算核准</div>
+        <div class="label">词根</div><div>budget（预算）+ approval（批准）→ 对预算方案的正式核准</div>
+        <div class="label">词源</div><div>budget 源自古法语 bougette（小袋子），原指装财政文件的皮袋；approval 来自拉丁语 approbare（赞成、认可）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务流程高频：await budget approval（等待预算审批）；obtain budget approval（获得预算核准）；subject to budget approval（须经预算审批）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">obtain budget approval（获得预算核准）</span><span class="chip">await budget approval（等待预算审批）</span><span class="chip">subject to budget approval（须经预算审批）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/8848e2df841275ca.mp3">The renovation cannot begin until we obtain budget approval from the finance committee.</en>
+          <zh>在获得财务委员会的预算核准之前，装修工程不能开工。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="word">collection-letter</span>
+        <span class="ipa">/kəˈlekʃn ˌletər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">催款函；催收信</div>
+        <div class="label">词根</div><div>collection（催收、收款）+ letter（信函）→ 向欠款方发出的书面催收通知</div>
+        <div class="label">词源</div><div>collection 来自拉丁语 collectio（聚集、收取）；在财务语境中指收回欠款。collection letter 是应收账款管理中的标准文书</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">应收账款高频：send a collection letter（发出催款函）；a final collection letter（最后催款函）；respond to a collection letter（回复催款函）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">send a collection letter（发出催款函）</span><span class="chip">a formal collection letter（正式催款函）</span><span class="chip">a final collection letter（最后催款函）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f2d05bb5863d24c8.mp3">Accounts receivable will send a collection letter if the invoice remains unpaid after 30 days.</en>
+          <zh>若发票在30天后仍未支付，应收账款部门将发出催款函。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">16</span>
+        <span class="word">seat-selection</span>
+        <span class="ipa">/ˈsiːt səˌlekʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">选座；座位选择</div>
+        <div class="label">词根</div><div>seat（座位）+ selection（选择）→ 预订或值机时选定机位或席位</div>
+        <div class="label">词源</div><div>selection 来自拉丁语 selectio（挑选），源于 seligere（选出）。航空与活动预订中 seat selection 常为可选项或付费服务</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">出行预订高频：complete seat selection（完成选座）；advance seat selection（提前选座）；seat selection is included（包含选座）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">complete seat selection（完成选座）</span><span class="chip">advance seat selection（提前选座）</span><span class="chip">a seat selection fee（选座费用）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7fb5e5939ac5511c.mp3">Advance seat selection is complimentary for passengers traveling in business class.</en>
+          <zh>商务舱旅客可免费提前选座。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">17</span>
+        <span class="word">damaged-baggage</span>
+        <span class="ipa">/ˈdæmɪdʒd ˈbæɡɪdʒ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">损坏行李；受损托运行李</div>
+        <div class="label">词根</div><div>damaged（受损的）+ baggage（行李）→ 运输过程中被损坏的托运行李</div>
+        <div class="label">词源</div><div>damage 来自拉丁语 damnum（损失）；baggage 源自古法语 bagage（行李、包袱）。航空服务中 damaged baggage 与 delayed / missing baggage 并列出现</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">航空索赔高频：report damaged baggage（申报损坏行李）；a damaged baggage claim（损坏行李索赔）；compensation for damaged baggage（损坏行李赔偿）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">report damaged baggage（申报损坏行李）</span><span class="chip">a damaged baggage claim（损坏行李索赔）</span><span class="chip">inspect damaged baggage（检查损坏行李）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/72b47fa0f960919a.mp3">Please report damaged baggage to the airline desk before leaving the arrivals hall.</en>
+          <zh>请在离开到达大厅之前，向航空公司柜台申报损坏行李。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">18</span>
+        <span class="word">group-booking</span>
+        <span class="ipa">/ɡruːp ˈbʊkɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">团体预订；团体订票或订房</div>
+        <div class="label">词根</div><div>group（团体）+ booking（预订）→ 为多人同时预订机票、客房或座位</div>
+        <div class="label">词源</div><div>booking 源自 book（登记入册），作名词后指预订行为；group booking 是酒店、航空和会展接待中的常用业务类型</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">差旅/会务高频：make a group booking（办理团体预订）；a group booking discount（团体预订折扣）；confirm the group booking（确认团体预订）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">make a group booking（办理团体预订）</span><span class="chip">a group booking discount（团体预订折扣）</span><span class="chip">cancel a group booking（取消团体预订）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/43c658f6f8cd8024.mp3">The travel agency made a group booking for 40 attendees at the conference hotel.</en>
+          <zh>旅行社为40名与会者在会议酒店办理了团体预订。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">19</span>
+        <span class="word">visa-on-arrival</span>
+        <span class="ipa">/ˈviːzə ɑːn əˈraɪvl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">落地签；抵达时办理的签证</div>
+        <div class="label">词根</div><div>visa（签证）+ on arrival（抵达时）→ 入境时在口岸办理、而非出发前预先获签的签证</div>
+        <div class="label">词源</div><div>visa 来自拉丁语 carta visa（已核验的文件）；on arrival 表示“抵达之时”。旅游与商旅英语中 visa on arrival 与 e-visa、pre-arranged visa 相对</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">出行证件高频：eligible for a visa on arrival（符合落地签条件）；apply for a visa on arrival（申请落地签）；visa on arrival is available（可办理落地签）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">eligible for a visa on arrival（符合落地签条件）</span><span class="chip">obtain a visa on arrival（取得落地签）</span><span class="chip">a visa-on-arrival fee（落地签费用）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/4f03bff87f9f6b02.mp3">Business travelers from several countries are eligible for a visa on arrival at this airport.</en>
+          <zh>若干国家的商务旅客可在该机场办理落地签。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">20</span>
+        <span class="word">hotel-voucher</span>
+        <span class="ipa">/hoʊˈtel ˌvuːtʃər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">酒店凭证；住宿券</div>
+        <div class="label">词根</div><div>hotel（酒店）+ voucher（凭证、票券）→ 用于入住指定酒店的预付或补偿凭证</div>
+        <div class="label">词源</div><div>voucher 源自古法语 voucher（传唤、证明），后指可兑换服务或款项的书面凭证；航空延误补偿和旅行社预付中常用 hotel voucher</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">差旅/补偿高频：issue a hotel voucher（开具酒店凭证）；present a hotel voucher（出示住宿券）；a complimentary hotel voucher（免费酒店凭证）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">issue a hotel voucher（开具酒店凭证）</span><span class="chip">present a hotel voucher at check-in（入住时出示住宿券）</span><span class="chip">a complimentary hotel voucher（免费酒店凭证）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/9d7ef05a299985db.mp3">Because of the cancelled flight, the airline issued a hotel voucher for an overnight stay.</en>
+          <zh>由于航班取消，航空公司开具了一张过夜住宿的酒店凭证。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">21</span>
+        <span class="word">service-desk</span>
+        <span class="ipa">/ˈsɜːrvɪs ˌdesk/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">服务台；信息技术服务台</div>
+        <div class="label">词根</div><div>service（服务）+ desk（柜台、服务台）→ 受理故障、请求与咨询的集中服务窗口</div>
+        <div class="label">词源</div><div>desk 在此指对外办理事务的柜台；service desk 在 IT 运维体系中成为标准用语，也用于酒店与办公楼的服务窗口</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公/IT 高频：contact the service desk（联系服务台）；open a ticket with the service desk（向服务台提交工单）；the service desk is available（服务台开放）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">contact the service desk（联系服务台）</span><span class="chip">the IT service desk（信息技术服务台）</span><span class="chip">submit a request to the service desk（向服务台提交请求）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/dc201ac53b105234.mp3">If your laptop will not connect to the network, please contact the IT service desk.</en>
+          <zh>如果笔记本电脑无法连接网络，请联系信息技术服务台。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">22</span>
+        <span class="word">scheduled-maintenance</span>
+        <span class="ipa">/ˈskedʒuːld ˈmeɪntənəns/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">计划内维护；定期检修</div>
+        <div class="label">词根</div><div>scheduled（预先安排的）+ maintenance（维护、保养）→ 事先通知并按计划进行的系统或设备检修</div>
+        <div class="label">词源</div><div>maintenance 来自法语 maintenir（保持），源于拉丁语 manu tenere（用手握住、维持）；scheduled 强调预先排入时间表，以区别于紧急抢修</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">通知/系统高频：during scheduled maintenance（在计划维护期间）；scheduled maintenance will occur（将进行计划内维护）；postpone scheduled maintenance（推迟计划检修）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">during scheduled maintenance（在计划维护期间）</span><span class="chip">announce scheduled maintenance（公布计划内维护）</span><span class="chip">complete scheduled maintenance（完成计划检修）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/97570f66fb0ff23b.mp3">The email server will be offline from 11 p.m. to 2 a.m. for scheduled maintenance.</en>
+          <zh>由于计划内维护，邮件服务器将在晚11点至凌晨2点暂停服务。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">23</span>
+        <span class="word">two-factor-authentication</span>
+        <span class="ipa">/ˌtuː ˈfæktər ɔːˌθentɪˈkeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">双重认证；双因素身份验证</div>
+        <div class="label">词根</div><div>two-factor（双因素）+ authentication（身份验证）→ 除密码外再增加第二种验证方式的登录保护</div>
+        <div class="label">词源</div><div>authentication 来自希腊语 authentikos（真实的、可靠的）；two-factor 指密码之外再加设备或生物特征等因素。职场信息安全通知中极为常见</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">信息安全高频：enable two-factor authentication（启用双重认证）；two-factor authentication is required（须使用双重认证）；set up two-factor authentication（设置双重认证）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">enable two-factor authentication（启用双重认证）</span><span class="chip">require two-factor authentication（要求使用双重认证）</span><span class="chip">set up two-factor authentication（设置双重认证）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/32b2e6769b54c693.mp3">All employees must enable two-factor authentication before accessing the payroll system.</en>
+          <zh>所有员工在访问薪资系统之前，必须启用双重认证。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">24</span>
+        <span class="word">system-outage</span>
+        <span class="ipa">/ˈsɪstəm ˌaʊtɪdʒ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">系统中断；系统宕机</div>
+        <div class="label">词根</div><div>system（系统）+ outage（中断、停运）→ 系统或服务暂停可用的故障或中断时段</div>
+        <div class="label">词源</div><div>outage 由 out 与名词后缀 -age 构成，原多用于电力中断（power outage），后扩展到网络与信息系统停运</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">运维通知高频：a system outage occurred（系统出现中断）；during the system outage（在系统中断期间）；recover from a system outage（从系统中断中恢复）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a system outage occurred（系统出现中断）</span><span class="chip">during the system outage（在系统中断期间）</span><span class="chip">report a system outage（报告系统中断）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f0a7147440aa045e.mp3">Customer orders could not be processed this morning because of a system outage.</en>
+          <zh>由于系统中断，今天上午无法处理客户订单。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">25</span>
+        <span class="word">water-cooler</span>
+        <span class="ipa">/ˈwɔːtər ˌkuːlər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">办公室饮水机；（引申）同事间的闲谈处</div>
+        <div class="label">词根</div><div>water（水）+ cooler（冷却器）→ 办公室提供饮用水的设备，也常借指同事非正式交谈的场所</div>
+        <div class="label">词源</div><div>cooler 指制冷装置；water cooler 20 世纪起成为办公场所标配。英语中 water-cooler talk 引申为工间闲聊、办公室传闻</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公场景/习语：water-cooler talk（饮水机旁的闲聊）；gather around the water cooler（聚在饮水机旁）；a water-cooler conversation（办公室闲谈）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">water-cooler talk（饮水机旁的闲聊）</span><span class="chip">around the water cooler（在饮水机旁）</span><span class="chip">a water-cooler conversation（办公室闲谈）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/79e22dc1df380222.mp3">News of the merger spread quickly through water-cooler talk on Monday morning.</en>
+          <zh>合并的消息在周一上午很快通过饮水机旁的闲聊传开了。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">26</span>
+        <span class="word">early-bird-discount</span>
+        <span class="ipa">/ˈɜːrli bɜːrd ˌdɪskaʊnt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">早鸟优惠；提前报名折扣</div>
+        <div class="label">词根</div><div>early bird（早起的人、捷足先登者）+ discount（折扣）→ 在截止日期前尽早预订或报名所享的优惠</div>
+        <div class="label">词源</div><div>early bird 来自谚语 The early bird catches the worm（早起的鸟儿有虫吃）；与 discount 组合后成为会议注册、机票和活动票务中的常见促销方式</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">促销/报名高频：qualify for an early-bird discount（享受早鸟优惠）；an early-bird discount ends（早鸟优惠截止）；offer an early-bird discount（提供早鸟折扣）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">qualify for an early-bird discount（享受早鸟优惠）</span><span class="chip">an early-bird discount deadline（早鸟优惠截止日期）</span><span class="chip">offer an early-bird discount（提供早鸟折扣）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/145cfc7cb423eb50.mp3">Register before May 15 to qualify for the early-bird discount on the conference fee.</en>
+          <zh>请在5月15日前报名，以享受会议费的早鸟优惠。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">27</span>
+        <span class="word">supply-chain</span>
+        <span class="ipa">/səˈplaɪ ˌtʃeɪn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">供应链</div>
+        <div class="label">词根</div><div>supply（供应）+ chain（链条）→ 从原料到成品交付客户的一整套供应环节</div>
+        <div class="label">词源</div><div>chain 在此为比喻，指相互衔接的环节；supply chain 自 20 世纪后期成为物流与运营管理的核心术语，托业阅读中极常见</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">物流/运营高频：a supply-chain disruption（供应链中断）；manage the supply chain（管理供应链）；supply-chain management（供应链管理）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a supply-chain disruption（供应链中断）</span><span class="chip">manage the supply chain（管理供应链）</span><span class="chip">supply-chain management（供应链管理）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e3671b759fce1ed2.mp3">A delay at the port has caused a supply-chain disruption for several product lines.</en>
+          <zh>港口延误已导致若干产品线出现供应链中断。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">28</span>
+        <span class="word">cooling-off-period</span>
+        <span class="ipa">/ˈkuːlɪŋ ɔːf ˌpɪriəd/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">冷静期；合同撤销宽限期</div>
+        <div class="label">词根</div><div>cooling off（冷静下来）+ period（一段时间）→ 签约后允许无理由撤销的法定期限或约定期间</div>
+        <div class="label">词源</div><div>cool off 原指情绪或温度降下来；法律与消费合同中 cooling-off period 指消费者或签约方在一定天数内可取消协议而不受处罚</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同/消费高频：during the cooling-off period（在冷静期内）；a 14-day cooling-off period（14天冷静期）；cancel during the cooling-off period（在冷静期内取消）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">during the cooling-off period（在冷静期内）</span><span class="chip">a 14-day cooling-off period（14天冷静期）</span><span class="chip">waive the cooling-off period（放弃冷静期）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/18bd0c73a613fdfc.mp3">Customers may cancel the service contract without penalty during the 14-day cooling-off period.</en>
+          <zh>客户可在14天冷静期内取消服务合同，且无需支付违约金。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">29</span>
+        <span class="word">product-brochure</span>
+        <span class="ipa">/ˈprɑːdʌkt broʊˌʃʊr/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">产品手册；产品宣传册</div>
+        <div class="label">词根</div><div>product（产品）+ brochure（小册子、宣传册）→ 介绍产品特点、规格与价格的宣传材料</div>
+        <div class="label">词源</div><div>brochure 来自法语 brocher（装订、钉上），原指装订成册的印刷品；商务英语中 product brochure 强调用于介绍产品的宣传册</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">营销材料高频：send a product brochure（寄送产品手册）；a product brochure is enclosed（随函附上产品手册）；update the product brochure（更新产品宣传册）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">send a product brochure（寄送产品手册）</span><span class="chip">an updated product brochure（更新后的产品宣传册）</span><span class="chip">download the product brochure（下载产品手册）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d562b8446f76d9a9.mp3">I have attached an updated product brochure with the new price list for your review.</en>
+          <zh>我已附上更新后的产品手册及新价目表，供您审阅。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">30</span>
+        <span class="word">liability-insurance</span>
+        <span class="ipa">/ˌlaɪəˈbɪləti ɪnˌʃʊrəns/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">责任保险；第三者责任险</div>
+        <div class="label">词根</div><div>liability（法律责任、赔偿责任）+ insurance（保险）→ 承保因对他人造成损害而须承担赔偿责任的保险</div>
+        <div class="label">词源</div><div>liability 来自拉丁语 ligare（捆绑），引申为法律上的义务与责任；insurance 来自法语 enseurance（保障）。商务合同与活动筹办中常要求提供 liability insurance 证明</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同/风险管理高频：carry liability insurance（投保责任保险）；proof of liability insurance（责任保险证明）；liability insurance coverage（责任保险保障范围）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">carry liability insurance（投保责任保险）</span><span class="chip">proof of liability insurance（责任保险证明）</span><span class="chip">liability insurance coverage（责任保险保障范围）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/06c46b9242daf0e4.mp3">All contractors must provide proof of liability insurance before work can begin on site.</en>
+          <zh>所有承包商必须在进场开工前提供责任保险证明。</zh>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    托业商务高频 · 每日 30 词 · Quiet Paper · 风
+  </footer>
+</div>
+<script src="../assets/speak.js" defer></script>
+</body>
+</html>
