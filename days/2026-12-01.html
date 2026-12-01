@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日托业单词 · 12/01 ×30</title>
+<style>
+
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #F2EDE6;
+    --bg-card: #FFFcf8;
+    --accent: #3D7A5C;
+    --accent-soft: #E4EFE8;
+    --text-primary: #0f0e0e;
+    --text-body: #4a525a;
+    --text-muted: #8b949e;
+    --rule: #E6E0D6;
+    --dark: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FAF7F2;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  #sheet {
+    width: min(816px, 100%);
+    margin: 0 auto;
+    background: var(--bg-page);
+    padding: 0 0 40px;
+    min-height: 100vh;
+  }
+  .cover {
+    background: var(--dark);
+    color: #f5f2ec;
+    padding: 36px 44px 32px;
+  }
+  .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8b5a0;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #b8b2a8;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #7a8078;
+  }
+  .list { padding: 28px 44px 0; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(15,14,14,0.03);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .word {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .ipa {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .pos {
+    margin-left: 2px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding-top: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .meaning { color: var(--text-primary); font-weight: 500; }
+  .collos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-primary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+  .ex { margin-top: 2px; }
+  .ex en {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .ex zh {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .footer {
+    margin: 22px 44px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .kaodian {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .label.kaodian-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 0 18px;
+  }
+
+</style>
+<link rel="stylesheet" href="../assets/speak.css" />
+</head>
+<body>
+<div id="sheet">
+  <header class="cover">
+    <div class="tag">TOEIC · Daily Vocab</div>
+    <h1>今日托业单词</h1>
+    <p class="sub">商务高频 ×30 · 词义 / 词根 / 词源 / 考点 / 搭配 / 例句</p>
+    <div class="meta">
+      <span>2026.12.01</span>
+      <span>风</span>
+    </div>
+  </header>
+
+  <div class="list">
+    <div class="accent-bar"></div>
+    <article class="card">
+      <div class="head">
+        <span class="num">01</span>
+        <span class="word">side-meeting</span>
+        <span class="ipa">/saɪd ˈmiːtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">会边小会；正式会议间隙或会外举行的小型磋商</div>
+        <div class="label">词根</div><div>side（旁边、非正式的）+ meeting（会议）→ 正式议程之外、在旁边召开的小会</div>
+        <div class="label">词源</div><div>side 源自古英语 sīde（侧面）；商务英语中 side meeting 指大型会议期间另开的小型磋商，用于协调立场或处理个别议题</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议安排高频：hold a side meeting（召开会边小会）；schedule a side meeting（安排会边磋商）；a side meeting with stakeholders（与利益相关方的会边小会）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hold a side meeting（召开会边小会）</span><span class="chip">a brief side meeting（简短的会边磋商）</span><span class="chip">arrange a side meeting（安排会边小会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f766a1b86d6a1df0.mp3">The director called a side meeting with the regional managers after the plenary session.</en>
+          <zh>全体会议结束后，总监与各区域经理召开了一次会边小会。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">02</span>
+        <span class="word">action-plan</span>
+        <span class="ipa">/ˈækʃn plæn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">行动计划；落实任务的具体步骤方案</div>
+        <div class="label">词根</div><div>action（行动）+ plan（计划）→ 把目标落实为可执行步骤的计划</div>
+        <div class="label">词源</div><div>action 来自拉丁语 actio（行动、做某事）；action plan 在项目管理与会后跟进中广泛使用，指列出任务、责任人和时限的落实方案</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会后落实高频：draft an action plan（起草行动计划）；implement an action plan（执行行动计划）；an action plan for the rollout（针对推出工作的行动计划）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">draft an action plan（起草行动计划）</span><span class="chip">implement an action plan（执行行动计划）</span><span class="chip">a detailed action plan（详细的行动计划）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/beed73d0bf73e0a0.mp3">The committee approved an action plan that assigns each task to a specific owner.</en>
+          <zh>委员会批准了一份行动计划，将每项任务指定给具体负责人。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">03</span>
+        <span class="word">seating-chart</span>
+        <span class="ipa">/ˈsiːtɪŋ tʃɑːrt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">座位图；席次安排表</div>
+        <div class="label">词根</div><div>seating（就座、席位安排）+ chart（图表）→ 标明谁坐在何处的示意图</div>
+        <div class="label">词源</div><div>seating 来自 seat（座位）；chart 来自拉丁语 charta（纸、地图）。商务宴会、董事会和大型会议常用 seating chart 安排席次</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">活动筹办高频：prepare a seating chart（准备座位图）；revise the seating chart（修订席次表）；according to the seating chart（按照座位图）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">prepare a seating chart（准备座位图）</span><span class="chip">revise the seating chart（修订席次表）</span><span class="chip">a formal seating chart（正式的席次安排表）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/451afd3bbaebc5c4.mp3">Please check the seating chart at the entrance before you enter the banquet hall.</en>
+          <zh>进入宴会厅前，请先在入口处查看座位图。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">04</span>
+        <span class="word">microphone</span>
+        <span class="ipa">/ˈmaɪkrəfoʊn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">麦克风；话筒</div>
+        <div class="label">词根</div><div>micro-（微小）+ -phone（声音）→ 把微小声音放大的装置</div>
+        <div class="label">词源</div><div>由希腊语 mikros（小）与 phōnē（声音）组合而成，19 世纪起用于指传声装置；会议、发布会和培训中为高频设备词</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议设备高频：speak into the microphone（对着麦克风讲话）；test the microphone（测试话筒）；pass the microphone（传递话筒）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">speak into the microphone（对着麦克风讲话）</span><span class="chip">test the microphone（测试话筒）</span><span class="chip">pass the microphone（传递话筒）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7a854ea3eb3ec14a.mp3">Please speak into the microphone so that participants in the back row can hear you.</en>
+          <zh>请对着麦克风讲话，以便后排与会者也能听清。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">05</span>
+        <span class="word">offsite-retreat</span>
+        <span class="ipa">/ˌɔːfsaɪt rɪˈtriːt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">场外静修会；外出集中研讨或团建活动</div>
+        <div class="label">词根</div><div>off-site（不在办公地点）+ retreat（静修、撤离日常环境）→ 离开办公室举行的集中研讨或团建</div>
+        <div class="label">词源</div><div>retreat 源自古法语 retraite（撤退、隐退），后引申为离开日常环境以思考或培训；商务英语中 offsite retreat 常指管理层外出闭门研讨</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">团队建设/战略会高频：hold an offsite retreat（举办场外静修会）；attend an offsite retreat（参加外出研讨）；a two-day offsite retreat（为期两天的场外静修会）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hold an offsite retreat（举办场外静修会）</span><span class="chip">attend an offsite retreat（参加外出研讨）</span><span class="chip">a leadership offsite retreat（管理层场外静修会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d0547661d83050b3.mp3">Senior managers will attend a two-day offsite retreat to finalize the annual strategy.</en>
+          <zh>高层管理人员将参加为期两天的场外静修会，以敲定年度战略。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">06</span>
+        <span class="word">workers-compensation</span>
+        <span class="ipa">/ˈwɜːrkərz ˌkɑːmpənˈseɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">工伤赔偿；工人补偿保险</div>
+        <div class="label">词根</div><div>workers（劳动者）+ compensation（赔偿、补偿）→ 对因工受伤或患病的雇员给予的法定补偿</div>
+        <div class="label">词源</div><div>compensation 来自拉丁语 compensare（抵消、补偿）；workers' compensation 为美国劳动法规中的核心制度，托业阅读中常以保险与索赔语境出现</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR/保险高频：file for workers' compensation（申请工伤赔偿）；workers' compensation insurance（工伤保险）；workers' compensation benefits（工伤赔偿待遇）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">file for workers' compensation（申请工伤赔偿）</span><span class="chip">workers' compensation insurance（工伤保险）</span><span class="chip">workers' compensation benefits（工伤赔偿待遇）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d598a1293389d572.mp3">Injured staff should file for workers&#x27; compensation as soon as the accident has been reported.</en>
+          <zh>受伤员工应在事故报告后尽快申请工伤赔偿。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">07</span>
+        <span class="word">telecommuting</span>
+        <span class="ipa">/ˌtelɪkəˈmjuːtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">远程办公；居家通勤式办公</div>
+        <div class="label">词根</div><div>tele-（远距离）+ commute（通勤）+ -ing → 不必前往办公室、通过通信手段完成工作</div>
+        <div class="label">词源</div><div>由 tele-（希腊语“远”）与 commute（通勤）组合，约 1970 年代起指借助电话或计算机在家办公；与 remote work、work from home 近义，托业中仍常见</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR/办公安排高频：allow telecommuting（允许远程办公）；a telecommuting policy（远程办公政策）；request telecommuting（申请远程办公）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">allow telecommuting（允许远程办公）</span><span class="chip">a telecommuting policy（远程办公政策）</span><span class="chip">request telecommuting（申请远程办公）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7a8c0b5e458810a7.mp3">The revised handbook allows telecommuting two days a week for eligible staff.</en>
+          <zh>修订后的员工手册允许符合条件的员工每周远程办公两天。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">08</span>
+        <span class="word">salary-band</span>
+        <span class="ipa">/ˈsæləri bænd/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">薪资带宽；薪酬等级区间</div>
+        <div class="label">词根</div><div>salary（薪资）+ band（区间、等级带）→ 某一职级对应的薪酬上下限范围</div>
+        <div class="label">词源</div><div>band 在人事薪酬管理中指划定的区间；salary band 为职级薪酬体系中的常用术语，用于招聘报价与内部调薪</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬管理高频：within the salary band（在薪资带宽范围内）；adjust the salary band（调整薪酬区间）；the salary band for this role（该职位的薪资带宽）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">within the salary band（在薪资带宽范围内）</span><span class="chip">adjust the salary band（调整薪酬区间）</span><span class="chip">a competitive salary band（有竞争力的薪资区间）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b5655b06fa2663ba.mp3">The offer must remain within the salary band approved for this job grade.</en>
+          <zh>录用薪酬必须保持在该职级已批准的薪资带宽之内。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">09</span>
+        <span class="word">second-interview</span>
+        <span class="ipa">/ˌsekənd ˈɪntərvjuː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">第二轮面试；复试</div>
+        <div class="label">词根</div><div>second（第二）+ interview（面试）→ 初试通过后进行的下一轮面试</div>
+        <div class="label">词源</div><div>interview 来自法语 entrevue（会面）；second interview 是招聘流程中的常见环节，通常由部门主管或更高层主持</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘流程高频：invite someone to a second interview（邀请某人参加复试）；schedule a second interview（安排第二轮面试）；advance to a second interview（进入复试）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">invite someone to a second interview（邀请参加复试）</span><span class="chip">schedule a second interview（安排第二轮面试）</span><span class="chip">a second interview with the director（与总监的复试）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/8a8d749be7afa0d7.mp3">Candidates who pass the screening will be invited to a second interview next week.</en>
+          <zh>通过筛选的候选人将获邀于下周参加第二轮面试。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">10</span>
+        <span class="word">letter-of-recommendation</span>
+        <span class="ipa">/ˌletər əv ˌrekəmenˈdeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">推荐信</div>
+        <div class="label">词根</div><div>letter（信函）+ of + recommendation（推荐）→ 为申请人出具的书面推荐</div>
+        <div class="label">词源</div><div>recommendation 来自拉丁语 recommendare（托付、推荐）；letter of recommendation 是求职、升学和内部调动中的正式证明文件</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">求职材料高频：provide a letter of recommendation（提供推荐信）；request a letter of recommendation（请人写推荐信）；a letter of recommendation from a supervisor（上司出具的推荐信）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">provide a letter of recommendation（提供推荐信）</span><span class="chip">request a letter of recommendation（请人写推荐信）</span><span class="chip">a strong letter of recommendation（一封有力的推荐信）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e872474e0e1f2562.mp3">Please submit two letters of recommendation along with your application form.</en>
+          <zh>请随申请表一并提交两封推荐信。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="word">cost-overrun</span>
+        <span class="ipa">/kɔːst ˈoʊvərrʌn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">成本超支；费用超出预算</div>
+        <div class="label">词根</div><div>cost（成本）+ overrun（超出、溢出）→ 实际支出超过预算或合同金额</div>
+        <div class="label">词源</div><div>overrun 由 over + run 构成，原指越过界限；cost overrun 是项目管理与工程合同中的高频词，指预算被突破</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">项目管理高频：avoid a cost overrun（避免成本超支）；a significant cost overrun（大幅成本超支）；report a cost overrun（报告费用超支）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">avoid a cost overrun（避免成本超支）</span><span class="chip">a significant cost overrun（大幅成本超支）</span><span class="chip">report a cost overrun（报告费用超支）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/35f34bd7b003b699.mp3">The contractor must explain the cost overrun before any additional funds are approved.</en>
+          <zh>承包商必须先说明成本超支的原因，额外资金才能获批。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="word">external-audit</span>
+        <span class="ipa">/ɪkˌstɜːrnl ˈɔːdɪt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">外部审计；外聘审计</div>
+        <div class="label">词根</div><div>external（外部的）+ audit（审计）→ 由独立第三方会计师事务所进行的审计</div>
+        <div class="label">词源</div><div>audit 来自拉丁语 audire（听），原指听取账目汇报；external audit 强调由公司以外的独立审计师执行，以增强报表可信度</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务合规高频：conduct an external audit（开展外部审计）；an annual external audit（年度外部审计）；the external audit report（外部审计报告）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">conduct an external audit（开展外部审计）</span><span class="chip">an annual external audit（年度外部审计）</span><span class="chip">the external audit report（外部审计报告）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f6242d5faeac591c.mp3">The board has appointed a new firm to conduct this year&#x27;s external audit.</en>
+          <zh>董事会已指定一家新事务所负责今年的外部审计。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="word">term-loan</span>
+        <span class="ipa">/tɜːrm loʊn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">定期贷款；有固定期限的贷款</div>
+        <div class="label">词根</div><div>term（期限）+ loan（贷款）→ 在约定期限内分期偿还的贷款</div>
+        <div class="label">词源</div><div>term 来自拉丁语 terminus（界限、期限）；term loan 是银行对企业发放的、有固定期限和还款计划的贷款，区别于循环信贷</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">公司融资高频：take out a term loan（申请定期贷款）；repay a term loan（偿还定期贷款）；a five-year term loan（一笔五年期定期贷款）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">take out a term loan（申请定期贷款）</span><span class="chip">repay a term loan（偿还定期贷款）</span><span class="chip">a five-year term loan（五年期定期贷款）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f9a0272f6bca68d8.mp3">The company took out a five-year term loan to upgrade its manufacturing equipment.</en>
+          <zh>该公司申请了一笔五年期定期贷款，用于升级生产设备。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">14</span>
+        <span class="word">payback-period</span>
+        <span class="ipa">/ˈpeɪbæk ˌpɪriəd/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">投资回收期；回本周期</div>
+        <div class="label">词根</div><div>payback（收回投入）+ period（时期）→ 收回初始投资所需的时间</div>
+        <div class="label">词源</div><div>payback 由 pay + back 构成，表示收回所付资金；payback period 是资本预算中的基础指标，用于评估项目多快能够回本</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">投资评估高频：calculate the payback period（计算投资回收期）；a short payback period（较短的回收期）；the payback period for the investment（该项投资的回收期）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">calculate the payback period（计算投资回收期）</span><span class="chip">a short payback period（较短的回收期）</span><span class="chip">estimate the payback period（估算投资回收期）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/5610697df94098cd.mp3">Management prefers projects with a payback period of less than three years.</en>
+          <zh>管理层更倾向投资回收期短于三年的项目。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="word">tax-exemption</span>
+        <span class="ipa">/tæks ɪɡˈzempʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">免税；税收豁免</div>
+        <div class="label">词根</div><div>tax（税）+ exemption（豁免、免除）→ 依法无须缴纳某项税款的资格或安排</div>
+        <div class="label">词源</div><div>exemption 来自拉丁语 eximere（取出、免除）；tax exemption 在托业中常见于非营利机构、出口或特定扣除项目的语境</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">税务高频：apply for a tax exemption（申请免税）；qualify for a tax exemption（符合免税资格）；a tax exemption certificate（免税证明）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">apply for a tax exemption（申请免税）</span><span class="chip">qualify for a tax exemption（符合免税资格）</span><span class="chip">a tax exemption certificate（免税证明）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/760d8659fe57d884.mp3">The nonprofit organization has applied for a tax exemption on its property.</en>
+          <zh>该非营利组织已为其房产申请免税。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">16</span>
+        <span class="word">fully-booked</span>
+        <span class="ipa">/ˌfʊli ˈbʊkt/</span>
+        <span class="pos">adj.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">订满的；已无空位或空房的</div>
+        <div class="label">词根</div><div>fully（完全地）+ booked（已被预订）→ 房间、航班或档期已全部订出</div>
+        <div class="label">词源</div><div>book 作“预订”解源自登记到预订簿；fully booked 是酒店、航空和诊所日程中的高频表达</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">差旅/预订高频：be fully booked（已订满）；the hotel is fully booked（酒店已客满）；a fully booked flight（已订满的航班）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">be fully booked（已订满）</span><span class="chip">the hotel is fully booked（酒店已客满）</span><span class="chip">a fully booked conference（已报满的会议）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0f332f48d67e9018.mp3">The airport hotel is fully booked on the night of the trade fair.</en>
+          <zh>交易会当晚，机场附近的酒店已经客满。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">17</span>
+        <span class="word">extra-legroom</span>
+        <span class="ipa">/ˌekstrə ˈleɡruːm/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">额外腿部空间；加宽腿部间距的座位</div>
+        <div class="label">词根</div><div>extra（额外的）+ legroom（腿部活动空间）→ 比普通座位更宽敞的腿部空间</div>
+        <div class="label">词源</div><div>legroom 由 leg + room（空间）构成，指座位前方可供伸腿的距离；航空公司常以 extra legroom 作为付费升舱卖点</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">航空差旅高频：request extra legroom（要求额外腿部空间）；an extra-legroom seat（加宽腿部空间的座位）；pay for extra legroom（付费升级腿部空间）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">request extra legroom（要求额外腿部空间）</span><span class="chip">an extra-legroom seat（加宽腿部空间的座位）</span><span class="chip">pay for extra legroom（付费升级腿部空间）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f43e37f58f67ecb2.mp3">He paid a surcharge for a seat with extra legroom on the long-haul flight.</en>
+          <zh>在这次长途航班上，他额外付费选择了有更大腿部空间的座位。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">18</span>
+        <span class="word">charter-flight</span>
+        <span class="ipa">/ˈtʃɑːrtər flaɪt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">包机；包租航班</div>
+        <div class="label">词根</div><div>charter（包租、租用）+ flight（航班）→ 为特定团体或客户专门包租的航班</div>
+        <div class="label">词源</div><div>charter 来自拉丁语 chartula（文件），后指包租契约；charter flight 在商务团建、紧急调度和旅游包团中常见</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">商务出行高频：arrange a charter flight（安排包机）；book a charter flight（预订包机）；a charter flight for the team（为团队安排的包机）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">arrange a charter flight（安排包机）</span><span class="chip">book a charter flight（预订包机）</span><span class="chip">a charter flight to the venue（飞往会场的包机）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/96a22a88284afcee.mp3">The company arranged a charter flight to take the sales team to the product launch.</en>
+          <zh>公司安排了包机，送销售团队前往产品发布会。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">19</span>
+        <span class="word">hotel-concierge</span>
+        <span class="ipa">/hoʊˈtel ˌkɑːnsiˈɛərʒ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">酒店礼宾；酒店礼宾员</div>
+        <div class="label">词根</div><div>hotel（酒店）+ concierge（礼宾、门房）→ 为客人安排出行、预订和本地服务的酒店职员</div>
+        <div class="label">词源</div><div>concierge 借自法语，原指公寓或大楼的门房；酒店业中 hotel concierge 负责票务、餐厅预订和本地咨询等礼宾服务</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店服务高频：ask the hotel concierge（询问酒店礼宾）；the hotel concierge can arrange（酒店礼宾可以安排）；contact the hotel concierge（联系酒店礼宾）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">ask the hotel concierge（询问酒店礼宾）</span><span class="chip">contact the hotel concierge（联系酒店礼宾）</span><span class="chip">the hotel concierge desk（酒店礼宾台）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/57dcceef6d1011c2.mp3">The hotel concierge booked a taxi and confirmed our restaurant reservation.</en>
+          <zh>酒店礼宾帮我们叫了出租车，并确认了餐厅预订。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">20</span>
+        <span class="word">one-way-rental</span>
+        <span class="ipa">/ˌwʌn weɪ ˈrentl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">单程租车；异地还车租赁</div>
+        <div class="label">词根</div><div>one-way（单程的）+ rental（租赁）→ 在一地取车、在另一地还车的租赁服务</div>
+        <div class="label">词源</div><div>rental 来自 rent（租用）；one-way rental 是租车行业术语，通常需支付异地还车费（drop-off fee）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">差旅租车高频：arrange a one-way rental（安排单程租车）；a one-way rental to the airport（还至机场的单程租车）；the one-way rental fee（单程租车或异地还车费用）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">arrange a one-way rental（安排单程租车）</span><span class="chip">a one-way rental to the airport（还至机场的单程租车）</span><span class="chip">the one-way rental fee（异地还车费用）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/18b46ee0c599197c.mp3">We reserved a one-way rental so that we could drop the car off at the airport.</en>
+          <zh>我们预订了单程租车，以便把车还到机场。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">21</span>
+        <span class="word">packing-slip</span>
+        <span class="ipa">/ˈpækɪŋ slɪp/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">装箱单；发货明细单</div>
+        <div class="label">词根</div><div>packing（包装、装箱）+ slip（单据、便条）→ 随货附上、列明箱内物品的单据</div>
+        <div class="label">词源</div><div>slip 在商务中常指一页短单据；packing slip 用于仓库发货与收货核对，通常不含价格或仅作内部对照</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">仓储物流高频：enclose a packing slip（随附装箱单）；check the packing slip（核对装箱单）；according to the packing slip（按照装箱单）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">enclose a packing slip（随附装箱单）</span><span class="chip">check the packing slip（核对装箱单）</span><span class="chip">according to the packing slip（按照装箱单）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e692c674b0f923b0.mp3">Please check the packing slip against the items before you sign for the delivery.</en>
+          <zh>签收货物前，请对照装箱单核对箱内物品。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">22</span>
+        <span class="word">shipping-label</span>
+        <span class="ipa">/ˈʃɪpɪŋ ˌleɪbl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">货运标签；物流面单</div>
+        <div class="label">词根</div><div>shipping（运输、发货）+ label（标签）→ 贴在包裹上、标明地址与运单信息的标签</div>
+        <div class="label">词源</div><div>label 来自古法语 label（条带、标签）；shipping label 是快递和仓储出库的必要标识，含收件地址、运单号和条码</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">发货操作高频：print a shipping label（打印货运标签）；attach a shipping label（贴上物流面单）；the shipping label must show（货运标签必须标明）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">print a shipping label（打印货运标签）</span><span class="chip">attach a shipping label（贴上物流面单）</span><span class="chip">a prepaid shipping label（预付费货运标签）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7401503718a23a81.mp3">Attach the shipping label to the top of the carton and keep a copy for your records.</en>
+          <zh>请将货运标签贴在纸箱顶部，并自行留存一份以备查。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">23</span>
+        <span class="word">hole-punch</span>
+        <span class="ipa">/hoʊl pʌntʃ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">打孔器；打孔机</div>
+        <div class="label">词根</div><div>hole（孔）+ punch（冲压、打孔）→ 在文件上打孔以便装订的办公工具</div>
+        <div class="label">词源</div><div>punch 作“打孔工具”解可追溯至打孔、冲压装置；hole punch 是办公室装订与档案管理中的常见文具</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公用品高频：use a hole punch（使用打孔器）；a three-hole punch（三孔打孔器）；borrow a hole punch（借用打孔器）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">use a hole punch（使用打孔器）</span><span class="chip">a three-hole punch（三孔打孔器）</span><span class="chip">borrow a hole punch（借用打孔器）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/67ba052be98e3dc6.mp3">The clerk used a hole punch to prepare the contracts for the binder.</en>
+          <zh>文员用打孔器给合同打孔，以便放入活页夹。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">24</span>
+        <span class="word">access-badge</span>
+        <span class="ipa">/ˈækses bædʒ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">门禁卡；通行证件</div>
+        <div class="label">词根</div><div>access（进入、权限）+ badge（徽章、证件）→ 用于验证身份并进入控制区域的证件或卡片</div>
+        <div class="label">词源</div><div>badge 源自古法语 bage（标志）；access badge 在写字楼、工厂和活动现场用于门禁与访客管理</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公安保高频：wear an access badge（佩戴门禁卡）；issue an access badge（发放通行证件）；a temporary access badge（临时门禁卡）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">wear an access badge（佩戴门禁卡）</span><span class="chip">issue an access badge（发放通行证件）</span><span class="chip">a temporary access badge（临时门禁卡）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/dca50966b7727f2a.mp3">Visitors must wear an access badge at all times while they are in the building.</en>
+          <zh>访客在大楼内必须全程佩戴门禁卡。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">25</span>
+        <span class="word">incident-report</span>
+        <span class="ipa">/ˈɪnsɪdənt rɪˌpɔːrt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">事件报告；事故报告</div>
+        <div class="label">词根</div><div>incident（事件、事故）+ report（报告）→ 对工作场所事故、异常或安全事件的书面记录</div>
+        <div class="label">词源</div><div>incident 来自拉丁语 incidere（发生）；incident report 是安全、HR 与设施管理中的标准文件，用于记录经过、处理与后续措施</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">安全管理高频：file an incident report（提交事件报告）；complete an incident report（填写事故报告）；review the incident report（审阅事件报告）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">file an incident report（提交事件报告）</span><span class="chip">complete an incident report（填写事故报告）</span><span class="chip">review the incident report（审阅事件报告）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/631fea1d282ec989.mp3">Any workplace injury must be documented in an incident report within 24 hours.</en>
+          <zh>任何工伤都必须在24小时内写入事件报告。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">26</span>
+        <span class="word">flash-sale</span>
+        <span class="ipa">/flæʃ seɪl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">闪购；限时特卖</div>
+        <div class="label">词根</div><div>flash（短暂的、一闪而过的）+ sale（促销、减价销售）→ 在极短时间内进行的促销活动</div>
+        <div class="label">词源</div><div>flash 表示转瞬即逝；flash sale 约 21 世纪初随电商兴起，指限时、限量的大幅折扣活动</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">营销促销高频：hold a flash sale（举办闪购）；during the flash sale（在闪购期间）；a 24-hour flash sale（为期24小时的限时特卖）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hold a flash sale（举办闪购）</span><span class="chip">during the flash sale（在闪购期间）</span><span class="chip">a 24-hour flash sale（24小时限时特卖）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/713e9ef790b7b7db.mp3">The retailer will hold a 24-hour flash sale on selected office furniture tomorrow.</en>
+          <zh>该零售商将于明天对部分办公家具举办为期24小时的闪购。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">27</span>
+        <span class="word">wholesale-price</span>
+        <span class="ipa">/ˈhoʊlseɪl praɪs/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">批发价</div>
+        <div class="label">词根</div><div>wholesale（批发、成批）+ price（价格）→ 面向经销商或大宗采购的价格，通常低于零售价</div>
+        <div class="label">词源</div><div>wholesale 源自主张“整批出售”（by the whole）的商业用语，与 retail 相对；wholesale price 是采购谈判和经销协议中的核心条款</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">采购/经销高频：offer a wholesale price（提供批发价）；at the wholesale price（以批发价）；the wholesale price list（批发价目表）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">offer a wholesale price（提供批发价）</span><span class="chip">at the wholesale price（以批发价）</span><span class="chip">the wholesale price list（批发价目表）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/71800606a370fd32.mp3">Distributors may purchase the new printers at the wholesale price listed in the catalog.</en>
+          <zh>经销商可按目录所列批发价采购这款新打印机。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">28</span>
+        <span class="word">product-placement</span>
+        <span class="ipa">/ˈprɑːdʌkt ˌpleɪsmənt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">植入式广告；产品植入</div>
+        <div class="label">词根</div><div>product（产品）+ placement（放置、安插）→ 把产品安插到影视、节目或活动场景中做宣传</div>
+        <div class="label">词源</div><div>placement 来自 place（放置）；product placement 是广告与品牌合作中的常用手法，通过场景露出而非硬广来提升认知</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">品牌营销高频：arrange product placement（安排产品植入）；a product placement deal（植入式广告协议）；product placement in a film（电影中的产品植入）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">arrange product placement（安排产品植入）</span><span class="chip">a product placement deal（植入式广告协议）</span><span class="chip">product placement in a film（电影中的产品植入）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0a390c49b74adb8b.mp3">The carmaker signed a product placement deal for its latest model in the upcoming series.</en>
+          <zh>这家汽车制造商为其最新车型签署了在即将播出的剧集中进行产品植入的协议。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">29</span>
+        <span class="word">flagship-product</span>
+        <span class="ipa">/ˈflæɡʃɪp ˌprɑːdʌkt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">旗舰产品；主打产品</div>
+        <div class="label">词根</div><div>flagship（旗舰、最具代表性的）+ product（产品）→ 最能代表品牌形象或贡献最大的主打产品</div>
+        <div class="label">词源</div><div>flagship 原指舰队司令所在的旗舰，后比喻企业最重要、最能代表实力的产品或门店</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">产品策略高频：launch a flagship product（推出旗舰产品）；our flagship product（我们的旗舰产品）；promote the flagship product（推广主打产品）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">launch a flagship product（推出旗舰产品）</span><span class="chip">our flagship product（我们的旗舰产品）</span><span class="chip">promote the flagship product（推广主打产品）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/45895df8ddd0e08b.mp3">Revenue from the flagship product still accounts for nearly half of annual sales.</en>
+          <zh>旗舰产品的收入仍约占全年销售额的一半。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">30</span>
+        <span class="word">right-of-first-refusal</span>
+        <span class="ipa">/ˌraɪt əv ˌfɜːrst rɪˈfjuːzl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">优先购买权；优先拒受权（在同等条件下优先成交的权利）</div>
+        <div class="label">词根</div><div>right（权利）+ of + first refusal（率先决定接受或拒绝）→ 在标的出售给第三方之前，权利人有权按同等条件优先承买</div>
+        <div class="label">词源</div><div>refusal 来自 refuse（拒绝）；right of first refusal（ROFR）是合同与股权、租赁、知识产权交易中的常见条款，赋予一方优先匹配交易的权利</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同条款高频：have a right of first refusal（享有优先购买权）；grant a right of first refusal（授予优先购买权）；exercise the right of first refusal（行使优先购买权）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">have a right of first refusal（享有优先购买权）</span><span class="chip">grant a right of first refusal（授予优先购买权）</span><span class="chip">exercise the right of first refusal（行使优先购买权）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/5ba4f956990769e4.mp3">The lease gives the current tenant a right of first refusal if the landlord decides to sell the property.</en>
+          <zh>租约规定，若房东决定出售该房产，现租户享有优先购买权。</zh>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    托业商务高频 · 每日 30 词 · Quiet Paper · 风
+  </footer>
+</div>
+<script src="../assets/speak.js" defer></script>
+</body>
+</html>
