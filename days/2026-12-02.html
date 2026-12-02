@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日托业单词 · 12/02 ×30</title>
+<style>
+
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #F2EDE6;
+    --bg-card: #FFFcf8;
+    --accent: #3D7A5C;
+    --accent-soft: #E4EFE8;
+    --text-primary: #0f0e0e;
+    --text-body: #4a525a;
+    --text-muted: #8b949e;
+    --rule: #E6E0D6;
+    --dark: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FAF7F2;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  #sheet {
+    width: min(816px, 100%);
+    margin: 0 auto;
+    background: var(--bg-page);
+    padding: 0 0 40px;
+    min-height: 100vh;
+  }
+  .cover {
+    background: var(--dark);
+    color: #f5f2ec;
+    padding: 36px 44px 32px;
+  }
+  .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8b5a0;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #b8b2a8;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #7a8078;
+  }
+  .list { padding: 28px 44px 0; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(15,14,14,0.03);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .word {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .ipa {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .pos {
+    margin-left: 2px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding-top: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .meaning { color: var(--text-primary); font-weight: 500; }
+  .collos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-primary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+  .ex { margin-top: 2px; }
+  .ex en {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .ex zh {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .footer {
+    margin: 22px 44px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .kaodian {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .label.kaodian-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 0 18px;
+  }
+
+</style>
+<link rel="stylesheet" href="../assets/speak.css" />
+</head>
+<body>
+<div id="sheet">
+  <header class="cover">
+    <div class="tag">TOEIC · Daily Vocab</div>
+    <h1>今日托业单词</h1>
+    <p class="sub">商务高频 ×30 · 词义 / 词根 / 词源 / 考点 / 搭配 / 例句</p>
+    <div class="meta">
+      <span>2026.12.02</span>
+      <span>风</span>
+    </div>
+  </header>
+
+  <div class="list">
+    <div class="accent-bar"></div>
+    <article class="card">
+      <div class="head">
+        <span class="num">01</span>
+        <span class="word">project-kickoff</span>
+        <span class="ipa">/ˈprɑːdʒekt ˈkɪkˌɔːf/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">项目启动会；项目正式开工时召开的首次工作会议</div>
+        <div class="label">词根</div><div>project（项目）+ kickoff（开球、开始）→ 为项目“开球”的启动会议</div>
+        <div class="label">词源</div><div>kickoff 源于美式足球的开球（kick off）；20世纪后进入商务英语，指项目或活动的正式启动会，用于对齐目标、分工与时间表</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">项目管理高频：hold a project kickoff（召开项目启动会）；attend the project kickoff（参加项目启动会）；a project kickoff with stakeholders（与利益相关方的项目启动会）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hold a project kickoff（召开项目启动会）</span><span class="chip">attend a project kickoff（参加项目启动会）</span><span class="chip">schedule a project kickoff（安排项目启动会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/8c3c11fd0c6b332b.mp3">The project manager scheduled a project kickoff for Monday morning to assign responsibilities.</en>
+          <zh>项目经理把项目启动会安排在周一上午，以便分配各项职责。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">02</span>
+        <span class="word">site-visit</span>
+        <span class="ipa">/saɪt ˈvɪzɪt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">实地考察；前往工地、工厂或客户现场查看情况</div>
+        <div class="label">词根</div><div>site（现场、地点）+ visit（访问）→ 到实际地点进行查看</div>
+        <div class="label">词源</div><div>site 来自拉丁语 situs（位置、地点）；商务与工程语境中 site visit 指到工厂、工地或门店做现场核查，常见于验收、选址与供应商评估</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">出差与验收高频：conduct a site visit（进行实地考察）；schedule a site visit（安排实地考察）；a site visit to the plant（前往工厂的实地考察）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">conduct a site visit（进行实地考察）</span><span class="chip">arrange a site visit（安排实地考察）</span><span class="chip">a follow-up site visit（后续实地回访）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/192dd2c8cfc35649.mp3">The quality inspector will conduct a site visit to the new warehouse next Thursday.</en>
+          <zh>质量检查员将于下周四对新建仓库进行实地考察。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">03</span>
+        <span class="word">factory-tour</span>
+        <span class="ipa">/ˈfæktəri tʊr/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">工厂参观；带领访客或客户参观生产车间的活动</div>
+        <div class="label">词根</div><div>factory（工厂）+ tour（参观、巡览）→ 在工厂内的参观行程</div>
+        <div class="label">词源</div><div>tour 来自古法语 tour（转一圈、巡回）；factory tour 在商务接待与采购考察中常用，指按路线参观生产线、了解工艺与产能</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">接待与采购高频：arrange a factory tour（安排工厂参观）；go on a factory tour（参加工厂参观）；a guided factory tour（有讲解的工厂参观）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">arrange a factory tour（安排工厂参观）</span><span class="chip">a guided factory tour（有讲解的工厂参观）</span><span class="chip">host a factory tour（接待工厂参观）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/c5b66a3124e21d6c.mp3">Our purchasing team went on a factory tour to review the supplier&#x27;s production line.</en>
+          <zh>我们的采购团队参加了工厂参观，以查看该供应商的生产线。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">04</span>
+        <span class="word">closed-door-meeting</span>
+        <span class="ipa">/ˌkloʊzd ˈdɔːr ˈmiːtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">闭门会议；仅限相关人员参加、不对外开放的会议</div>
+        <div class="label">词根</div><div>closed-door（闭门的、不公开的）+ meeting（会议）→ 关起门来开的会</div>
+        <div class="label">词源</div><div>closed-door 本义为“门关着的”，后引申为不向公众或无关人员开放；closed-door meeting 常见于董事会、劳资谈判或敏感人事讨论</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议保密高频：hold a closed-door meeting（召开闭门会议）；a closed-door meeting of the board（董事会闭门会议）；attend a closed-door meeting（出席闭门会议）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hold a closed-door meeting（召开闭门会议）</span><span class="chip">a closed-door board meeting（董事会闭门会议）</span><span class="chip">request a closed-door meeting（要求召开闭门会议）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7ed6d33d2cc7d0eb.mp3">The board held a closed-door meeting to discuss the proposed merger.</en>
+          <zh>董事会召开了闭门会议，讨论拟议中的并购。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">05</span>
+        <span class="word">minute-taker</span>
+        <span class="ipa">/ˈmɪnɪt ˌteɪkər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">会议记录人；负责撰写会议纪要的人</div>
+        <div class="label">词根</div><div>minute（会议纪要）+ taker（记录者）→ 做会议记录的人</div>
+        <div class="label">词源</div><div>minutes（会议记录）源自拉丁语 minuta（细节、摘记），指把议事要点记下；minute-taker 是商务会议中指定的记录角色，负责会后整理并分发纪要</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议流程高频：appoint a minute-taker（指定会议记录人）；serve as the minute-taker（担任会议记录人）；the minute-taker circulated the notes（记录人分发了纪要）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">appoint a minute-taker（指定会议记录人）</span><span class="chip">serve as minute-taker（担任会议记录人）</span><span class="chip">ask the minute-taker to circulate the notes（请记录人分发纪要）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/9cb3104877bba09d.mp3">Please appoint a minute-taker before the meeting starts so that the action items are recorded.</en>
+          <zh>请在会议开始前指定一名会议记录人，以便把待办事项记录下来。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">06</span>
+        <span class="word">clock-in</span>
+        <span class="ipa">/klɑːk ɪn/</span>
+        <span class="pos">v.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">上班打卡；用考勤钟或电子系统登记到岗时间</div>
+        <div class="label">词根</div><div>clock（时钟、打卡钟）+ in（进入）→ 登记进入工作的时间</div>
+        <div class="label">词源</div><div>clock in 随着工厂考勤钟（time clock）在19世纪末至20世纪普及而进入职场英语，后也用于电子考勤与门禁系统</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">考勤高频：clock in at 9 a.m.（上午9点打卡上班）；forget to clock in（忘记打卡）；clock in at the terminal（在考勤机上打卡）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">clock in on time（准时打卡上班）</span><span class="chip">forget to clock in（忘记打卡）</span><span class="chip">clock in at the terminal（在考勤终端打卡）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/83d8a29f7436275d.mp3">All warehouse staff must clock in at the terminal before starting their shift.</en>
+          <zh>所有仓库员工必须在开始轮班前到考勤终端打卡。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">07</span>
+        <span class="word">line-manager</span>
+        <span class="ipa">/laɪn ˈmænɪdʒər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">直属经理；直接管理某一团队或业务线、负责日常考核的上司</div>
+        <div class="label">词根</div><div>line（条线、业务线）+ manager（经理）→ 某一条业务线上的管理者</div>
+        <div class="label">词源</div><div>line 在组织管理中指指挥链条或业务条线（line of command）；line manager 相对于人事、财务等职能支持部门，强调对下属的直接管理与绩效责任</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR 高频：report to your line manager（向直属经理汇报）；notify your line manager（通知直属经理）；approval from a line manager（直属经理的批准）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">report to a line manager（向直属经理汇报）</span><span class="chip">notify your line manager（通知直属经理）</span><span class="chip">line-manager approval（直属经理批准）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/83c8a774e6b5f55e.mp3">Please submit the leave request to your line manager at least three days in advance.</en>
+          <zh>请至少提前三天将请假申请提交给直属经理。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">08</span>
+        <span class="word">casual-friday</span>
+        <span class="ipa">/ˈkæʒuəl ˈfraɪdeɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">便装星期五；允许员工在周五穿着较为休闲服装的规定或惯例</div>
+        <div class="label">词根</div><div>casual（休闲的、便装的）+ Friday（星期五）→ 周五可穿便装</div>
+        <div class="label">词源</div><div>Casual Friday 约于20世纪90年代在北美职场流行，作为对工作日正装要求的每周一次放松；许多公司将其写入着装规范</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">着装规范高频：observe Casual Friday（遵守便装星期五规定）；Casual Friday attire（便装星期五着装）；a Casual Friday policy（便装星期五政策）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">observe Casual Friday（遵守便装星期五规定）</span><span class="chip">Casual Friday attire（便装星期五着装）</span><span class="chip">a Casual Friday policy（便装星期五政策）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ea3431bc2b1473b5.mp3">The office has a Casual Friday policy, but client meetings still require formal attire.</en>
+          <zh>公司实行便装星期五政策，但客户会议仍需正装出席。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">09</span>
+        <span class="word">group-interview</span>
+        <span class="ipa">/ɡruːp ˈɪntərvjuː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">小组面试；多名应聘者同时参加、或面对多位面试官的面试形式</div>
+        <div class="label">词根</div><div>group（小组、一群）+ interview（面试）→ 以小组形式进行的面试</div>
+        <div class="label">词源</div><div>interview 来自法语 entrevue（会面）；group interview 在招聘中既可指多位候选人同场，也可指面试小组集体提问，用于观察协作与沟通</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘高频：attend a group interview（参加小组面试）；conduct a group interview（进行小组面试）；schedule a group interview（安排小组面试）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">attend a group interview（参加小组面试）</span><span class="chip">conduct a group interview（进行小组面试）</span><span class="chip">schedule a group interview（安排小组面试）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/1e2626e2cbeab1ca.mp3">The finalists have been invited to a group interview with the department supervisors on Friday.</en>
+          <zh>入围者已获邀于周五参加由部门主管主持的小组面试。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">10</span>
+        <span class="word">pay-scale</span>
+        <span class="ipa">/ˈpeɪ skeɪl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">薪级表；按职级或年资划分的薪酬等级标准</div>
+        <div class="label">词根</div><div>pay（薪酬）+ scale（等级、量表）→ 薪酬的等级表</div>
+        <div class="label">词源</div><div>scale 来自拉丁语 scala（梯子、阶梯），引申为等级；pay scale 是薪酬管理中把岗位与工资区间对应起来的等级体系，常见于招聘启事与劳资谈判</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬与招聘高频：according to the pay scale（按照薪级表）；revise the pay scale（修订薪级表）；a competitive pay scale（有竞争力的薪级表）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">according to the pay scale（按照薪级表）</span><span class="chip">revise the pay scale（修订薪级表）</span><span class="chip">a competitive pay scale（有竞争力的薪级表）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/df4d0f6cf2867fd6.mp3">Starting salaries are determined according to the company&#x27;s published pay scale.</en>
+          <zh>起薪按照公司公布的薪级表确定。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="word">net-30</span>
+        <span class="ipa">/net ˈθɜːrti/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">净30天；发票开具之日起30天内付清的付款条件</div>
+        <div class="label">词根</div><div>net（净额、净期限）+ 30（30天）→ 30天净付款期</div>
+        <div class="label">词源</div><div>net 在商业付款术语中表示“无折扣、到期应付的净额”；Net 30 是国际贸易与企业采购中极常见的账期约定，与 Net 15、Net 60 同类</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">账期与发票高频：payment terms of Net 30（净30天付款条件）；due Net 30 from the invoice date（自发票日起净30天到期）；offer Net 30 terms（提供净30天账期）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">Net 30 payment terms（净30天付款条件）</span><span class="chip">due Net 30（净30天到期）</span><span class="chip">offer Net 30 terms（提供净30天账期）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/8854a90cb3f1674e.mp3">The supplier has agreed to Net 30 payment terms for all orders placed this quarter.</en>
+          <zh>该供应商已同意对本季度所有订单采用净30天付款条件。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="word">unit-cost</span>
+        <span class="ipa">/ˈjuːnɪt kɔːst/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">单位成本；生产或采购每一单位产品所分摊的成本</div>
+        <div class="label">词根</div><div>unit（单位）+ cost（成本）→ 每一单位的成本</div>
+        <div class="label">词源</div><div>unit 来自拉丁语 unus（一）；unit cost 是成本会计与采购比价中的基本指标，用总成本除以产量或采购量得出单件成本</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">采购与财务高频：calculate the unit cost（计算单位成本）；reduce the unit cost（降低单位成本）；compare unit costs（比较单位成本）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">calculate the unit cost（计算单位成本）</span><span class="chip">reduce the unit cost（降低单位成本）</span><span class="chip">compare unit costs（比较单位成本）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/3e3cfd9fb76b88bf.mp3">Bulk purchasing helped the factory reduce the unit cost of each component.</en>
+          <zh>批量采购帮助工厂降低了每个零件的单位成本。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="word">official-receipt</span>
+        <span class="ipa">/əˈfɪʃl rɪˈsiːt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">正式收据；可作记账或报销凭证的正式收款单据</div>
+        <div class="label">词根</div><div>official（正式的、官方的）+ receipt（收据）→ 正式出具的收据</div>
+        <div class="label">词源</div><div>receipt 来自拉丁语 recepta（已收到的东西）；official receipt 在报销、报税与对账中用作正式入账凭证，以区别于临时回执或非正式收条</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">报销与财务高频：issue an official receipt（开具正式收据）；request an official receipt（索取正式收据）；keep the official receipt for reimbursement（保留正式收据以便报销）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">issue an official receipt（开具正式收据）</span><span class="chip">request an official receipt（索取正式收据）</span><span class="chip">an official receipt for reimbursement（用于报销的正式收据）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d0c4978739fa9e8a.mp3">Please issue an official receipt so that we can submit the expense for reimbursement.</en>
+          <zh>请开具正式收据，以便我们提交费用报销。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">14</span>
+        <span class="word">money-order</span>
+        <span class="ipa">/ˈmʌni ˌɔːrdər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">汇票；邮政或银行出具的、可兑现的定额支付凭证</div>
+        <div class="label">词根</div><div>money（款项）+ order（支付指令）→ 指示支付一定金额的凭证</div>
+        <div class="label">词源</div><div>money order 源于邮政与银行的汇兑业务，是一种预付的定额票据，收款人可凭单取款；在商务通知中常见于付款方式说明</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">付款方式高频：purchase a money order（购买汇票）；pay by money order（用汇票支付）；cash a money order（兑现汇票）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">purchase a money order（购买汇票）</span><span class="chip">pay by money order（用汇票支付）</span><span class="chip">cash a money order（兑现汇票）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d468f1ba192d3450.mp3">The registration fee may be paid by money order or certified check.</en>
+          <zh>注册费可用汇票或保付支票支付。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="word">tax-invoice</span>
+        <span class="ipa">/tæks ˈɪnvɔɪs/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">税务发票；载明税额、可用于进项抵扣或报税的正式发票</div>
+        <div class="label">词根</div><div>tax（税）+ invoice（发票）→ 标明税款的发票</div>
+        <div class="label">词源</div><div>invoice 可能源自法语 envois（发送的货物清单）；tax invoice 在增值税或销售税制度下是必须载明税号与税额的法定发票，区别于普通账单或形式发票</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务与采购高频：issue a tax invoice（开具税务发票）；request a tax invoice（索取税务发票）；attach the tax invoice（附上税务发票）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">issue a tax invoice（开具税务发票）</span><span class="chip">request a tax invoice（索取税务发票）</span><span class="chip">attach the tax invoice（附上税务发票）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/11d470c5c6fa352b.mp3">Vendors must attach a tax invoice to every payment request submitted to accounting.</en>
+          <zh>供应商向财务提交的每份付款申请都必须附上税务发票。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">16</span>
+        <span class="word">non-smoking-room</span>
+        <span class="ipa">/nɑːn ˈsmoʊkɪŋ ruːm/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">无烟客房；禁止吸烟的酒店房间</div>
+        <div class="label">词根</div><div>non-（非、不）+ smoking（吸烟的）+ room（房间）→ 不可吸烟的房间</div>
+        <div class="label">词源</div><div>non- 为拉丁否定前缀；随着公共场所禁烟规定推广，non-smoking room 成为酒店预订中的标准房型选项，与 smoking room 相对</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店预订高频：book a non-smoking room（预订无烟客房）；request a non-smoking room（要求无烟客房）；guarantee a non-smoking room（保证安排无烟客房）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">book a non-smoking room（预订无烟客房）</span><span class="chip">request a non-smoking room（要求无烟客房）</span><span class="chip">a non-smoking room on a high floor（高楼层的无烟客房）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/12b3aafbcd59de7f.mp3">She requested a non-smoking room when she booked the hotel for the conference.</en>
+          <zh>她为参加会议预订酒店时，要求安排一间无烟客房。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">17</span>
+        <span class="word">nothing-to-declare</span>
+        <span class="ipa">/ˈnʌθɪŋ tə dɪˈkler/</span>
+        <span class="pos">phr.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">无可申报；海关通道中表示没有应税或限制物品需要申报</div>
+        <div class="label">词根</div><div>nothing（无）+ to declare（申报）→ 没有需要申报的物品</div>
+        <div class="label">词源</div><div>declare 来自拉丁语 declarare（表明、宣布）；海关把旅客通道分为 Goods to declare 与 Nothing to declare，后者供无可申报物品的旅客快速通关</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">海关与出行高频：have nothing to declare（没有需申报的物品）；the Nothing to Declare channel（无申报通道）；proceed to Nothing to Declare（前往无申报通道）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">have nothing to declare（没有需申报的物品）</span><span class="chip">the Nothing to Declare channel（无申报通道）</span><span class="chip">proceed to Nothing to Declare（前往无申报通道）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a1d5c3f2d0bacc6a.mp3">Passengers with nothing to declare should proceed through the green channel.</en>
+          <zh>没有物品需要申报的旅客应走绿色通道。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">18</span>
+        <span class="word">bag-drop</span>
+        <span class="ipa">/bæɡ drɑːp/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">行李托运处；值机后单独交运托运行李的柜台或区域</div>
+        <div class="label">词根</div><div>bag（行李）+ drop（投放、交送）→ 把行李放下办理托运的地方</div>
+        <div class="label">词源</div><div>drop 在此为“放下、交送”义；随着网上值机普及，bag drop 成为机场将交运行李从值机柜台分离出来的专门区域</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">机场手续高频：proceed to bag drop（前往行李托运处）；the bag-drop counter（行李托运柜台）；use the bag-drop service（使用行李托运服务）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">proceed to bag drop（前往行李托运处）</span><span class="chip">the bag-drop counter（行李托运柜台）</span><span class="chip">use the bag-drop service（使用行李托运服务）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7f360962a9bf9092.mp3">After checking in online, passengers only need to proceed to bag drop with their luggage.</en>
+          <zh>网上值机后，旅客只需携带行李前往行李托运处。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">19</span>
+        <span class="word">hotel-check-in</span>
+        <span class="ipa">/hoʊˈtel ˌtʃek ˈɪn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">酒店入住办理；在前台登记并领取客房的手续</div>
+        <div class="label">词根</div><div>hotel（酒店）+ check-in（登记入住）→ 办理酒店入住</div>
+        <div class="label">词源</div><div>check in 原为“登记报到”，后用于机场登机与酒店入住；hotel check-in 指到达后在前台核验预订、登记证件并领取房卡的流程</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">差旅高频：complete hotel check-in（办妥酒店入住手续）；early hotel check-in（提前办理酒店入住）；hotel check-in time（酒店入住办理时间）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">complete hotel check-in（办妥酒店入住手续）</span><span class="chip">early hotel check-in（提前办理入住）</span><span class="chip">hotel check-in time（酒店入住办理时间）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/97eb70f24cfc8dbe.mp3">Hotel check-in begins at 3:00 p.m., but early arrival can be arranged on request.</en>
+          <zh>酒店入住办理从下午3点开始，但如有需要也可安排提前入住。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">20</span>
+        <span class="word">duty-free-shop</span>
+        <span class="ipa">/ˈduːti friː ʃɑːp/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">免税商店；在机场或口岸销售免关税商品的商店</div>
+        <div class="label">词根</div><div>duty-free（免税的）+ shop（商店）→ 免关税的商店</div>
+        <div class="label">词源</div><div>duty 在海关语境中指关税；duty-free 源于对出境旅客免除消费税或关税的制度，duty-free shop 因此多设于机场隔离区、口岸或国际客运站</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">出行与购物高频：shop at the duty-free shop（在免税商店购物）；the airport duty-free shop（机场免税商店）；browse the duty-free shop（在免税商店浏览商品）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">shop at the duty-free shop（在免税商店购物）</span><span class="chip">the airport duty-free shop（机场免税商店）</span><span class="chip">browse the duty-free shop（在免税商店浏览商品）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/de9290c83d941a71.mp3">He bought a bottle of perfume at the duty-free shop before boarding his international flight.</en>
+          <zh>他在登上国际航班前，在免税商店买了一瓶香水。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">21</span>
+        <span class="word">paper-clip</span>
+        <span class="ipa">/ˈpeɪpər klɪp/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">回形针；用来夹住纸张的金属或塑料夹</div>
+        <div class="label">词根</div><div>paper（纸）+ clip（夹子）→ 夹纸的夹子</div>
+        <div class="label">词源</div><div>clip 源自古英语，义为“夹住、剪下”；现代回形针约在19世纪末定型，成为办公室最常见的装订文具之一</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公用品高频：attach a paper clip（别上回形针）；a box of paper clips（一盒回形针）；fasten the pages with a paper clip（用回形针夹住这几页）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">attach a paper clip（别上回形针）</span><span class="chip">a box of paper clips（一盒回形针）</span><span class="chip">fasten with a paper clip（用回形针夹住）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a389325c084fa38d.mp3">Please fasten the invoice to the purchase order with a paper clip.</en>
+          <zh>请用回形针把发票夹在采购订单上。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">22</span>
+        <span class="word">name-tag</span>
+        <span class="ipa">/neɪm tæɡ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">姓名牌；佩戴或放置以标明姓名与身份的标签</div>
+        <div class="label">词根</div><div>name（姓名）+ tag（标签）→ 标明姓名的标签</div>
+        <div class="label">词源</div><div>tag 本义为附上的小标签；name tag 广泛用于会议、展览与访客接待，方便识别身份，有时也用于工位或制服</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议与接待高频：wear a name tag（佩戴姓名牌）；print name tags（打印姓名牌）；pick up your name tag at the registration desk（在登记处领取姓名牌）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">wear a name tag（佩戴姓名牌）</span><span class="chip">print name tags（打印姓名牌）</span><span class="chip">pick up a name tag（领取姓名牌）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/fe10febaf6b5eb42.mp3">All visitors must wear a name tag while they are in the building.</en>
+          <zh>所有访客在大楼内必须佩戴姓名牌。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">23</span>
+        <span class="word">desk-lamp</span>
+        <span class="ipa">/desk læmp/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">台灯；放在办公桌上的照明灯</div>
+        <div class="label">词根</div><div>desk（书桌、办公桌）+ lamp（灯）→ 桌上用的灯</div>
+        <div class="label">词源</div><div>lamp 来自希腊语 lampas（火炬、灯）；desk lamp 是办公与阅读场景中的局部照明工具，常见于办公设备清单与采购通知</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公设备高频：turn on the desk lamp（打开台灯）；adjust the desk lamp（调节台灯）；a desk lamp with an adjustable arm（可调节灯臂的台灯）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">turn on the desk lamp（打开台灯）</span><span class="chip">adjust the desk lamp（调节台灯）</span><span class="chip">an adjustable desk lamp（可调节台灯）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/525efac7db7273c6.mp3">Each new workstation will be equipped with an adjustable desk lamp.</en>
+          <zh>每个新工位都将配一盏可调节台灯。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">24</span>
+        <span class="word">in-tray</span>
+        <span class="ipa">/ˈɪn treɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">收文盘；办公桌上用于存放待处理文件的托盘</div>
+        <div class="label">词根</div><div>in（进来的）+ tray（托盘）→ 存放进来待办公文的盘子</div>
+        <div class="label">词源</div><div>tray 源自古英语 treg（木板、浅盘）；英式办公英语常用 in-tray 与 out-tray 区分待办公文与已处理公文，美式书面语中也作 inbox</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公室流程高频：put it in my in-tray（放到我的收文盘里）；clear your in-tray（清理收文盘）；a full in-tray（堆满文件的收文盘）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">put it in the in-tray（放到收文盘里）</span><span class="chip">clear the in-tray（清理收文盘）</span><span class="chip">a full in-tray（堆满文件的收文盘）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/1091290b9448ec93.mp3">Please leave the signed contracts in my in-tray if I am not at my desk.</en>
+          <zh>如果我不在座位上，请把已签署的合同放在我的收文盘里。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">25</span>
+        <span class="word">recycling-bin</span>
+        <span class="ipa">/riːˈsaɪklɪŋ bɪn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">回收箱；用于投放可回收废弃物的箱子</div>
+        <div class="label">词根</div><div>recycling（回收利用）+ bin（箱子、垃圾桶）→ 专供回收物的箱子</div>
+        <div class="label">词源</div><div>recycle 由 re-（再）加 cycle（循环）构成，20世纪后随环保运动普及；recycling bin 常见于办公室与设施指示，用于分类投放纸张、塑料等</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公设施高频：put paper in the recycling bin（把纸张放入回收箱）；empty the recycling bin（清空回收箱）；use the recycling bin（使用回收箱）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">use the recycling bin（使用回收箱）</span><span class="chip">empty the recycling bin（清空回收箱）</span><span class="chip">a paper recycling bin（纸张回收箱）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ad27e7df118dd41c.mp3">Confidential documents should be shredded, not placed in the recycling bin.</en>
+          <zh>机密文件应当粉碎，而不是放入回收箱。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">26</span>
+        <span class="word">preferred-supplier</span>
+        <span class="ipa">/prɪˈfɜːrd səˈplaɪər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">首选供应商；经过评估、被优先选用的合作供货商</div>
+        <div class="label">词根</div><div>preferred（首选的、优先的）+ supplier（供应商）→ 被优先选择的供应商</div>
+        <div class="label">词源</div><div>prefer 来自拉丁语 praeferre（放在前面、更看重）；preferred supplier 是采购管理中的短名单成员，通常已通过资质审核并签订框架条件，下单更便捷</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">采购高频：select a preferred supplier（选定首选供应商）；on the preferred-supplier list（在首选供应商名单上）；become a preferred supplier（成为首选供应商）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a preferred-supplier list（首选供应商名单）</span><span class="chip">become a preferred supplier（成为首选供应商）</span><span class="chip">appoint a preferred supplier（指定首选供应商）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/57a2bdc4918217a8.mp3">Office supplies must be ordered from a preferred supplier on the approved list.</en>
+          <zh>办公用品必须从核准名单上的首选供应商处订购。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">27</span>
+        <span class="word">next-day-delivery</span>
+        <span class="ipa">/ˌnekst deɪ dɪˈlɪvəri/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">次日达；在下一日送达的快递或配送服务</div>
+        <div class="label">词根</div><div>next-day（次日的）+ delivery（配送、交付）→ 次日完成的配送</div>
+        <div class="label">词源</div><div>delivery 来自法语 délivrer（交付、解放）；next-day delivery 是物流与电商中的时效产品，常与加急运费、截单时间一起出现在订单与通知里</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">物流与订单高频：offer next-day delivery（提供次日达服务）；choose next-day delivery（选择次日达）；qualify for next-day delivery（符合次日达条件）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">offer next-day delivery（提供次日达）</span><span class="chip">choose next-day delivery（选择次日达）</span><span class="chip">qualify for next-day delivery（符合次日达条件）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/53849505cf989c27.mp3">Orders placed before 2:00 p.m. are eligible for next-day delivery.</en>
+          <zh>下午2点前下的订单可以享受次日达服务。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">28</span>
+        <span class="word">window-display</span>
+        <span class="ipa">/ˈwɪndoʊ dɪˈspleɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">橱窗陈列；在商店橱窗中布置商品以吸引顾客的展示</div>
+        <div class="label">词根</div><div>window（橱窗、窗户）+ display（陈列、展示）→ 在橱窗里的展示</div>
+        <div class="label">词源</div><div>display 来自拉丁语 displicare（展开）；window display 是零售营销的传统手段，通过橱窗布置传达促销主题、季节商品与品牌形象</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">零售与营销高频：redesign the window display（重新设计橱窗陈列）；an eye-catching window display（引人注目的橱窗陈列）；update the window display（更新橱窗陈列）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">redesign the window display（重新设计橱窗陈列）</span><span class="chip">an eye-catching window display（引人注目的橱窗陈列）</span><span class="chip">update the window display（更新橱窗陈列）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/38fb402e5696c6bc.mp3">The store redesigned its window display to promote the holiday collection.</en>
+          <zh>该店重新设计了橱窗陈列，以推广节日系列商品。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">29</span>
+        <span class="word">buy-one-get-one</span>
+        <span class="ipa">/ˌbaɪ wʌn ɡet wʌn/</span>
+        <span class="pos">phr.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">买一送一；购买一件商品即可免费或优惠获得另一件的促销</div>
+        <div class="label">词根</div><div>buy one（买一件）+ get one（获得一件）→ 买一送一</div>
+        <div class="label">词源</div><div>这是零售促销中的固定说法，常缩写为 BOGO（buy one, get one）；完整形式多为 buy one, get one free，也有买一送一同等折扣的变体</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">促销高频：a buy-one-get-one offer（买一送一优惠）；buy-one-get-one free（买一送一免费）；launch a buy-one-get-one promotion（推出买一送一促销）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a buy-one-get-one offer（买一送一优惠）</span><span class="chip">buy-one-get-one free（买一送一）</span><span class="chip">launch a buy-one-get-one promotion（推出买一送一促销）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a68938bae4c10310.mp3">The cafe is running a buy-one-get-one promotion on all sandwiches this week.</en>
+          <zh>这家咖啡店本周对所有三明治开展买一送一促销。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">30</span>
+        <span class="word">free-shipping</span>
+        <span class="ipa">/ˌfriː ˈʃɪpɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">免运费；商家承担配送费用、顾客无需支付运费</div>
+        <div class="label">词根</div><div>free（免费的）+ shipping（运输、配送）→ 免费送货</div>
+        <div class="label">词源</div><div>shipping 本义为装运、海运，后泛指商品配送；free shipping 是电商与目录销售中极常见的促销条件，常设最低消费门槛</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">电商与订单高频：offer free shipping（提供免运费）；qualify for free shipping（达到免运费条件）；free shipping on orders over $50（满50美元免运费）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">offer free shipping（提供免运费）</span><span class="chip">qualify for free shipping（达到免运费条件）</span><span class="chip">free shipping on all orders（所有订单免运费）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/9479703946b18a4c.mp3">The online store offers free shipping on all orders over fifty dollars.</en>
+          <zh>该网店对所有满五十美元的订单提供免运费。</zh>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    托业商务高频 · 每日 30 词 · Quiet Paper · 风
+  </footer>
+</div>
+<script src="../assets/speak.js" defer></script>
+</body>
+</html>
