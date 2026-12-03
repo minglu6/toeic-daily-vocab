@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日托业单词 · 12/03 ×30</title>
+<style>
+
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #F2EDE6;
+    --bg-card: #FFFcf8;
+    --accent: #3D7A5C;
+    --accent-soft: #E4EFE8;
+    --text-primary: #0f0e0e;
+    --text-body: #4a525a;
+    --text-muted: #8b949e;
+    --rule: #E6E0D6;
+    --dark: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FAF7F2;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  #sheet {
+    width: min(816px, 100%);
+    margin: 0 auto;
+    background: var(--bg-page);
+    padding: 0 0 40px;
+    min-height: 100vh;
+  }
+  .cover {
+    background: var(--dark);
+    color: #f5f2ec;
+    padding: 36px 44px 32px;
+  }
+  .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8b5a0;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #b8b2a8;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #7a8078;
+  }
+  .list { padding: 28px 44px 0; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(15,14,14,0.03);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .word {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .ipa {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .pos {
+    margin-left: 2px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding-top: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .meaning { color: var(--text-primary); font-weight: 500; }
+  .collos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-primary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+  .ex { margin-top: 2px; }
+  .ex en {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .ex zh {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .footer {
+    margin: 22px 44px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .kaodian {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .label.kaodian-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 0 18px;
+  }
+
+</style>
+<link rel="stylesheet" href="../assets/speak.css" />
+</head>
+<body>
+<div id="sheet">
+  <header class="cover">
+    <div class="tag">TOEIC · Daily Vocab</div>
+    <h1>今日托业单词</h1>
+    <p class="sub">商务高频 ×30 · 词义 / 词根 / 词源 / 考点 / 搭配 / 例句</p>
+    <div class="meta">
+      <span>2026.12.03</span>
+      <span>风</span>
+    </div>
+  </header>
+
+  <div class="list">
+    <div class="accent-bar"></div>
+    <article class="card">
+      <div class="head">
+        <span class="num">01</span>
+        <span class="word">lunch-meeting</span>
+        <span class="ipa">/lʌntʃ ˈmiːtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">午餐会；安排在午餐时段进行的工作会议或商务餐叙</div>
+        <div class="label">词根</div><div>lunch（午餐）+ meeting（会议）→ 边吃午餐边开的会</div>
+        <div class="label">词源</div><div>lunch 由 luncheon 缩短而来，19 世纪起常用；lunch meeting 是职场英语中的复合词，指把会议或商务洽谈安排在午餐时段，以节省工作日时间</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">商务约会高频：have a lunch meeting（开午餐会）；schedule a lunch meeting（安排午餐会）；a lunch meeting with a client（与客户的午餐会）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">have a lunch meeting（开午餐会）</span><span class="chip">schedule a lunch meeting（安排午餐会）</span><span class="chip">a lunch meeting with a client（与客户的午餐会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7fef3b04e340e596.mp3">I cannot join the afternoon workshop because I have a lunch meeting with a major client.</en>
+          <zh>我无法参加下午的研讨会，因为要与一位重要客户开午餐会。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">02</span>
+        <span class="word">progress-meeting</span>
+        <span class="ipa">/ˈprɑːɡres ˈmiːtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">进度会议；为检查工作进展、解决问题而召开的会议</div>
+        <div class="label">词根</div><div>progress（进展、进度）+ meeting（会议）→ 专门回顾工作进展的会</div>
+        <div class="label">词源</div><div>progress 来自拉丁语 progressus（前进、进展）；商务与项目管理中 progress meeting 指对照计划检查完成情况、延误与下一步安排的例会</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">项目管理高频：hold a progress meeting（召开进度会议）；a weekly progress meeting（每周进度会）；report at the progress meeting（在进度会上汇报）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hold a progress meeting（召开进度会议）</span><span class="chip">a weekly progress meeting（每周进度会）</span><span class="chip">attend a progress meeting（参加进度会议）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/35fabe44e510d942.mp3">The contractor will hold a weekly progress meeting to review the renovation timeline.</en>
+          <zh>承包商将每周召开进度会议，以检查装修工程的时间表。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">03</span>
+        <span class="word">open-forum</span>
+        <span class="ipa">/ˈoʊpən ˈfɔːrəm/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">公开论坛；允许与会者自由提问或发表意见的开放式讨论会</div>
+        <div class="label">词根</div><div>open（开放的）+ forum（论坛、公开讨论场所）→ 开放给大家发言的讨论会</div>
+        <div class="label">词源</div><div>forum 来自拉丁语 forum（古罗马广场，公共事务在此讨论）；open forum 指不设严格发言限制、鼓励提问与交流的会议形式，常见于市政说明会、公司内部沟通与行业讨论</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">公开交流高频：hold an open forum（举办公开论坛）；an open forum on workplace policy（关于职场政策的公开论坛）；invite questions at the open forum（在公开论坛上征集提问）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hold an open forum（举办公开论坛）</span><span class="chip">speak at an open forum（在公开论坛上发言）</span><span class="chip">an open forum for employees（面向员工的公开论坛）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f40941be3fe43386.mp3">The director will hold an open forum on Friday so staff can raise concerns about the new schedule.</en>
+          <zh>主管将在周五举办公开论坛，方便员工就新排班提出关切。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">04</span>
+        <span class="word">event-planner</span>
+        <span class="ipa">/ɪˈvent ˌplænər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">活动策划人；负责筹划会议、宴会或公司活动的专业人员</div>
+        <div class="label">词根</div><div>event（活动、事件）+ planner（策划者）→ 策划活动的人</div>
+        <div class="label">词源</div><div>event 来自拉丁语 eventus（发生、结果）；planner 由 plan（计划）加 -er 构成。event planner 是 20 世纪形成的职业名称，指统筹场地、日程、餐饮与嘉宾接待的活动组织者</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议会展高频：hire an event planner（聘请活动策划人）；work as an event planner（担任活动策划人）；the event planner booked the venue（活动策划人预订了场地）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hire an event planner（聘请活动策划人）</span><span class="chip">an experienced event planner（经验丰富的活动策划人）</span><span class="chip">consult the event planner（咨询活动策划人）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ce4f306b8cdca907.mp3">The event planner reserved a banquet hall and arranged catering for the awards dinner.</en>
+          <zh>活动策划人为颁奖晚宴预订了宴会厅，并安排了餐饮。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">05</span>
+        <span class="word">lectern</span>
+        <span class="ipa">/ˈlektərn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">讲台、讲稿台；发言时放置讲稿或笔记本电脑的斜面支架</div>
+        <div class="label">词根</div><div>来自拉丁语 legere（阅读）→ 供诵读或演讲时搁放文稿的架子</div>
+        <div class="label">词源</div><div>lectern 来自中世纪拉丁语 lectrum，源于拉丁语 legere（阅读）的过去分词 lectus，本义为放书诵读的支架；后也用于会议室与礼堂，指发言人站立时所用的讲稿台，与较高的 podium（台架/指挥台）有别</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会场设施高频：stand at the lectern（站在讲台前）；approach the lectern（走向讲台）；adjust the microphone on the lectern（调节讲台上的麦克风）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">stand at the lectern（站在讲台前）</span><span class="chip">approach the lectern（走向讲台）</span><span class="chip">place notes on the lectern（把讲稿放在讲台上）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/c7ca54b42c873524.mp3">Please place a glass of water on the lectern before the keynote speaker begins.</en>
+          <zh>请在主旨演讲人开始之前，在讲台上放一杯水。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">06</span>
+        <span class="word">time-and-a-half</span>
+        <span class="ipa">/ˌtaɪm ənd ə ˈhæf/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">一倍半工资；按正常时薪 1.5 倍支付的加班费标准</div>
+        <div class="label">词根</div><div>time（工时、时薪）+ and a half（再加一半）→ 正常时薪的一倍半</div>
+        <div class="label">词源</div><div>time-and-a-half 是 20 世纪美国薪酬用语，见于工会合同与加班法规，指超时工作按常规小时工资的 1.5 倍计酬，以区别于正常工时工资和双倍工资（double time）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬加班高频：be paid time and a half（领取一倍半加班费）；time and a half for overtime（加班按一倍半计薪）；earn time and a half on Sundays（周日拿一倍半工资）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">be paid time and a half（领取一倍半工资）</span><span class="chip">time and a half for overtime（加班按一倍半计薪）</span><span class="chip">work at time and a half（按一倍半费率加班）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/834ba4eaf1e29e5f.mp3">Warehouse staff are paid time and a half for any hours worked beyond forty a week.</en>
+          <zh>仓库员工每周超过四十小时的工时，均按一倍半工资支付。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">07</span>
+        <span class="word">company-car</span>
+        <span class="ipa">/ˈkʌmpəni kɑːr/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">公司配车；由雇主提供给员工公务或通勤使用的车辆</div>
+        <div class="label">词根</div><div>company（公司）+ car（汽车）→ 公司配备的车辆</div>
+        <div class="label">词源</div><div>company 来自古法语 compagnie，与“同伴、公司”义相关；company car 是 20 世纪常见的员工福利用语，指雇主出资提供、主要用于公务出行的汽车，有时也可供私人使用</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">福利与出差高频：be given a company car（获配公司用车）；drive a company car（驾驶公司配车）；a company car for sales visits（用于销售拜访的公司配车）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">drive a company car（驾驶公司配车）</span><span class="chip">be provided with a company car（获提供公司配车）</span><span class="chip">return the company car（退还公司配车）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/44ed600183b89f29.mp3">Sales representatives who travel frequently are provided with a company car.</en>
+          <zh>经常出差的销售代表会获配公司用车。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">08</span>
+        <span class="word">seasonal-worker</span>
+        <span class="ipa">/ˈsiːzənəl ˈwɜːrkər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">季节工；仅在旺季或特定季节受雇的临时工作人员</div>
+        <div class="label">词根</div><div>seasonal（季节性的）+ worker（工人、员工）→ 按季节雇用的工人</div>
+        <div class="label">词源</div><div>season 来自古法语 seison、拉丁语 satio（播种、时节）；seasonal worker 指酒店、农业、零售或旅游等行业在旺季增聘、淡季结束雇用的短期劳工</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘用工高频：hire seasonal workers（雇用季节工）；a seasonal worker at the resort（度假村的季节工）；recruit seasonal workers for the holidays（为节假日招聘季节工）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hire seasonal workers（雇用季节工）</span><span class="chip">recruit seasonal workers（招聘季节工）</span><span class="chip">work as a seasonal worker（做季节工）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/3395c996eab43c6a.mp3">The hotel hires seasonal workers every summer to cover the increase in reservations.</en>
+          <zh>这家酒店每年夏天都会雇用季节工，以应对预订增加。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">09</span>
+        <span class="word">entry-level</span>
+        <span class="ipa">/ˈentri ˌlevəl/</span>
+        <span class="pos">adj.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">入门级的；适合没有或仅有少量经验者的初级职位或级别</div>
+        <div class="label">词根</div><div>entry（进入、入职）+ level（级别）→ 刚进入某行业或组织的级别</div>
+        <div class="label">词源</div><div>entry 来自拉丁语 intrare（进入）相关的法语 entrée；entry-level 是 20 世纪中后期人事用语，用来形容组织中最初级的职位、薪资或产品档次，强调可由此起步</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘职级高频：an entry-level position（入门级职位）；entry-level candidates（入门级求职者）；apply for an entry-level job（申请入门级工作）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">an entry-level position（入门级职位）</span><span class="chip">an entry-level salary（入门级薪资）</span><span class="chip">hire entry-level staff（招聘入门级员工）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/8135d0287b20de36.mp3">The posting is for an entry-level position in the customer service department.</en>
+          <zh>该招聘启事针对的是客户服务部的一个入门级职位。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">10</span>
+        <span class="word">on-the-job-training</span>
+        <span class="ipa">/ɑːn ðə ˈdʒɑːb ˈtreɪnɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">在职培训、岗位培训；在实际工作过程中边干边学的训练方式</div>
+        <div class="label">词根</div><div>on the job（在岗位上）+ training（培训）→ 在工作现场进行的培训</div>
+        <div class="label">词源</div><div>training 与 train（训练）相关，可追溯至“牵引、培养”义；on-the-job training 是 20 世纪工业与人力资源管理中的固定用语，指在真实岗位上由同事或主管指导，有别于课堂或脱产培训</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">培训高频：provide on-the-job training（提供在职培训）；receive on-the-job training（接受在职培训）；on-the-job training for new hires（面向新员工的在职培训）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">provide on-the-job training（提供在职培训）</span><span class="chip">receive on-the-job training（接受在职培训）</span><span class="chip">complete on-the-job training（完成在职培训）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0fdde36f9699923e.mp3">New technicians receive two weeks of on-the-job training before working independently.</en>
+          <zh>新技师在独立上岗前，须接受两周的在职培训。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="word">principal</span>
+        <span class="ipa">/ˈprɪnsəpəl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">本金；贷款或投资中不包括利息的原始金额</div>
+        <div class="label">词根</div><div>来自拉丁语 principalis（主要的、首位的）→ 款项中作为“主体”的那一部分</div>
+        <div class="label">词源</div><div>principal 来自拉丁语 principalis（首要的），与 princeps（首位者）同源；在金融语境中指借入或投入的原始金额，以区别于其上产生的利息（interest）。注意不要与同音的 principle（原则）混淆</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">贷款理财高频：repay the principal（偿还本金）；principal and interest（本金与利息）；the remaining principal（剩余本金）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">repay the principal（偿还本金）</span><span class="chip">principal and interest（本金与利息）</span><span class="chip">reduce the principal（减少本金）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/1727cb7b56df9884.mp3">The monthly payment covers both the principal and the interest on the loan.</en>
+          <zh>每月还款额同时覆盖贷款的本金和利息。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="word">net-loss</span>
+        <span class="ipa">/net lɔːs/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">净亏损；收入扣除所有费用后仍为负的差额</div>
+        <div class="label">词根</div><div>net（净的、扣除后的）+ loss（亏损）→ 结算后的净亏损</div>
+        <div class="label">词源</div><div>net 来自法语 net（干净、纯净），在会计中表示扣除相关项目之后的净值；net loss 指某一会计期间费用超过收入时的亏损额，与 net profit（净利润）相对</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务报表高频：report a net loss（报告净亏损）；a net loss for the quarter（本季度净亏损）；narrow the net loss（缩小净亏损）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">report a net loss（报告净亏损）</span><span class="chip">a net loss of $2 million（200万美元的净亏损）</span><span class="chip">post a net loss（账面出现净亏损）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/86c26291633fcdde.mp3">The division reported a net loss in the third quarter because of higher operating costs.</en>
+          <zh>该部门因运营成本上升，在第三季度报告了净亏损。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="word">compound-interest</span>
+        <span class="ipa">/ˈkɑːmpaʊnd ˈɪntrəst/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">复利；按本金加已累积利息一并计息的利息计算方式</div>
+        <div class="label">词根</div><div>compound（复合的）+ interest（利息）→ 利上加利的计息</div>
+        <div class="label">词源</div><div>compound 来自拉丁语 componere（放在一起、组合）；interest 来自拉丁语 interesse（相关、利害），后指资金的收益。compound interest 指利息计入本金后再一同计息，与只按原始本金计息的 simple interest（单利）相对</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">储蓄贷款高频：earn compound interest（赚取复利）；compound interest on a deposit（存款的复利）；calculate compound interest（计算复利）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">earn compound interest（赚取复利）</span><span class="chip">compound interest on savings（储蓄的复利）</span><span class="chip">calculate compound interest（计算复利）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/eee76fb6554e22de.mp3">The savings account earns compound interest, which is added to the balance each month.</en>
+          <zh>该储蓄账户按复利计息，利息每月计入余额。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">14</span>
+        <span class="word">handling-fee</span>
+        <span class="ipa">/ˈhændlɪŋ fiː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">手续费、处理费；因包装、办理或处理交易而收取的额外费用</div>
+        <div class="label">词根</div><div>handling（处理、经办）+ fee（费用）→ 为处理某项事务而收的费用</div>
+        <div class="label">词源</div><div>handling 来自 handle（处理、经手）；fee 来自古法语 fe 及中世纪拉丁语 feodum（封地、酬金），后泛指为服务支付的费用。handling fee 常见于银行、票务、邮购与物流，指在货款或票价之外加收的办理费用</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">收费账单高频：charge a handling fee（收取手续费）；pay a handling fee（支付手续费）；a $10 handling fee（十美元手续费）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">charge a handling fee（收取手续费）</span><span class="chip">pay a handling fee（支付手续费）</span><span class="chip">a small handling fee（一笔小额手续费）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/936af1659cb06807.mp3">Tickets purchased online are subject to a $5 handling fee in addition to the ticket price.</en>
+          <zh>网上购票除票价外，还须支付五美元手续费。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="word">cost-control</span>
+        <span class="ipa">/kɔːst kənˈtroʊl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">成本控制；通过监督与削减开支使成本保持在预算之内</div>
+        <div class="label">词根</div><div>cost（成本）+ control（控制）→ 对成本加以管控</div>
+        <div class="label">词源</div><div>cost 来自拉丁语 constare（花费、值）；control 来自中世纪拉丁语 contrarotulum（用于核对的副册）。cost control 是管理会计与运营中的常用语，指监控、限制和降低费用以保障利润或预算</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务管理高频：improve cost control（加强成本控制）；cost-control measures（成本控制措施）；tighten cost control（收紧成本控制）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">improve cost control（加强成本控制）</span><span class="chip">cost-control measures（成本控制措施）</span><span class="chip">implement cost control（实施成本控制）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b8c91ec32750a592.mp3">Management introduced new cost-control measures to keep the project within budget.</en>
+          <zh>管理层推出了新的成本控制措施，以使项目不超出预算。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">16</span>
+        <span class="word">peak-season</span>
+        <span class="ipa">/piːk ˈsiːzən/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">旺季；旅游、酒店或零售需求最高的时段</div>
+        <div class="label">词根</div><div>peak（高峰）+ season（季节、时节）→ 需求处于高峰的季节</div>
+        <div class="label">词源</div><div>peak 本义为“峰顶、最高点”；peak season 是旅游、航空与酒店业的常用语，指一年中预订量、房价或客流最高的时期，与 off-season（淡季）相对</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">旅游酒店高频：travel during peak season（在旺季出行）；peak-season rates（旺季价格）；book early for peak season（旺季提前预订）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">during peak season（在旺季）</span><span class="chip">peak-season rates（旺季价格）</span><span class="chip">avoid peak season（避开旺季）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/21beda65cb204310.mp3">Hotel rooms are much more expensive during peak season, so we recommend booking early.</en>
+          <zh>旺季时酒店房间会贵得多，因此我们建议提前预订。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">17</span>
+        <span class="word">continental-breakfast</span>
+        <span class="ipa">/ˌkɑːntəˈnentəl ˈbrekfəst/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">欧陆式早餐；以面包、咖啡、果汁等为主的简易早餐（有别于英式热食早餐）</div>
+        <div class="label">词根</div><div>continental（欧洲大陆的）+ breakfast（早餐）→ 欧洲大陆风格的清淡早餐</div>
+        <div class="label">词源</div><div>continental 指欧洲大陆（相对于英伦）；continental breakfast 于 19 至 20 世纪在旅馆业中定型，用来描述以面包、糕点、咖啡和果汁为主的轻食早餐，区别于含蛋、肉的 full English breakfast</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店餐饮高频：a complimentary continental breakfast（免费欧陆式早餐）；serve a continental breakfast（提供欧陆式早餐）；continental breakfast is included（含欧陆式早餐）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a complimentary continental breakfast（免费欧陆式早餐）</span><span class="chip">continental breakfast is included（含欧陆式早餐）</span><span class="chip">serve a continental breakfast（提供欧陆式早餐）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/4d1ce02c4bf115b5.mp3">The room rate includes a continental breakfast, which is served in the lobby from 6:30 a.m.</en>
+          <zh>房价含欧陆式早餐，自上午 6:30 起在大堂供应。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">18</span>
+        <span class="word">in-flight-entertainment</span>
+        <span class="ipa">/ɪn ˈflaɪt ˌentərˈteɪnmənt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">机上娱乐；飞行途中提供的电影、音乐或节目等娱乐服务</div>
+        <div class="label">词根</div><div>in-flight（飞行途中的）+ entertainment（娱乐）→ 在飞机上提供的娱乐</div>
+        <div class="label">词源</div><div>in-flight 表示“在飞行过程中”；entertainment 来自古法语 entretenir（维持、款待），后引申为娱乐。in-flight entertainment 是 20 世纪后期航空业用语，指机上屏幕、耳机及点播节目等服务</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">航空服务高频：in-flight entertainment is available（提供机上娱乐）；watch the in-flight entertainment（观看机上娱乐节目）；a wide selection of in-flight entertainment（丰富的机上娱乐选择）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">in-flight entertainment is available（提供机上娱乐）</span><span class="chip">watch the in-flight entertainment（观看机上娱乐节目）</span><span class="chip">the in-flight entertainment system（机上娱乐系统）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/3993fafe616d666c.mp3">Passengers in every cabin can access the in-flight entertainment system after takeoff.</en>
+          <zh>起飞后，各舱乘客都可以使用机上娱乐系统。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">19</span>
+        <span class="word">taxi-stand</span>
+        <span class="ipa">/ˈtæksi stænd/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">出租车站、出租车候车处；供出租车停靠候客的指定地点</div>
+        <div class="label">词根</div><div>taxi（出租车）+ stand（站、候客处）→ 出租车排队候客的站点</div>
+        <div class="label">词源</div><div>taxi 由 taxicab 缩短而来，taximeter 指计价器；stand 表示指定的停靠或候客位置。taxi stand 是机场、车站和酒店外常见的标识用语，指乘客按顺序乘车的出租车站点</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">出行指路高频：wait at the taxi stand（在出租车站等候）；the taxi stand is outside the terminal（出租车站在航站楼外）；go to the taxi stand（前往出租车站）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">wait at the taxi stand（在出租车站等候）</span><span class="chip">the taxi stand outside the hotel（酒店外的出租车站）</span><span class="chip">locate the taxi stand（找到出租车站）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/c4523be9bb93d601.mp3">A taxi stand is located just outside the arrivals hall, next to the shuttle bus stop.</en>
+          <zh>出租车站就在到达大厅外，紧挨着接驳巴士站。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">20</span>
+        <span class="word">lost-and-found</span>
+        <span class="ipa">/ˌlɔːst ən ˈfaʊnd/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">失物招领处；保管并供认领遗失物品的柜台或部门</div>
+        <div class="label">词根</div><div>lost（遗失的）+ and + found（被找到的）→ 保管遗失物品以供认领之处</div>
+        <div class="label">词源</div><div>lost and found 是美国英语中的惯用复合名词，指集中存放被拾获物品、供失主认领的处所；英式英语常说 lost property。机场、酒店和办公楼均常见此柜台</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">出行与场所高频：take it to lost and found（送到失物招领处）；claim an item at lost and found（在失物招领处认领物品）；contact lost and found（联系失物招领处）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">take it to lost and found（送到失物招领处）</span><span class="chip">claim something at lost and found（在失物招领处认领物品）</span><span class="chip">the lost-and-found office（失物招领处）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/321ec64540a70602.mp3">If you left your briefcase on the train, please check with the lost and found at the station.</en>
+          <zh>如果您把公文包落在列车上，请到车站的失物招领处查询。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">21</span>
+        <span class="word">intranet</span>
+        <span class="ipa">/ˈɪntrənet/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">内联网；仅供机构内部员工访问的专用计算机网络</div>
+        <div class="label">词根</div><div>intra-（在内部）+ net（网络）→ 组织内部使用的网络（对照 internet）</div>
+        <div class="label">词源</div><div>intranet 是 20 世纪 90 年代仿照 internet 造出的词，前缀 intra- 来自拉丁语，意为“在……之内”；指仅限公司或机构内部使用的网络，用于发布通知、表格与内部信息</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公信息化高频：post a notice on the intranet（在内联网上发布通知）；access the company intranet（访问公司内联网）；download the form from the intranet（从内联网下载表格）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">access the intranet（访问内联网）</span><span class="chip">post on the intranet（在内联网上发布）</span><span class="chip">the company intranet（公司内联网）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b9a566efa2527c27.mp3">Please download the updated travel policy from the company intranet before you book your trip.</en>
+          <zh>请在预订行程前，从公司内联网下载更新后的差旅政策。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">22</span>
+        <span class="word">floor-plan</span>
+        <span class="ipa">/flɔːr plæn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">平面图、楼层平面图；按比例绘制的房间布局与位置图</div>
+        <div class="label">词根</div><div>floor（楼层、地面）+ plan（平面图、规划图）→ 某一层的布局图</div>
+        <div class="label">词源</div><div>plan 来自法语，有“平面图、规划”义；floor plan 是建筑与室内设计用语，指从上方俯视某一层的房间、走廊与出入口布置，也常用于办公选址、搬迁和应急疏散说明</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">场地搬迁高频：review the floor plan（查看平面图）；a floor plan of the new office（新办公室的平面图）；the floor plan shows the exits（平面图标明了出口）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">review the floor plan（查看平面图）</span><span class="chip">a detailed floor plan（详细的平面图）</span><span class="chip">the floor plan of the office（办公室平面图）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/c7ef5ab63634a834.mp3">The architect sent a floor plan showing where each department will be located after the move.</en>
+          <zh>建筑师发来一份平面图，标明搬迁后各部门的位置。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">23</span>
+        <span class="word">kitchenette</span>
+        <span class="ipa">/ˌkɪtʃəˈnet/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">小厨房、厨房角；办公室或小户型中设备简化的迷你厨房区域</div>
+        <div class="label">词根</div><div>kitchen（厨房）+ -ette（法语小称后缀）→ 小型厨房</div>
+        <div class="label">词源</div><div>kitchenette 是 20 世纪初美国英语中由 kitchen 加上法语指小后缀 -ette 构成的词，指面积较小、设施精简的厨房区；在商务语境中常指办公楼层供员工热餐、存放饮料的茶水间式小厨房</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公设施高频：use the kitchenette（使用小厨房）；a kitchenette on the second floor（二楼的小厨房）；the kitchenette is equipped with a microwave（小厨房配有微波炉）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">use the kitchenette（使用小厨房）</span><span class="chip">a shared kitchenette（共用小厨房）</span><span class="chip">the office kitchenette（办公室小厨房）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/9419707b87d0e6a5.mp3">Coffee, a refrigerator, and a microwave are available in the kitchenette next to the break room.</en>
+          <zh>休息室旁的小厨房里有咖啡、冰箱和微波炉可供使用。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">24</span>
+        <span class="word">interoffice-mail</span>
+        <span class="ipa">/ˌɪntərˈɔːfɪs meɪl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">内部邮递、办公室间邮件；在同一机构各办公室之间传递的内部信件或文件</div>
+        <div class="label">词根</div><div>inter-（在……之间）+ office（办公室）+ mail（邮件）→ 办公室之间的内部邮件</div>
+        <div class="label">词源</div><div>前缀 inter- 来自拉丁语，表示“在彼此之间”；interoffice mail 指不经外部邮政系统、由公司内部传递的信件与文件，有别于对外寄出的 outgoing mail，常见于备忘录、合同原件和内部表格的流转</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">公文流转高频：send it by interoffice mail（通过内部邮递寄送）；interoffice mail delivery（内部邮件递送）；an interoffice mail envelope（内部邮递信封）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">send it by interoffice mail（通过内部邮递寄送）</span><span class="chip">interoffice mail delivery（内部邮件递送）</span><span class="chip">an interoffice mail envelope（内部邮递信封）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/cc328b0ac0cf8b32.mp3">Please return the signed contract by interoffice mail to the legal department by Friday.</en>
+          <zh>请在周五前通过内部邮递，把已签署的合同送回法务部。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">25</span>
+        <span class="word">thermostat</span>
+        <span class="ipa">/ˈθɜːrməstæt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">恒温器、温度调节器；自动调控室内温度的装置</div>
+        <div class="label">词根</div><div>thermo-（热）+ -stat（使保持稳定的装置）→ 用来保持温度稳定的装置</div>
+        <div class="label">词源</div><div>thermostat 由希腊语 thermē（热）与 -stat（使站立、使保持）组合而成，19 世纪起用作技术名称，指能自动开关供暖或制冷系统以维持设定温度的装置，办公室与酒店房间中极为常见</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公环境高频：adjust the thermostat（调节恒温器）；set the thermostat to 72 degrees（把恒温器设为 72 度）；the thermostat is not working（恒温器失灵了）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">adjust the thermostat（调节恒温器）</span><span class="chip">set the thermostat（设定恒温器）</span><span class="chip">the thermostat is broken（恒温器坏了）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0716276529f3dee4.mp3">If the meeting room feels too warm, please adjust the thermostat on the wall near the door.</en>
+          <zh>如果会议室感觉太热，请调节门旁墙上的恒温器。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">26</span>
+        <span class="word">copyright</span>
+        <span class="ipa">/ˈkɑːpiraɪt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">版权、著作权；依法对作品进行复制、发行与使用的专有权利</div>
+        <div class="label">词根</div><div>copy（复制、文本）+ right（权利）→ 复制与使用作品的法定权利</div>
+        <div class="label">词源</div><div>copyright 是 18 世纪形成的英语法律复合词，字面为“复制之权”，用来指作者或权利人对文学、艺术、软件等作品进行复制、发行和使用的专有权；常见于出版物、广告与软件许可</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">知识产权高频：protect a copyright（保护版权）；copyright infringement（侵犯版权）；the copyright belongs to the publisher（版权归出版商所有）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">protect a copyright（保护版权）</span><span class="chip">copyright infringement（侵犯版权）</span><span class="chip">hold the copyright（拥有版权）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/9099a6ca8389b6e8.mp3">The brochure may not be reproduced without the copyright holder&#x27;s written permission.</en>
+          <zh>未经版权持有人书面许可，不得复制这本手册。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">27</span>
+        <span class="word">classified-ad</span>
+        <span class="ipa">/ˈklæsɪfaɪd æd/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">分类广告；按招聘、求租等类别刊登的短小广告</div>
+        <div class="label">词根</div><div>classified（分类的）+ ad（advertisement 广告的缩写）→ 按类别排列的广告</div>
+        <div class="label">词源</div><div>classified 来自 classify（分类），因这类广告按栏目归类刊登而得名；ad 是 advertisement 的缩写。classified ad 原指报纸上的分类启事，现也用于网站招聘与供求信息，是托业阅读中的高频文类</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘媒介高频：place a classified ad（刊登分类广告）；a classified ad for a vacancy（招聘空缺的分类广告）；respond to a classified ad（回应一则分类广告）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">place a classified ad（刊登分类广告）</span><span class="chip">run a classified ad（刊出分类广告）</span><span class="chip">answer a classified ad（回应分类广告）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/81f650b8e409f308.mp3">The company placed a classified ad in the Sunday paper to recruit a part-time bookkeeper.</en>
+          <zh>公司在周日的报纸上刊登了分类广告，招聘一名兼职簿记员。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">28</span>
+        <span class="word">toll-free</span>
+        <span class="ipa">/toʊl ˈfriː/</span>
+        <span class="pos">adj.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">免费长途的、对方付费的；拨打时由受话方付费、主叫无需支付通话费的</div>
+        <div class="label">词根</div><div>toll（（电话）通话费、通行费）+ free（免于……的）→ 免收通话费的</div>
+        <div class="label">词源</div><div>toll 本义为通行费，后也指长途电话费；toll-free 是 20 世纪美国电话业用语，指 800 等对方付费号码，呼叫人不必支付话费，常见于客户服务热线</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">客户服务高频：a toll-free number（免费电话号码）；call our toll-free hotline（拨打我们的免费热线）；toll-free customer service（免费客户服务电话）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a toll-free number（免费电话号码）</span><span class="chip">call a toll-free line（拨打免费电话）</span><span class="chip">toll-free customer service（免费客户服务电话）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/77cd383c43d98b22.mp3">For order inquiries, please call our toll-free number, which is printed on the invoice.</en>
+          <zh>如有订单查询，请拨打发票上印明的免费电话号码。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">29</span>
+        <span class="word">sold-out</span>
+        <span class="ipa">/soʊld ˈaʊt/</span>
+        <span class="pos">adj.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">售罄的、满座的；门票或存货已经全部卖完的</div>
+        <div class="label">词根</div><div>sold（卖出）+ out（完、尽）→ 已全部卖完</div>
+        <div class="label">词源</div><div>sold out 由动词 sell 的过去分词与副词 out（表示耗尽）构成，是英语中长期使用的短语形容词，指演出门票、航班座位或商品库存已全部售出，常见于通知、广播与零售告示</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">票务零售高频：the event is sold out（活动门票已售罄）；sold-out performances（场场满座的演出）；tickets are sold out（门票已卖完）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">the concert is sold out（音乐会门票已售罄）</span><span class="chip">a sold-out flight（座位已满的航班）</span><span class="chip">sold-out tickets（已售罄的门票）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/2fceb2e5bddc9188.mp3">Friday&#x27;s seminar is already sold out, but seats are still available for the Saturday session.</en>
+          <zh>周五的研讨会已经报满，但周六场次仍有座位。</zh>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <span class="num">30</span>
+        <span class="word">shelf-life</span>
+        <span class="ipa">/ʃelf laɪf/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">保质期、货架期；产品在储存后仍可安全或有效使用的期限</div>
+        <div class="label">词根</div><div>shelf（货架）+ life（寿命）→ 可在货架上存放的期限</div>
+        <div class="label">词源</div><div>shelf life 是 20 世纪商业与食品工业用语，字面为“在货架上的寿命”，指产品在规定储存条件下保持品质、效力和安全性的时间，也用于药品、化妆品及某些工业材料</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">产品质检高频：the shelf life of a product（产品的保质期）；extend the shelf life（延长保质期）；a short shelf life（保质期短）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a long shelf life（较长的保质期）</span><span class="chip">extend the shelf life（延长保质期）</span><span class="chip">the product's shelf life（该产品的保质期）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/41ad991cf41923ef.mp3">These samples must be refrigerated, or their shelf life will be significantly reduced.</en>
+          <zh>这些样品必须冷藏，否则保质期会明显缩短。</zh>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    托业商务高频 · 每日 30 词 · Quiet Paper · 风
+  </footer>
+</div>
+<script src="../assets/speak.js" defer></script>
+</body>
+</html>
