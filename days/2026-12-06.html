@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日托业单词 · 12/06 ×30</title>
+<style>
+
+
+
+
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #F2EDE6;
+    --bg-card: #FFFcf8;
+    --accent: #3D7A5C;
+    --accent-soft: #E4EFE8;
+    --text-primary: #0f0e0e;
+    --text-body: #4a525a;
+    --text-muted: #8b949e;
+    --rule: #E6E0D6;
+    --dark: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FAF7F2;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  #sheet {
+    width: min(816px, 100%);
+    margin: 0 auto;
+    background: var(--bg-page);
+    padding: 0 0 40px;
+    min-height: 100vh;
+  }
+  .cover {
+    background: var(--dark);
+    color: #f5f2ec;
+    padding: 36px 44px 32px;
+  }
+  .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8b5a0;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #b8b2a8;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #7a8078;
+  }
+  .list { padding: 28px 44px 0; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(15,14,14,0.03);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .word {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .ipa {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .pos {
+    margin-left: 2px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding-top: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .meaning { color: var(--text-primary); font-weight: 500; }
+  .collos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-primary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+  .ex { margin-top: 2px; }
+  .ex en {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .ex zh {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .footer {
+    margin: 22px 44px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .kaodian {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .label.kaodian-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 0 18px;
+  }
+
+</style>
+<link rel="stylesheet" href="../assets/speak.css" />
+</head>
+<body>
+<div id="sheet">
+  <header class="cover">
+    <div class="tag">TOEIC · Daily Vocab</div>
+    <h1>今日托业单词</h1>
+    <p class="sub">商务高频 ×30 · 词义 / 词根 / 词源 / 考点 / 搭配 / 例句</p>
+    <div class="meta">
+      <span>2026.12.06</span>
+      <span>风</span>
+    </div>
+  </header>
+
+  <div class="list">
+    <div class="accent-bar"></div>
+    <article class="card">
+      <div class="head">
+        <span class="num">01</span>
+        <span class="word">strategy-meeting</span>
+        <span class="ipa">/ˈstrætədʒi ˈmiːtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">战略会议、策略会议；讨论公司战略方向、长期计划或重大决策的工作会议</div>
+        <div class="label">词根</div><div>strategy（战略、策略）+ meeting（会议）→ 商讨战略的会议</div>
+        <div class="label">词源</div><div>strategy 来自希腊语 strategia（将军之术、战役指挥），经法语 stratégie 进入英语后引申为“总体谋划”；strategy meeting 是管理层就长期目标、市场竞争或重大转型举行的专题工作会议</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议安排高频：hold a strategy meeting（召开战略会议）；attend a strategy meeting（参加战略会议）；a quarterly strategy meeting（季度战略会议）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">hold a strategy meeting（召开战略会议）</span><span class="chip">a quarterly strategy meeting（季度战略会议）</span><span class="chip">schedule a strategy meeting（安排战略会议）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/9066e3cc394f3d4d.mp3">The CEO called a strategy meeting to review next year&#x27;s expansion plan.</en>
+          <zh>首席执行官召开了一次战略会议，以审阅明年的扩张计划。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">02</span>
+        <span class="word">annual-conference</span>
+        <span class="ipa">/ˈænjuəl ˈkɑːnfərəns/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">年会、年度大会；每年举行一次的行业、公司或协会大型会议</div>
+        <div class="label">词根</div><div>annual（每年的）+ conference（大会、会议）→ 一年一度的大会</div>
+        <div class="label">词源</div><div>annual 来自拉丁语 annus（年）；conference 来自拉丁语 conferre（聚在一起商议）；annual conference 是行业协会、集团公司以及专业团体最常见的年度聚会形式</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会务通知高频：attend the annual conference（参加年会）；host an annual conference（主办年会）；register for the annual conference（报名参加年会）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">attend the annual conference（参加年会）</span><span class="chip">host an annual conference（主办年会）</span><span class="chip">register for the annual conference（报名参加年会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/070291058384ffee.mp3">More than 800 delegates have registered for this year&#x27;s annual conference in Chicago.</en>
+          <zh>已有800多名代表报名参加今年在芝加哥举行的年会。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">03</span>
+        <span class="word">invited-speaker</span>
+        <span class="ipa">/ɪnˈvaɪtɪd ˈspiːkər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">特邀演讲人、邀请嘉宾；受主办方邀请在会议或活动上发言的人</div>
+        <div class="label">词根</div><div>invited（受邀请的）+ speaker（演讲者）→ 受邀前来发言的人</div>
+        <div class="label">词源</div><div>invite 来自拉丁语 invitare（邀请、款待）；speaker 由 speak 加 -er 构成；invited speaker 常见于会议议程与宣传材料，用以区别于主办方内部发言人或投稿演讲者</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议日程高频：an invited speaker at the conference（会上的特邀演讲人）；introduce the invited speaker（介绍特邀演讲人）；confirm the invited speaker（确认特邀演讲人）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">an invited speaker at the conference（会上的特邀演讲人）</span><span class="chip">introduce the invited speaker（介绍特邀演讲人）</span><span class="chip">confirm the invited speaker（确认特邀演讲人）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a21de0e41ffc3684.mp3">Dr. Chen will be the invited speaker at Monday&#x27;s industry forum.</en>
+          <zh>陈博士将担任周一行业论坛的特邀演讲人。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">04</span>
+        <span class="word">draft-agenda</span>
+        <span class="ipa">/dræft əˈdʒendə/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">议程草案、会议议程初稿；供讨论或修订的会议议题安排稿</div>
+        <div class="label">词根</div><div>draft（草稿、草案）+ agenda（议程）→ 尚未定稿的会议议程</div>
+        <div class="label">词源</div><div>draft 源自古英语 dragan（拉、起草）的派生义“草稿”；agenda 来自拉丁语 agere（做）的复数，原指“待办事项”；draft agenda 是会前发给与会者征求意见的标准文件</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会前准备高频：circulate a draft agenda（分发议程草案）；review the draft agenda（审阅议程草案）；revise the draft agenda（修订议程草案）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">circulate a draft agenda（分发议程草案）</span><span class="chip">review the draft agenda（审阅议程草案）</span><span class="chip">attach a draft agenda（附上议程草案）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f8d11a9753da8157.mp3">Please review the attached draft agenda and send any suggested changes by Thursday.</en>
+          <zh>请审阅所附的议程草案，并于周四前发送任何修改建议。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">05</span>
+        <span class="word">welcome-reception</span>
+        <span class="ipa">/ˈwelkəm rɪˈsepʃən/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">欢迎招待会；会议或活动开始前为迎接来宾举行的招待聚会</div>
+        <div class="label">词根</div><div>welcome（欢迎）+ reception（招待会）→ 迎接来宾的招待会</div>
+        <div class="label">词源</div><div>reception 来自拉丁语 recipere（接待、接收），作“招待会”解指正式而轻松的接待活动；welcome reception 常见于年会、国际会议与客户活动的开幕前一晚或首日傍晚</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">活动安排高频：attend the welcome reception（出席欢迎招待会）；host a welcome reception（举办欢迎招待会）；a welcome reception for delegates（为代表举行的欢迎招待会）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">attend the welcome reception（出席欢迎招待会）</span><span class="chip">host a welcome reception（举办欢迎招待会）</span><span class="chip">a welcome reception on Sunday evening（周日晚的欢迎招待会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d4a56dd6b8fd260c.mp3">Delegates are invited to a welcome reception in the hotel ballroom on Sunday evening.</en>
+          <zh>诚邀代表于周日晚在酒店宴会厅参加欢迎招待会。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">06</span>
+        <span class="word">video-interview</span>
+        <span class="ipa">/ˈvɪdioʊ ˈɪntərvjuː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">视频面试；通过视频会议软件进行的招聘面试</div>
+        <div class="label">词根</div><div>video（视频）+ interview（面试）→ 以视频方式进行的面试</div>
+        <div class="label">词源</div><div>video 来自拉丁语 videre（看）；interview 来自法语 entrevue（会面）；video interview 在远程招聘中十分常见，可作为初筛或正式面试，区别于 telephone interview（电话面试）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘流程高频：conduct a video interview（进行视频面试）；schedule a video interview（安排视频面试）；join a video interview（参加视频面试）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">conduct a video interview（进行视频面试）</span><span class="chip">schedule a video interview（安排视频面试）</span><span class="chip">join a video interview（参加视频面试）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e22d02d0b86fdfcd.mp3">Shortlisted candidates will be asked to attend a video interview next week.</en>
+          <zh>入围候选人将被要求于下周参加视频面试。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">07</span>
+        <span class="word">application-deadline</span>
+        <span class="ipa">/ˌæplɪˈkeɪʃən ˈdedlaɪn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">申请截止日期；提交求职、报名或项目申请的最后期限</div>
+        <div class="label">词根</div><div>application（申请）+ deadline（截止日期）→ 提交申请的最后期限</div>
+        <div class="label">词源</div><div>deadline 原为19世纪美国监狱用语，指不得越过的界限，后引申为“最后期限”；application deadline 是招聘启事、奖学金、招标与会议征文中的标准栏目</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘启事高频：meet the application deadline（在申请截止日期前递交）；extend the application deadline（延长申请截止日期）；the application deadline is May 31（申请截止日期为5月31日）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">meet the application deadline（在申请截止日期前递交）</span><span class="chip">extend the application deadline（延长申请截止日期）</span><span class="chip">the application deadline is May 31（申请截止日期为5月31日）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f369e148df4e4980.mp3">The application deadline for the marketing manager position is May 31.</en>
+          <zh>市场营销经理职位的申请截止日期为5月31日。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">08</span>
+        <span class="word">internal-promotion</span>
+        <span class="ipa">/ɪnˈtɜːrnəl prəˈmoʊʃən/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">内部晋升；从现有员工中提拔人员担任更高职位</div>
+        <div class="label">词根</div><div>internal（内部的）+ promotion（晋升）→ 在组织内部进行的晋升</div>
+        <div class="label">词源</div><div>promotion 来自拉丁语 promovere（向前推进）；internal promotion 是人力资源政策用语，相对于 external hire（外部招聘），常作为保留人才与激励员工的途径</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">人事政策高频：fill a vacancy by internal promotion（通过内部晋升填补空缺）；announce an internal promotion（宣布内部晋升）；an internal promotion opportunity（内部晋升机会）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">fill a vacancy by internal promotion（通过内部晋升填补空缺）</span><span class="chip">announce an internal promotion（宣布内部晋升）</span><span class="chip">an internal promotion opportunity（内部晋升机会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/12513d1ec88b55a3.mp3">The team lead position will be filled by internal promotion rather than an external search.</en>
+          <zh>该组长职位将通过内部晋升填补，而不是对外招聘。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">09</span>
+        <span class="word">holiday-pay</span>
+        <span class="ipa">/ˈhɑːlɪdeɪ peɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">假日工资、节假日薪酬；法定假日或公司假日期间向员工支付的工资，或假日加班的额外报酬</div>
+        <div class="label">词根</div><div>holiday（假日）+ pay（工资、报酬）→ 假日期间支付的薪酬</div>
+        <div class="label">词源</div><div>holiday 源自古英语 hāligdæg（圣日），后泛指公共假日或休假；holiday pay 在薪酬与劳动法语境中既可指带薪假待遇，也可指公休日加班的工资标准</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬福利高频：be entitled to holiday pay（有权享有假日工资）；receive holiday pay（领取假日工资）；calculate holiday pay（计算假日工资）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">be entitled to holiday pay（有权享有假日工资）</span><span class="chip">receive holiday pay（领取假日工资）</span><span class="chip">calculate holiday pay（计算假日工资）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/5803a38f354f4463.mp3">Full-time staff are entitled to holiday pay for all official public holidays.</en>
+          <zh>全职员工有权在所有法定公共假日领取假日工资。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">10</span>
+        <span class="word">induction-training</span>
+        <span class="ipa">/ɪnˈdʌkʃən ˈtreɪnɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">入职培训、岗前培训；新员工入职时接受的介绍制度、安全与岗位要求的培训</div>
+        <div class="label">词根</div><div>induction（引入、入职介绍）+ training（培训）→ 引导新员工熟悉岗位的培训</div>
+        <div class="label">词源</div><div>induction 来自拉丁语 inducere（引入）；在人力资源用语中指定岗前的系统介绍。induction training 常包括公司政策、安全规程与岗位流程，与 on-the-job training（在职培训）相衔接</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">入职流程高频：complete induction training（完成入职培训）；attend induction training（参加入职培训）；provide induction training（提供入职培训）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">complete induction training（完成入职培训）</span><span class="chip">attend induction training（参加入职培训）</span><span class="chip">provide induction training（提供入职培训）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/dbea2e874f1bea64.mp3">All new hires must complete induction training in their first week.</en>
+          <zh>所有新入职员工必须在第一周内完成入职培训。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="word">list-price</span>
+        <span class="ipa">/lɪst praɪs/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">标价、目录价、定价；卖方目录或价目表上标明的标准价格，通常为折扣前的价格</div>
+        <div class="label">词根</div><div>list（目录、价目表）+ price（价格）→ 价目表上的标价</div>
+        <div class="label">词源</div><div>list 作“清单、目录”解；list price（亦称 catalog price）是商务报价的基准价，实际成交价常在此基础上给予 trade discount 或其他折扣</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">报价采购高频：the list price of a product（某产品的标价）；a discount off the list price（在标价基础上的折扣）；reduce the list price（下调标价）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">the list price of a product（某产品的标价）</span><span class="chip">a discount off the list price（在标价基础上的折扣）</span><span class="chip">reduce the list price（下调标价）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/85df3fc01fa99ec6.mp3">Dealers receive a 20 percent discount off the list price.</en>
+          <zh>经销商可在标价基础上获得八折优惠。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="word">retail-price</span>
+        <span class="ipa">/ˈriːteɪl praɪs/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">零售价；商品出售给最终消费者的价格，相对于批发价</div>
+        <div class="label">词根</div><div>retail（零售）+ price（价格）→ 零售环节的售价</div>
+        <div class="label">词源</div><div>retail 来自古法语 retailler（切成小块再卖），相对 wholesale（批发）；retail price 常见于价签、广告与厂商建议零售价（recommended retail price）说明</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">定价促销高频：the recommended retail price（建议零售价）；raise the retail price（提高零售价）；a competitive retail price（有竞争力的零售价）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">the recommended retail price（建议零售价）</span><span class="chip">raise the retail price（提高零售价）</span><span class="chip">a competitive retail price（有竞争力的零售价）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/4a108e4deb5f8c9b.mp3">The recommended retail price is printed on the package.</en>
+          <zh>建议零售价印在包装上。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="word">debit-note</span>
+        <span class="ipa">/ˈdebɪt noʊt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">借记通知单、补收单据；卖方因少收费、运费或额外费用而向买方补收款项的通知</div>
+        <div class="label">词根</div><div>debit（借记、记入借方）+ note（单据、通知单）→ 通知借记（补收）的单据</div>
+        <div class="label">词源</div><div>debit 来自拉丁语 debere（亏欠）；debit note 是贸易结算用语，与 credit note（贷记通知单、退款单）相对，用于补记少开的金额或额外应收费用</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">结算单据高频：issue a debit note（开具借记通知单）；a debit note for additional charges（补收额外费用的借记通知单）；settle a debit note（结清借记通知单）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">issue a debit note（开具借记通知单）</span><span class="chip">a debit note for additional charges（补收额外费用的借记通知单）</span><span class="chip">settle a debit note（结清借记通知单）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/071039b01546a2b7.mp3">We have issued a debit note for the additional shipping charges.</en>
+          <zh>我们已就额外运费开具了借记通知单。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">14</span>
+        <span class="word">subscription-fee</span>
+        <span class="ipa">/səbˈskrɪpʃən fiː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">订阅费；为持续使用服务、刊物或会员资格而定期支付的费用</div>
+        <div class="label">词根</div><div>subscription（订阅、认缴）+ fee（费用）→ 订阅或定期使用所需费用</div>
+        <div class="label">词源</div><div>subscription 来自拉丁语 subscribere（在下方签字，表示认缴或同意）；subscription fee 广泛用于期刊、软件即服务、协会会员与在线平台的收费说明</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">收费通知高频：pay a subscription fee（支付订阅费）；an annual subscription fee（年度订阅费）；charge a subscription fee（收取订阅费）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">pay a subscription fee（支付订阅费）</span><span class="chip">an annual subscription fee（年度订阅费）</span><span class="chip">charge a subscription fee（收取订阅费）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e403869b4d48a2f7.mp3">The software&#x27;s annual subscription fee will increase in January.</en>
+          <zh>该软件的年度订阅费将于一月上调。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="word">late-payment-charge</span>
+        <span class="ipa">/leɪt ˈpeɪmənt tʃɑːrdʒ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">逾期付款手续费、滞纳金；因未在到期日付款而被加收的费用</div>
+        <div class="label">词根</div><div>late payment（逾期付款）+ charge（费用）→ 因逾期付款而收取的费用</div>
+        <div class="label">词源</div><div>charge 作“收费”解是商务英语常用词；late-payment charge（亦称 late fee）常见于发票条款、公用事业账单与贷款合同，用于约束按时付款</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">付款条款高频：a late-payment charge will apply（将收取逾期付款手续费）；waive a late-payment charge（免除逾期付款手续费）；incur a late-payment charge（产生逾期付款手续费）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a late-payment charge will apply（将收取逾期付款手续费）</span><span class="chip">waive a late-payment charge（免除逾期付款手续费）</span><span class="chip">incur a late-payment charge（产生逾期付款手续费）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/8448ad96be7a0300.mp3">A late-payment charge of 1.5 percent will apply to invoices unpaid after 30 days.</en>
+          <zh>超过30天仍未支付的发票将加收1.5%的逾期付款手续费。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">16</span>
+        <span class="word">non-refundable-ticket</span>
+        <span class="ipa">/ˌnɑːnrɪˈfʌndəbəl ˈtɪkɪt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">不可退款票、不可退票；购票后通常不能全额退款的票，取消或改期往往受限或需另付费用</div>
+        <div class="label">词根</div><div>non-（不）+ refundable（可退款的）+ ticket（票）→ 不可退款的票</div>
+        <div class="label">词源</div><div>refund 来自 re-（回）+ fund（款项）；-able 表示“可……的”；non-refundable ticket 是航空与票务条款中的高频用语，价格通常低于 refundable ticket（可退票）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">票务条款高频：purchase a non-refundable ticket（购买不可退款票）；a non-refundable ticket fare（不可退款票价）；change a non-refundable ticket（更改不可退款票）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">purchase a non-refundable ticket（购买不可退款票）</span><span class="chip">a non-refundable ticket fare（不可退款票价）</span><span class="chip">change a non-refundable ticket（更改不可退款票）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/397ec0bcdb11c732.mp3">Non-refundable tickets are cheaper, but you will not get your money back if you cancel.</en>
+          <zh>不可退款票更便宜，但取消行程将无法拿回票款。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">17</span>
+        <span class="word">priority-check-in</span>
+        <span class="ipa">/praɪˈɔːrəti ˈtʃek ɪn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">优先值机、优先办理登机手续；为商务舱、常旅客等高优先级旅客提供的更快值机服务</div>
+        <div class="label">词根</div><div>priority（优先）+ check-in（值机、办理登机手续）→ 优先办理登机或入住手续</div>
+        <div class="label">词源</div><div>priority 来自拉丁语 prior（更早的、更优先的）；check-in 是航空与酒店用语。priority check-in 常见于机场服务说明与常旅客权益介绍</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">机场服务高频：use priority check-in（使用优先值机）；a priority-check-in counter（优先值机柜台）；be eligible for priority check-in（有资格使用优先值机）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">use priority check-in（使用优先值机）</span><span class="chip">a priority-check-in counter（优先值机柜台）</span><span class="chip">be eligible for priority check-in（有资格使用优先值机）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ebf5b588cb5a2362.mp3">Business-class passengers may use the priority-check-in counter on the second floor.</en>
+          <zh>商务舱旅客可使用二楼的优先值机柜台。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">18</span>
+        <span class="word">weather-delay</span>
+        <span class="ipa">/ˈweðər dɪˈleɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">天气延误；因恶劣天气导致的航班、交通或户外活动推迟</div>
+        <div class="label">词根</div><div>weather（天气）+ delay（延误）→ 由天气引起的延误</div>
+        <div class="label">词源</div><div>delay 来自古法语 delaier（推迟）；weather delay 是航空公告、交通通知与活动安排中的常用原因说明，常与 mechanical delay（机械故障延误）并列</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">航班通知高频：a weather delay of two hours（两小时的天气延误）；be subject to weather delays（可能因天气延误）；announce a weather delay（宣布天气延误）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a weather delay of two hours（两小时的天气延误）</span><span class="chip">be subject to weather delays（可能因天气延误）</span><span class="chip">announce a weather delay（宣布天气延误）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/239ee5ae06352c65.mp3">The 3 p.m. flight to Boston is currently experiencing a weather delay.</en>
+          <zh>下午3点飞往波士顿的航班目前正因天气原因延误。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">19</span>
+        <span class="word">twin-room</span>
+        <span class="ipa">/twɪn ruːm/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">双床房；配有两张单人床、可供两人入住的酒店房间</div>
+        <div class="label">词根</div><div>twin（成对的、成双的）+ room（房间）→ 有一对单人床的房间</div>
+        <div class="label">词源</div><div>twin 原指双胞胎，引申为“成对的”；twin room 是酒店预订的标准房型，区别于 double room（一张双人床的双人房）和 single room（单人房）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店预订高频：book a twin room（预订双床房）；a twin room for two nights（两晚的双床房）；request a twin room（要求安排双床房）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">book a twin room（预订双床房）</span><span class="chip">a twin room for two nights（两晚的双床房）</span><span class="chip">request a twin room（要求安排双床房）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a50a0f12b07c48a3.mp3">Please book a twin room for the two visiting auditors from Monday to Wednesday.</en>
+          <zh>请为两位来访审计员预订周一至周三的双床房。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">20</span>
+        <span class="word">reserved-seat</span>
+        <span class="ipa">/rɪˈzɜːrvd siːt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">预留座位、指定座位；事先预订或分配好的座位，相对于未预留的开放座位</div>
+        <div class="label">词根</div><div>reserved（已预订的、预留的）+ seat（座位）→ 已预留的座位</div>
+        <div class="label">词源</div><div>reserve 来自拉丁语 reservare（保留）；reserved seat 常见于航班、铁路、剧院与会议场地，表示座位已分配，不能自由选座或占用</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">交通票务高频：book a reserved seat（预订指定座位）；a reserved seat on the train（火车上的预留座位）；show your reserved-seat ticket（出示预留座位票）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">book a reserved seat（预订指定座位）</span><span class="chip">a reserved seat on the train（火车上的预留座位）</span><span class="chip">show your reserved-seat ticket（出示预留座位票）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/5737f7cb8b14f659.mp3">This train requires a reserved-seat ticket, which you can purchase at the counter.</en>
+          <zh>本次列车需持预留座位票，您可在柜台购买。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">21</span>
+        <span class="word">out-of-office-message</span>
+        <span class="ipa">/ˌaʊt əv ˈɔːfɪs ˈmesɪdʒ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">不在办公室自动回复、外出提示邮件；设定后在本人外出时自动回复来信的说明</div>
+        <div class="label">词根</div><div>out of office（不在办公室）+ message（信息、邮件）→ 提示本人外出的自动回复</div>
+        <div class="label">词源</div><div>out of office 是商务电邮惯用语，常缩写为 OOO；out-of-office message（亦称 vacation responder）用于请假、出差或休假期间告知回复时间与紧急联系人</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">邮件礼仪高频：set an out-of-office message（设置不在办公室自动回复）；turn on an out-of-office message（开启外出自动回复）；update your out-of-office message（更新外出自动回复）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">set an out-of-office message（设置不在办公室自动回复）</span><span class="chip">turn on an out-of-office message（开启外出自动回复）</span><span class="chip">update your out-of-office message（更新外出自动回复）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/3350023aa29a6148.mp3">Please set an out-of-office message before you leave for the conference.</en>
+          <zh>请在出发参会之前设置不在办公室自动回复。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">22</span>
+        <span class="word">video-conferencing</span>
+        <span class="ipa">/ˈvɪdioʊ ˈkɑːnfərənsɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">视频会议（方式或系统）；通过网络音视频进行远程开会的方式或系统</div>
+        <div class="label">词根</div><div>video（视频）+ conferencing（举行会议）→ 以视频方式开会</div>
+        <div class="label">词源</div><div>conferencing 是 conference 的动名词，表示开会这一活动或系统；video conferencing 自上世纪后期成为商务远程协作的标准方式，此后更加普及</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公协作高频：use video conferencing（使用视频会议）；a video-conferencing system（视频会议系统）；video-conferencing equipment（视频会议设备）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">use video conferencing（使用视频会议）</span><span class="chip">a video-conferencing system（视频会议系统）</span><span class="chip">video-conferencing equipment（视频会议设备）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/89685bfbf9390fc0.mp3">The board will connect from three offices by video conferencing.</en>
+          <zh>董事会将通过视频会议从三个办公地点连线。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">23</span>
+        <span class="word">incoming-mail</span>
+        <span class="ipa">/ˈɪnkʌmɪŋ meɪl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">收件、来函、寄入邮件；送到本办公室或本组织的信件与包裹，相对于外发邮件</div>
+        <div class="label">词根</div><div>incoming（进来的、寄入的）+ mail（邮件）→ 寄达本处的邮件</div>
+        <div class="label">词源</div><div>incoming 由 in + come + -ing 构成，表示“正在到来的”；incoming mail 是行政与前台用语，常与 outgoing mail（外发邮件）成对出现，涉及分拣、登记与分发</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">行政后勤高频：sort the incoming mail（分拣收件）；distribute incoming mail（分发收件）；log the incoming mail（登记收件）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">sort the incoming mail（分拣收件）</span><span class="chip">distribute incoming mail（分发收件）</span><span class="chip">log the incoming mail（登记收件）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ea604d99255b81af.mp3">The receptionist sorts the incoming mail and delivers it to each department twice a day.</en>
+          <zh>前台接待员负责分拣收件，并每天两次送到各部门。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">24</span>
+        <span class="word">waiting-room</span>
+        <span class="ipa">/ˈweɪtɪŋ ruːm/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">等候室、接待等候区；访客、客户或患者等候会见的房间</div>
+        <div class="label">词根</div><div>waiting（等候）+ room（房间）→ 供人等候的房间</div>
+        <div class="label">词源</div><div>waiting room 是19世纪起即通行的复合词，常见于诊所、车站与办公楼接待区；商务语境中多指访客在会见前等候的区域</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">接待安排高频：wait in the waiting room（在等候室等候）；the waiting room on the first floor（一楼的等候室）；a visitors&#x27; waiting room（访客等候室）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">wait in the waiting room（在等候室等候）</span><span class="chip">the waiting room on the first floor（一楼的等候室）</span><span class="chip">a visitors&#x27; waiting room（访客等候室）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/665507c8be2db2ac.mp3">Visitors are asked to take a seat in the waiting room until they are called.</en>
+          <zh>访客请在等候室就座，直至被叫到。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">25</span>
+        <span class="word">guest-wifi</span>
+        <span class="ipa">/ɡest ˈwaɪfaɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">访客无线网、宾客Wi-Fi；为访客、客户或住客提供的独立无线网络，通常与内部办公网隔离</div>
+        <div class="label">词根</div><div>guest（访客、宾客）+ Wi-Fi（无线网络）→ 供访客使用的无线网</div>
+        <div class="label">词源</div><div>Wi-Fi 是无线局域网技术的商标化称呼；guest Wi-Fi 是办公楼、酒店与会场的标准IT服务，用于在不开放内部系统的前提下提供上网</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">接待与IT高频：connect to the guest Wi-Fi（连接访客无线网）；the guest-Wi-Fi password（访客无线网密码）；guest-Wi-Fi access（访客无线网上网权限）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">connect to the guest Wi-Fi（连接访客无线网）</span><span class="chip">the guest-Wi-Fi password（访客无线网密码）</span><span class="chip">guest-Wi-Fi access（访客无线网上网权限）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a5cc67a4523f3f9f.mp3">The guest-Wi-Fi password is printed on the reception desk card.</en>
+          <zh>访客无线网密码印在前台的卡片上。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">26</span>
+        <span class="word">special-offer</span>
+        <span class="ipa">/ˈspeʃəl ˈɔːfər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">特价优惠、特别优惠；在限定时间或条件下提供的促销价格或额外权益</div>
+        <div class="label">词根</div><div>special（特别的）+ offer（报价、优惠）→ 特别推出的优惠</div>
+        <div class="label">词源</div><div>offer 来自拉丁语 offerre（提供）；special offer 是零售、广告与餐饮促销的高频用语，常与 limited time、while stocks last 等限定语连用</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">促销广告高频：a special offer on office supplies（办公用品特价优惠）；take advantage of a special offer（利用特价优惠）；this week&#x27;s special offer（本周特价优惠）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a special offer on office supplies（办公用品特价优惠）</span><span class="chip">take advantage of a special offer（利用特价优惠）</span><span class="chip">this week&#x27;s special offer（本周特价优惠）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a02061a6137c26dd.mp3">This week&#x27;s special offer includes a free carrying case with every laptop purchase.</en>
+          <zh>本周特价优惠为每购买一台笔记本电脑即赠送免费保护套。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">27</span>
+        <span class="word">invitation-to-tender</span>
+        <span class="ipa">/ˌɪnvɪˈteɪʃən tə ˈtendər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">招标邀请、投标邀请书；邀请供应商提交投标文件以竞逐合同的正式文件</div>
+        <div class="label">词根</div><div>invitation（邀请）+ to + tender（投标）→ 邀请对方投标</div>
+        <div class="label">词源</div><div>tender 作“投标、报价”解来自“提交正式要约”之义，是英式与国际商务常用词；invitation to tender（ITT，美式常称 invitation to bid）是采购流程中的正式招标文件</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">采购招标高频：issue an invitation to tender（发出招标邀请）；respond to an invitation to tender（响应招标邀请）；an invitation to tender for cleaning services（清洁服务的招标邀请）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">issue an invitation to tender（发出招标邀请）</span><span class="chip">respond to an invitation to tender（响应招标邀请）</span><span class="chip">an invitation to tender for cleaning services（清洁服务的招标邀请）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/2928cd39eeb95293.mp3">The city has issued an invitation to tender for the office renovation project.</en>
+          <zh>市政府已就办公楼翻新项目发出招标邀请。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">28</span>
+        <span class="word">bid-deadline</span>
+        <span class="ipa">/bɪd ˈdedlaɪn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">投标截止时间；提交投标文件或报价的最后期限</div>
+        <div class="label">词根</div><div>bid（投标、出价）+ deadline（截止日期）→ 提交投标的最后期限</div>
+        <div class="label">词源</div><div>bid 作名词可指投标价或投标行为；bid deadline 常见于招标公告与 invitation to tender，逾期提交的标书通常不予接受</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招标通知高频：meet the bid deadline（在投标截止前递交）；extend the bid deadline（延长投标截止时间）；the bid deadline is June 15（投标截止日期为6月15日）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">meet the bid deadline（在投标截止前递交）</span><span class="chip">extend the bid deadline（延长投标截止时间）</span><span class="chip">the bid deadline is June 15（投标截止日期为6月15日）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7e6133efd3e667ca.mp3">All bids must reach the procurement office by the bid deadline of June 15.</en>
+          <zh>所有投标必须在6月15日的投标截止时间前送达采购办公室。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">29</span>
+        <span class="word">quantity-discount</span>
+        <span class="ipa">/ˈkwɑːntəti ˈdɪskaʊnt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">数量折扣、批量折扣；因购买数量达到约定档位而给予的价格减免</div>
+        <div class="label">词根</div><div>quantity（数量）+ discount（折扣）→ 按购买数量给予的折扣</div>
+        <div class="label">词源</div><div>quantity 来自拉丁语 quantitas（多少）；quantity discount（亦称 volume discount）是批发与企业采购中的典型定价方式，订单量越大单位价格通常越低</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">采购报价高频：offer a quantity discount（提供数量折扣）；qualify for a quantity discount（达到数量折扣条件）；a quantity discount on bulk orders（大宗订单的数量折扣）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">offer a quantity discount（提供数量折扣）</span><span class="chip">qualify for a quantity discount（达到数量折扣条件）</span><span class="chip">a quantity discount on bulk orders（大宗订单的数量折扣）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b2e77cee21fa9e36.mp3">Orders of 100 units or more will receive a 10 percent quantity discount.</en>
+          <zh>订购100件及以上将获得10%的数量折扣。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">30</span>
+        <span class="word">same-day-delivery</span>
+        <span class="ipa">/seɪm deɪ dɪˈlɪvəri/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">当日达、当天配送；在下单当天完成送达的物流服务</div>
+        <div class="label">词根</div><div>same-day（当天的）+ delivery（配送、交付）→ 当天完成的配送</div>
+        <div class="label">词源</div><div>delivery 来自拉丁语 deliberare 一经演变的 deliver（交付）；same-day delivery 是电子商务与城市物流的服务等级用语，相对 next-day delivery（次日达）与 standard shipping（标准配送）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">物流服务高频：offer same-day delivery（提供当日达）；same-day delivery is available（可提供当日达）；request same-day delivery（要求当日达）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">offer same-day delivery（提供当日达）</span><span class="chip">same-day delivery is available（可提供当日达）</span><span class="chip">request same-day delivery（要求当日达）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a374a30cde3632fd.mp3">Same-day delivery is available for orders placed before 11 a.m.</en>
+          <zh>中午11点前下的订单可提供当日达服务。</zh>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    托业商务高频 · 每日 30 词 · Quiet Paper · 风
+  </footer>
+</div>
+<script src="../assets/speak.js" defer></script>
+</body>
+</html>
