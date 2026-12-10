@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日托业单词 · 12/10 ×30</title>
+<style>
+
+
+
+
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #F2EDE6;
+    --bg-card: #FFFcf8;
+    --accent: #3D7A5C;
+    --accent-soft: #E4EFE8;
+    --text-primary: #0f0e0e;
+    --text-body: #4a525a;
+    --text-muted: #8b949e;
+    --rule: #E6E0D6;
+    --dark: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FAF7F2;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  #sheet {
+    width: min(816px, 100%);
+    margin: 0 auto;
+    background: var(--bg-page);
+    padding: 0 0 40px;
+    min-height: 100vh;
+  }
+  .cover {
+    background: var(--dark);
+    color: #f5f2ec;
+    padding: 36px 44px 32px;
+  }
+  .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8b5a0;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #b8b2a8;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #7a8078;
+  }
+  .list { padding: 28px 44px 0; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(15,14,14,0.03);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .word {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .ipa {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .pos {
+    margin-left: 2px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding-top: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .meaning { color: var(--text-primary); font-weight: 500; }
+  .collos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-primary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+  .ex { margin-top: 2px; }
+  .ex en {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .ex zh {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .footer {
+    margin: 22px 44px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .kaodian {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .label.kaodian-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 0 18px;
+  }
+
+</style>
+<link rel="stylesheet" href="../assets/speak.css" />
+</head>
+<body>
+<div id="sheet">
+  <header class="cover">
+    <div class="tag">TOEIC · Daily Vocab</div>
+    <h1>今日托业单词</h1>
+    <p class="sub">商务高频 ×30 · 词义 / 词根 / 词源 / 考点 / 搭配 / 例句</p>
+    <div class="meta">
+      <span>2026.12.10</span>
+      <span>风</span>
+    </div>
+  </header>
+
+  <div class="list">
+    <div class="accent-bar"></div>
+    <article class="card">
+      <div class="head">
+        <span class="num">01</span>
+        <span class="word">presentation</span>
+        <span class="ipa">/ˌpriːzenˈteɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">演示、陈述、展示；在会议或活动中向听众介绍信息、方案或成果的口头或书面报告</div>
+        <div class="label">词根</div><div>present（呈现、展示）+ -ation（名词后缀）→ 把内容呈现给听众</div>
+        <div class="label">词源</div><div>present 来自古法语 presenter，源于拉丁语 praesentare（呈上、展示），由 prae-（在前）+ esse（存在）派生；presentation 指把想法、数据或方案展示给听众的过程，是会议和商务沟通中的高频词</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议汇报高频：give a presentation（做演示）；a sales presentation（销售演示）；presentation skills（演示技巧）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">give a presentation（做演示）</span><span class="chip">a sales presentation（销售演示）</span><span class="chip">presentation skills（演示技巧）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/692ff4c7843fd317.mp3">The marketing team will give a presentation on the new product at tomorrow&#x27;s meeting.</en>
+          <zh>市场团队将在明天的会议上就新产品做演示。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">02</span>
+        <span class="word">discussion</span>
+        <span class="ipa">/dɪˈskʌʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">讨论、商议；就某一议题交换意见、分析问题的交流过程</div>
+        <div class="label">词根</div><div>discuss（讨论）+ -ion（名词后缀）→ 讨论这一行为</div>
+        <div class="label">词源</div><div>discuss 来自拉丁语 discutere（打碎、仔细审查），由 dis-（分开）+ quatere（摇动）构成，原有“把问题拆开细看”之意，后指通过交谈分析议题；discussion 是会议议程中的常见项目</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议讨论高频：have a discussion（进行讨论）；an open discussion（公开讨论）；under discussion（正在讨论中）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">have a discussion（进行讨论）</span><span class="chip">an open discussion（公开讨论）</span><span class="chip">under discussion（正在讨论中）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/54d94435fad03ecc.mp3">The budget discussion will continue after the lunch break.</en>
+          <zh>预算讨论将在午休后继续进行。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">03</span>
+        <span class="word">meeting</span>
+        <span class="ipa">/ˈmiːtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">会议、会面；人们为讨论工作、做出决定或交流信息而聚集的场合</div>
+        <div class="label">词根</div><div>meet（会面）+ -ing（名词后缀）→ 会面这件事</div>
+        <div class="label">词源</div><div>meet 源自古英语 mētan（相遇、会面）；meeting 指预先安排的聚会，商务中涵盖部门会议、客户会议和董事会等</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议安排高频：attend a meeting（出席会议）；schedule a meeting（安排会议）；a staff meeting（员工会议）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">attend a meeting（出席会议）</span><span class="chip">schedule a meeting（安排会议）</span><span class="chip">a staff meeting（员工会议）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/c6a22b5287dee4ec.mp3">Please arrive ten minutes early so the meeting can start on time.</en>
+          <zh>请提前十分钟到达，以便会议准时开始。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">04</span>
+        <span class="word">supervisor</span>
+        <span class="ipa">/ˈsuːpərvaɪzər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">主管、监督人；负责指导和监督员工日常工作的管理人员</div>
+        <div class="label">词根</div><div>super-（在上）+ vis（看）+ -or（表示人的后缀）→ 在上面看着的人</div>
+        <div class="label">词源</div><div>来自中世纪拉丁语 supervisor，源于拉丁语 supervidere（从上面看、监督），由 super-（在上）+ videre（看）构成；supervisor 通常指直接管理一线员工的上级</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">人事管理高频：report to a supervisor（向主管汇报）；an immediate supervisor（直属主管）；supervisor approval（主管批准）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">report to a supervisor（向主管汇报）</span><span class="chip">an immediate supervisor（直属主管）</span><span class="chip">supervisor approval（主管批准）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/69a02b9c1b8803e3.mp3">Please ask your supervisor to sign the leave request before submitting it.</en>
+          <zh>提交请假申请前，请你的主管签字。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">05</span>
+        <span class="word">manager</span>
+        <span class="ipa">/ˈmænɪdʒər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">经理、管理人员；负责管理团队、部门或业务运营的人</div>
+        <div class="label">词根</div><div>manage（管理）+ -er（表示人的后缀）→ 管理者</div>
+        <div class="label">词源</div><div>manage 来自意大利语 maneggiare（驾驭、处理），源于 mano（手），可追溯至拉丁语 manus（手）；manager 指负责组织、指挥和协调工作的人</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">职场职位高频：a department manager（部门经理）；a project manager（项目经理）；report to the manager（向经理汇报）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a department manager（部门经理）</span><span class="chip">a project manager（项目经理）</span><span class="chip">report to the manager（向经理汇报）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a6d302851da48fef.mp3">The branch manager approved the request to hire two additional sales associates.</en>
+          <zh>分店经理批准了再招聘两名销售人员的请求。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">06</span>
+        <span class="word">human-resources</span>
+        <span class="ipa">/ˌhjuːmən rɪˈsɔːrsɪz/</span>
+        <span class="pos">n. pl.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">人力资源；组织的员工及其技能，也指负责招聘、培训、薪酬和员工关系的部门（常简称 HR）</div>
+        <div class="label">词根</div><div>human（人的）+ resources（资源）→ 人这种资源</div>
+        <div class="label">词源</div><div>human 来自古法语 humain，源于拉丁语 humanus（人的）；resource 来自古法语 resourse，源于拉丁语 resurgere（重新升起），引申为可利用的来源。human resources 在二十世纪成为管理学用语，指企业的人员及其管理部门</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">人事部门高频：the human resources department（人力资源部）；a human resources manager（人力资源经理）；contact human resources（联系人力资源部）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">the human resources department（人力资源部）</span><span class="chip">a human resources manager（人力资源经理）</span><span class="chip">contact human resources（联系人力资源部）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0c5d90bc84131dc6.mp3">Please contact human resources if you have questions about your benefits.</en>
+          <zh>如果您对福利有疑问，请联系人力资源部。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">07</span>
+        <span class="word">job-seeker</span>
+        <span class="ipa">/ˈdʒɑːb ˌsiːkər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">求职者；正在寻找工作的人</div>
+        <div class="label">词根</div><div>job（工作）+ seek（寻找）+ -er（表示人的后缀）→ 寻找工作的人</div>
+        <div class="label">词源</div><div>job 原指一件零活或一项任务，十六世纪起指有报酬的工作；seek 源自古英语 sēcan（寻找）。job seeker 是招聘和就业市场中对求职者的常用称呼</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘求职高频：registered job seekers（登记在册的求职者）；support for job seekers（对求职者的支持）；attract job seekers（吸引求职者）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">registered job seekers（登记在册的求职者）</span><span class="chip">support for job seekers（对求职者的支持）</span><span class="chip">attract job seekers（吸引求职者）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0309632cecf4cc78.mp3">The career fair attracted hundreds of job seekers from nearby universities.</en>
+          <zh>这场招聘会吸引了附近大学的数百名求职者。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">08</span>
+        <span class="word">interviewer</span>
+        <span class="ipa">/ˈɪntərvjuːər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">面试官、采访者；在面试或采访中提问的人</div>
+        <div class="label">词根</div><div>interview（面试）+ -er（表示人的后缀）→ 进行面试的人</div>
+        <div class="label">词源</div><div>interview 来自法语 entrevue（会面），源于 entrevoir（瞥见），由 entre-（相互）+ voir（看）构成；interviewer 指主持面试、向候选人提问的人</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘面试高频：impress the interviewer（给面试官留下好印象）；a panel of interviewers（面试官小组）；answer the interviewer&#x27;s questions（回答面试官的问题）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">impress the interviewer（给面试官留下好印象）</span><span class="chip">a panel of interviewers（面试官小组）</span><span class="chip">answer the interviewer&#x27;s questions（回答面试官的问题）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/4916cb690a90dcd6.mp3">The interviewer asked each candidate to describe a challenging project they had managed.</en>
+          <zh>面试官请每位候选人描述一个自己管理过的具有挑战性的项目。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">09</span>
+        <span class="word">acceptance-letter</span>
+        <span class="ipa">/əkˈseptəns ˈletər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">录用通知书、接受函；正式告知对方其求职申请、录取或提议已被接受的信件</div>
+        <div class="label">词根</div><div>acceptance（接受）+ letter（信）→ 表示接受的信</div>
+        <div class="label">词源</div><div>acceptance 来自 accept，源于拉丁语 acceptare（接受），由 ad-（向）+ capere（拿取）构成；letter 来自古法语 letre，源于拉丁语 littera（字母）。acceptance letter 常见于录用、录取和接受报价的书面确认</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">录用确认高频：receive an acceptance letter（收到录用通知书）；send an acceptance letter（发出接受函）；a formal acceptance letter（正式录用函）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">receive an acceptance letter（收到录用通知书）</span><span class="chip">send an acceptance letter（发出接受函）</span><span class="chip">a formal acceptance letter（正式录用函）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/86ef12ccd11f6431.mp3">She received an acceptance letter from the company two days after the final interview.</en>
+          <zh>终面两天后，她收到了该公司的录用通知书。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">10</span>
+        <span class="word">rejection-letter</span>
+        <span class="ipa">/rɪˈdʒekʃn ˈletər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">拒绝信、婉拒函；正式告知对方其申请未被接受的信件</div>
+        <div class="label">词根</div><div>rejection（拒绝）+ letter（信）→ 表示拒绝的信</div>
+        <div class="label">词源</div><div>rejection 来自 reject，源于拉丁语 reicere（扔回、拒绝），由 re-（回）+ iacere（投掷）构成；rejection letter 是招聘流程中告知申请人未被录用的书面通知</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘结果高频：receive a rejection letter（收到拒绝信）；send a rejection letter（发出婉拒函）；a polite rejection letter（礼貌的拒绝信）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">receive a rejection letter（收到拒绝信）</span><span class="chip">send a rejection letter（发出婉拒函）</span><span class="chip">a polite rejection letter（礼貌的拒绝信）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/42d14e9e50b2949b.mp3">Applicants who are not selected will receive a rejection letter by email.</en>
+          <zh>未被选中的申请人将通过电子邮件收到拒绝信。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="word">payroll-deduction</span>
+        <span class="ipa">/ˈpeɪroʊl dɪˈdʌkʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">工资扣款、薪资代扣；从员工工资中扣除的税款、保险费、养老金缴款或其他款项</div>
+        <div class="label">词根</div><div>payroll（工资单）+ deduction（扣除）→ 从工资单上扣除的金额</div>
+        <div class="label">词源</div><div>payroll 由 pay（支付）+ roll（名册）构成，指领薪员工名单及其工资金额；deduction 来自拉丁语 deductio，源于 deducere（引出、扣除），由 de-（向下）+ ducere（引导）构成</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬财务高频：a payroll deduction for insurance（保险费工资代扣）；automatic payroll deductions（自动工资代扣）；itemize payroll deductions（逐项列出工资扣款）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a payroll deduction for insurance（保险费工资代扣）</span><span class="chip">automatic payroll deductions（自动工资代扣）</span><span class="chip">itemize payroll deductions（逐项列出工资扣款）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/6cfb162e5f9ef3c9.mp3">Your health insurance premium will appear as a payroll deduction on each payslip.</en>
+          <zh>您的健康保险费将作为工资扣款出现在每张工资单上。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="word">gross-pay</span>
+        <span class="ipa">/ˌɡroʊs ˈpeɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">税前工资、毛工资；扣除税款和其他扣款之前的工资总额</div>
+        <div class="label">词根</div><div>gross（总的、毛的）+ pay（工资）→ 扣除前的工资</div>
+        <div class="label">词源</div><div>gross 来自古法语 gros（大的、粗的），源于晚期拉丁语 grossus（厚的、大的），财务中指未扣除的总额；pay 来自古法语 paiier，源于拉丁语 pacare（使平息，引申为偿付）。gross pay 与 net pay（实发工资）相对</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬高频：gross pay before deductions（扣款前的税前工资）；calculate gross pay（计算税前工资）；gross pay versus net pay（税前工资与实发工资）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">gross pay before deductions（扣款前的税前工资）</span><span class="chip">calculate gross pay（计算税前工资）</span><span class="chip">gross pay versus net pay（税前工资与实发工资）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/479f2d0860f423e5.mp3">Your gross pay is listed at the top of the payslip, before any deductions.</en>
+          <zh>您的税前工资列在工资单顶部，位于各项扣款之前。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="word">net-pay</span>
+        <span class="ipa">/ˌnet ˈpeɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">实发工资、净工资；扣除税款、保险和其他扣款之后员工实际拿到的工资（俗称“到手工资”）</div>
+        <div class="label">词根</div><div>net（净的）+ pay（工资）→ 扣除后的工资</div>
+        <div class="label">词源</div><div>net 来自古法语 net（干净的、纯的），源于拉丁语 nitidus（明亮的、干净的），财务中指扣除各项之后的净额；net pay 即俗称的“到手工资”，与 gross pay（税前工资）相对</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬高频：net pay after deductions（扣除后的实发工资）；take-home pay（到手工资，net pay 的同义说法）；the net pay amount（实发工资金额）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">net pay after deductions（扣除后的实发工资）</span><span class="chip">take-home pay（到手工资）</span><span class="chip">the net pay amount（实发工资金额）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ba227c39d809c44e.mp3">After taxes and insurance are deducted, your net pay will be deposited into your bank account.</en>
+          <zh>扣除税款和保险后，您的实发工资将存入您的银行账户。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">14</span>
+        <span class="word">interest</span>
+        <span class="ipa">/ˈɪntrəst/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">利息；因借款而支付或因存款而获得的费用，通常按本金的百分比计算；另有“兴趣、利益”之义</div>
+        <div class="label">词根</div><div>inter-（在……之间）+ esse（存在）→ 处于其间、有利害关系</div>
+        <div class="label">词源</div><div>来自拉丁语 interesse（处于其间、有利害关系），由 inter-（在……之间）+ esse（存在）构成；经古法语进入英语，原指“权益、利害关系”，后在金融中专指借款的代价或存款的收益</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">金融财务高频：an interest rate（利率）；pay interest on a loan（支付贷款利息）；earn interest on savings（赚取存款利息）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">an interest rate（利率）</span><span class="chip">pay interest on a loan（支付贷款利息）</span><span class="chip">earn interest on savings（赚取存款利息）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/894bed7405a8411e.mp3">The bank is offering a lower interest rate on loans to small businesses this quarter.</en>
+          <zh>本季度，该银行向小企业提供更低的贷款利率。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="word">loan-application</span>
+        <span class="ipa">/ˈloʊn ˌæplɪˈkeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">贷款申请；向银行或其他贷款机构申请借款的正式请求或表格</div>
+        <div class="label">词根</div><div>loan（贷款）+ application（申请）→ 申请贷款</div>
+        <div class="label">词源</div><div>loan 源自古诺尔斯语 lán（借款）；application 来自拉丁语 applicatio，源于 applicare（贴近、致力于），由 ad-（向）+ plicare（折叠）构成。loan application 是银行信贷审批流程的起点</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">银行信贷高频：submit a loan application（提交贷款申请）；review a loan application（审核贷款申请）；a loan application form（贷款申请表）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">submit a loan application（提交贷款申请）</span><span class="chip">review a loan application（审核贷款申请）</span><span class="chip">a loan application form（贷款申请表）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/440e788300313474.mp3">The bank will review your loan application within five business days.</en>
+          <zh>银行将在五个工作日内审核您的贷款申请。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">16</span>
+        <span class="word">credit-score</span>
+        <span class="ipa">/ˈkredɪt skɔːr/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">信用评分；根据个人或企业的信用记录计算出的分数，用于评估其按时还款的可靠性</div>
+        <div class="label">词根</div><div>credit（信用）+ score（分数）→ 信用方面的分数</div>
+        <div class="label">词源</div><div>credit 来自法语 crédit，源于拉丁语 creditum（贷款、信任之物），与 credere（相信）同源；score 源自古诺尔斯语 skor（刻痕、计数）。credit score 是贷款审批和信用卡申请中的重要参考</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">信用评估高频：a high credit score（高信用评分）；check your credit score（查询信用评分）；improve your credit score（提高信用评分）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a high credit score（高信用评分）</span><span class="chip">check your credit score（查询信用评分）</span><span class="chip">improve your credit score（提高信用评分）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a98871b6f4d1ed2a.mp3">A strong credit score can help the company secure better terms on a business loan.</en>
+          <zh>良好的信用评分有助于公司获得更优惠的商业贷款条件。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">17</span>
+        <span class="word">expense-account</span>
+        <span class="ipa">/ɪkˈspens əˌkaʊnt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">费用账户、报销额度；公司为员工因公支出（如差旅、客户招待）设立的可报销账户或额度</div>
+        <div class="label">词根</div><div>expense（费用）+ account（账户）→ 记录费用的账户</div>
+        <div class="label">词源</div><div>expense 来自拉丁语 expensa（支出），源于 expendere（付出、称量），由 ex-（出）+ pendere（称量、支付）构成；account 来自古法语 acont，源于拉丁语 computare（计算）。expense account 指由公司承担的业务开支</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">费用报销高频：charge a meal to an expense account（把餐费记入费用账户）；an expense account report（费用报销报告）；put something on the expense account（把某项开支记在报销账户上）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">charge a meal to an expense account（把餐费记入费用账户）</span><span class="chip">an expense account report（费用报销报告）</span><span class="chip">put something on the expense account（把某项开支记在报销账户上）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/101ade680b143d94.mp3">Client dinners may be charged to your expense account if you keep the receipts.</en>
+          <zh>如果您保留收据，客户晚宴的费用可以记入您的费用账户。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">18</span>
+        <span class="word">budget-proposal</span>
+        <span class="ipa">/ˈbʌdʒɪt prəˈpoʊzl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">预算提案、预算方案；提交管理层或董事会审批的下一阶段收支计划</div>
+        <div class="label">词根</div><div>budget（预算）+ proposal（提案）→ 关于预算的提案</div>
+        <div class="label">词源</div><div>budget 来自古法语 bougette（小皮袋），原指装公文的小袋，后指其中的财政计划；proposal 来自 propose，源于拉丁语 proponere（提出），由 pro-（向前）+ ponere（放置）构成</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">预算审批高频：submit a budget proposal（提交预算提案）；review a budget proposal（审核预算提案）；approve a budget proposal（批准预算提案）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">submit a budget proposal（提交预算提案）</span><span class="chip">review a budget proposal（审核预算提案）</span><span class="chip">approve a budget proposal（批准预算提案）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7e36b91916aacebb.mp3">Each department must submit a budget proposal before the end of the fiscal year.</en>
+          <zh>每个部门必须在财政年度结束前提交预算提案。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">19</span>
+        <span class="word">room-reservation</span>
+        <span class="ipa">/ˈruːm ˌrezərˈveɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">客房预订；提前为入住酒店预留房间的安排</div>
+        <div class="label">词根</div><div>room（房间）+ reservation（预订）→ 预订房间</div>
+        <div class="label">词源</div><div>room 源自古英语 rūm（空间、房间）；reservation 来自拉丁语 reservatio，源于 reservare（保留），由 re- + servare（保存）构成。room reservation 常见于出差住宿和会议酒店安排</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店预订高频：make a room reservation（预订客房）；confirm a room reservation（确认客房预订）；cancel a room reservation（取消客房预订）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">make a room reservation（预订客房）</span><span class="chip">confirm a room reservation（确认客房预订）</span><span class="chip">cancel a room reservation（取消客房预订）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e347d8ee83790fa1.mp3">Please confirm your room reservation by calling the hotel front desk.</en>
+          <zh>请致电酒店前台确认您的客房预订。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">20</span>
+        <span class="word">room-key</span>
+        <span class="ipa">/ˈruːm kiː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">房间钥匙、房卡；用于打开酒店客房或办公室房间的钥匙或电子卡</div>
+        <div class="label">词根</div><div>room（房间）+ key（钥匙）→ 房间的钥匙</div>
+        <div class="label">词源</div><div>room 源自古英语 rūm（空间、房间）；key 源自古英语 cǣg（钥匙）。现代酒店多使用磁卡或感应式电子房卡，但仍常统称为 room key</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店入住高频：collect your room key（领取房卡）；lose a room key（丢失房卡）；an electronic room key（电子房卡）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">collect your room key（领取房卡）</span><span class="chip">lose a room key（丢失房卡）</span><span class="chip">an electronic room key（电子房卡）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/44af4b2b3e31b944.mp3">You can collect your room key at the front desk after three o&#x27;clock.</en>
+          <zh>下午三点后，您可以在前台领取房卡。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">21</span>
+        <span class="word">suite</span>
+        <span class="ipa">/swiːt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">套房；酒店中由卧室、客厅等相连房间组成的较大客房；也指一套相连的办公室</div>
+        <div class="label">词根</div><div>无常见词根；来自法语 suite（随从、一系列）</div>
+        <div class="label">词源</div><div>来自法语 suite（随从、一系列），源于 suivre（跟随），可追溯至拉丁语 sequi（跟随）；原指一组相互关联的事物，后指酒店中相连的一组房间，即套房。注意 suite 与 sweet（甜的）同音</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店住宿高频：a hotel suite（酒店套房）；book a suite（预订套房）；an executive suite（行政套房）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a hotel suite（酒店套房）</span><span class="chip">book a suite（预订套房）</span><span class="chip">an executive suite（行政套房）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a93474c31a76ab1e.mp3">The conference organizers reserved a suite for the keynote speaker.</en>
+          <zh>会议组织者为主题演讲人预订了一间套房。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">22</span>
+        <span class="word">flight</span>
+        <span class="ipa">/flaɪt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">航班、飞行；按时刻表运营的一次航空旅程，也指飞行本身</div>
+        <div class="label">词根</div><div>无常见词根；源自古英语 flyht（飞行）</div>
+        <div class="label">词源</div><div>源自古英语 flyht（飞行），与 flēogan（飞）同源；商务旅行中 flight 常指出发地到目的地的一次航班，常见搭配涉及预订、延误和转机</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">航空出行高频：book a flight（预订航班）；a connecting flight（转机航班）；miss a flight（误机）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">book a flight（预订航班）</span><span class="chip">a connecting flight（转机航班）</span><span class="chip">miss a flight（误机）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/7524b79c29bb5df9.mp3">Our flight to Chicago has been delayed by two hours due to bad weather.</en>
+          <zh>由于恶劣天气，我们飞往芝加哥的航班延误了两个小时。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">23</span>
+        <span class="word">folder</span>
+        <span class="ipa">/ˈfoʊldər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">文件夹；用于存放和整理文件的纸质夹，也指电脑中存放文件的目录</div>
+        <div class="label">词根</div><div>fold（折叠）+ -er（表示器具的后缀）→ 可折叠以夹住文件的物品</div>
+        <div class="label">词源</div><div>fold 源自古英语 fealdan（折叠）；folder 原指折叠起来夹住文件的纸板或塑料夹，后也指计算机中存放文件的目录</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公文件高频：a file folder（文件夹）；keep documents in a folder（把文件放在文件夹里）；a shared folder（共享文件夹）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a file folder（文件夹）</span><span class="chip">keep documents in a folder（把文件放在文件夹里）</span><span class="chip">a shared folder（共享文件夹）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/5bbb559e32e6bbc3.mp3">Please put the signed contracts in the blue folder on my desk.</en>
+          <zh>请把已签署的合同放在我桌上的蓝色文件夹里。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">24</span>
+        <span class="word">notepad</span>
+        <span class="ipa">/ˈnoʊtpæd/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">记事本、便笺本；用于随手记录的一沓纸，也指电脑上的记事本程序</div>
+        <div class="label">词根</div><div>note（笔记）+ pad（便笺簿、一沓纸）→ 用来记笔记的便笺簿</div>
+        <div class="label">词源</div><div>note 来自古法语 note，源于拉丁语 nota（标记、记号）；pad 在此指粘连在一起的一沓纸。notepad 是会议和办公室中常见的书写用品</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公用品高频：jot down notes on a notepad（在记事本上随手记下）；a legal notepad（律师用横线便笺本）；bring a notepad（带上记事本）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">jot down notes on a notepad（在记事本上随手记下）</span><span class="chip">a legal notepad（律师用横线便笺本）</span><span class="chip">bring a notepad（带上记事本）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/329a07854228084c.mp3">Bring a notepad to the meeting so you can write down the action items.</en>
+          <zh>请带上记事本参加会议，以便记下待办事项。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">25</span>
+        <span class="word">fax</span>
+        <span class="ipa">/fæks/</span>
+        <span class="pos">n./v.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">传真；通过电话线路传送文件副本的方式，也指传真件本身；作动词指“用传真发送”</div>
+        <div class="label">词根</div><div>无常见词根；为 facsimile 的缩略</div>
+        <div class="label">词源</div><div>fax 是 facsimile（摹本、复制品）的缩略，facsimile 来自拉丁语 fac simile（做成相似的），由 fac（facere“做”的命令式）+ simile（相似的）构成。传真曾是办公室传送合同、订单和签名文件的常用方式</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公通信高频：send a fax（发传真）；receive a fax（收到传真）；a fax machine（传真机）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">send a fax（发传真）</span><span class="chip">receive a fax（收到传真）</span><span class="chip">a fax machine（传真机）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/70b757a2730df5b6.mp3">Please send a fax of the signed purchase order to the supplier today.</en>
+          <zh>请今天把已签署的采购订单传真给供应商。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">26</span>
+        <span class="word">report</span>
+        <span class="ipa">/rɪˈpɔːrt/</span>
+        <span class="pos">n./v.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">报告；就某一事项、项目进展或财务状况所作的书面或口头陈述；作动词指“报告、汇报”</div>
+        <div class="label">词根</div><div>re-（回）+ portare（携带）→ 把消息带回来</div>
+        <div class="label">词源</div><div>来自古法语 reporter，源于拉丁语 reportare（带回、报告），由 re-（回）+ portare（携带）构成；report 指把调查或工作的结果带回来告知他人</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">商务报告高频：submit a report（提交报告）；an annual report（年度报告）；a progress report（进度报告）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">submit a report（提交报告）</span><span class="chip">an annual report（年度报告）</span><span class="chip">a progress report（进度报告）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0dd49be5d8bbc6a0.mp3">The finance team will submit a quarterly report to the board next Monday.</en>
+          <zh>财务团队将于下周一向董事会提交季度报告。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">27</span>
+        <span class="word">marketing</span>
+        <span class="ipa">/ˈmɑːrkɪtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">市场营销；为推广和销售产品或服务而进行的调研、宣传、定价和销售活动</div>
+        <div class="label">词根</div><div>market（市场）+ -ing（名词后缀）→ 面向市场的活动</div>
+        <div class="label">词源</div><div>market 经古北部法语 market 来自拉丁语 mercatus（交易、集市），与 merx（商品）同源；marketing 指将产品推向市场并促成销售的一系列活动</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">市场营销高频：a marketing strategy（营销策略）；the marketing department（市场部）；marketing research（市场调研）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a marketing strategy（营销策略）</span><span class="chip">the marketing department（市场部）</span><span class="chip">marketing research（市场调研）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ff4fdd6d04222a5b.mp3">The marketing department is planning a campaign to promote the new service.</en>
+          <zh>市场部正在策划一场推广新服务的活动。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">28</span>
+        <span class="word">sales</span>
+        <span class="ipa">/seɪlz/</span>
+        <span class="pos">n. pl.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">销售额、销售量；出售商品或服务所获得的收入或数量；也指销售部门或销售工作</div>
+        <div class="label">词根</div><div>无常见词根；源自古英语 sala（出售）</div>
+        <div class="label">词源</div><div>源自古英语 sala（出售），与 sellan（给予、出售）同源；商务中 sales 既指销售业绩（销售额），也指销售活动或销售部门</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">销售业绩高频：increase sales（提高销售额）；a sales target（销售目标）；the sales department（销售部）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">increase sales（提高销售额）</span><span class="chip">a sales target（销售目标）</span><span class="chip">the sales department（销售部）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a0e7b091f55e917a.mp3">Sales increased by twelve percent after the company launched its online store.</en>
+          <zh>公司推出网店后，销售额增长了百分之十二。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">29</span>
+        <span class="word">advertising</span>
+        <span class="ipa">/ˈædvərtaɪzɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">广告宣传、广告业；通过各种媒体向公众推广产品、服务或品牌的活动</div>
+        <div class="label">词根</div><div>advertise（做广告）+ -ing（名词后缀）→ 做广告的活动</div>
+        <div class="label">词源</div><div>advertise 来自古法语 avertiss-，为 avertir（通知、告知）的词干，源于拉丁语 advertere（转向、注意），由 ad-（向）+ vertere（转）构成；advertising 指整体的广告宣传活动，而 advertisement 指具体的一则广告</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">广告宣传高频：an advertising campaign（广告宣传活动）；advertising costs（广告费用）；an advertising agency（广告公司）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">an advertising campaign（广告宣传活动）</span><span class="chip">advertising costs（广告费用）</span><span class="chip">an advertising agency（广告公司）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/3655015c4ac1e8cf.mp3">The company plans to increase its advertising budget before the holiday season.</en>
+          <zh>该公司计划在节日季前增加广告预算。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">30</span>
+        <span class="word">terms-of-payment</span>
+        <span class="ipa">/ˌtɜːrmz əv ˈpeɪmənt/</span>
+        <span class="pos">n. pl.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">付款条件、支付条款；合同或发票中规定付款时间、方式和金额的条款</div>
+        <div class="label">词根</div><div>terms（条款）+ of + payment（付款）→ 关于付款的条款</div>
+        <div class="label">词源</div><div>term 来自古法语 terme，源于拉丁语 terminus（界限、终点），复数 terms 指双方约定的条件；payment 来自 pay 加名词后缀 -ment。terms of payment 是合同和发票上的标准条款，如 net 30（30 天内付款）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同付款高频：agree on the terms of payment（商定付款条件）；favorable terms of payment（优惠的付款条件）；state the terms of payment（注明付款条件）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">agree on the terms of payment（商定付款条件）</span><span class="chip">favorable terms of payment（优惠的付款条件）</span><span class="chip">state the terms of payment（注明付款条件）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/09f2a5424864dfd0.mp3">The terms of payment are stated at the bottom of the invoice.</en>
+          <zh>付款条件注明在发票底部。</zh>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    托业商务高频 · 每日 30 词 · Quiet Paper · 风
+  </footer>
+</div>
+<script src="../assets/speak.js" defer></script>
+</body>
+</html>
