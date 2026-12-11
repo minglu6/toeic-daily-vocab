@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日托业单词 · 12/11 ×30</title>
+<style>
+
+
+
+
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #F2EDE6;
+    --bg-card: #FFFcf8;
+    --accent: #3D7A5C;
+    --accent-soft: #E4EFE8;
+    --text-primary: #0f0e0e;
+    --text-body: #4a525a;
+    --text-muted: #8b949e;
+    --rule: #E6E0D6;
+    --dark: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FAF7F2;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  #sheet {
+    width: min(816px, 100%);
+    margin: 0 auto;
+    background: var(--bg-page);
+    padding: 0 0 40px;
+    min-height: 100vh;
+  }
+  .cover {
+    background: var(--dark);
+    color: #f5f2ec;
+    padding: 36px 44px 32px;
+  }
+  .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8b5a0;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #b8b2a8;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #7a8078;
+  }
+  .list { padding: 28px 44px 0; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(15,14,14,0.03);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .word {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .ipa {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .pos {
+    margin-left: 2px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding-top: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .meaning { color: var(--text-primary); font-weight: 500; }
+  .collos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-primary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+  .ex { margin-top: 2px; }
+  .ex en {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .ex zh {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .footer {
+    margin: 22px 44px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .kaodian {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .label.kaodian-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 0 18px;
+  }
+
+</style>
+<link rel="stylesheet" href="../assets/speak.css" />
+</head>
+<body>
+<div id="sheet">
+  <header class="cover">
+    <div class="tag">TOEIC · Daily Vocab</div>
+    <h1>今日托业单词</h1>
+    <p class="sub">商务高频 ×30 · 词义 / 词根 / 词源 / 考点 / 搭配 / 例句</p>
+    <div class="meta">
+      <span>2026.12.11</span>
+      <span>风</span>
+    </div>
+  </header>
+
+  <div class="list">
+    <div class="accent-bar"></div>
+    <article class="card">
+      <div class="head">
+        <span class="num">01</span>
+        <span class="word">motion</span>
+        <span class="ipa">/ˈmoʊʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">动议、提议；在会议中正式提出、供与会者讨论并表决的建议；也指运动、动作</div>
+        <div class="label">词根</div><div>mot（移动）+ -ion（名词后缀）→ 推动议题向前的提议</div>
+        <div class="label">词源</div><div>来自古法语 motion，源于拉丁语 motio（运动），由 movere（移动）派生；在议会和会议用语中，motion 指正式提出的议案，通常需有人附议后才能进入讨论和表决</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议流程高频：make a motion（提出动议）；second a motion（附议）；carry a motion（通过动议）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">make a motion（提出动议）</span><span class="chip">second a motion（附议）</span><span class="chip">carry a motion（通过动议）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/3e417940e2e8176d.mp3">The board member made a motion to approve the new budget, and it was seconded immediately.</en>
+          <zh>董事会成员提出动议批准新预算，该动议随即获得附议。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">02</span>
+        <span class="word">adjournment</span>
+        <span class="ipa">/əˈdʒɜːrnmənt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">休会、散会；会议暂时中止，稍后或改日再继续</div>
+        <div class="label">词根</div><div>adjourn（休会）+ -ment（名词后缀）→ 休会这件事</div>
+        <div class="label">词源</div><div>adjourn 来自古法语 ajorner（指定日期），由 a-（到）+ jorn（一天，源于拉丁语 diurnus“每日的”）构成，原指把事情推到另一天；adjournment 指会议暂停或延期举行</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议流程高频：adjourn the meeting（休会）；propose an adjournment（提议休会）；at the adjournment of the meeting（会议休会时）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">adjourn the meeting（休会）</span><span class="chip">propose an adjournment（提议休会）</span><span class="chip">until the adjournment（直到休会）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/85c31472a7ca0d0c.mp3">After three hours of debate, the chair announced the adjournment of the meeting until Monday.</en>
+          <zh>经过三个小时的辩论，主席宣布会议休会，周一再继续。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">03</span>
+        <span class="word">vote</span>
+        <span class="ipa">/voʊt/</span>
+        <span class="pos">n./v.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">投票、表决；以投票方式表达意见或作出决定，也指所投的一票或表决结果</div>
+        <div class="label">词根</div><div>无（来自拉丁语 votum“誓愿、愿望”）</div>
+        <div class="label">词源</div><div>来自拉丁语 votum（誓愿、愿望、许诺），源于 vovere（许愿）；中世纪拉丁语中 votum 也指表达意愿的选择，后演变为“投票”之意</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议表决高频：take a vote（进行表决）；vote on a proposal（就提案投票）；a majority vote（多数票）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">take a vote（进行表决）</span><span class="chip">vote on a proposal（就提案投票）</span><span class="chip">a unanimous vote（全票一致）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/175546991b2207a0.mp3">The shareholders will vote on the merger proposal at the annual meeting.</en>
+          <zh>股东将在年度大会上就合并提案进行投票。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">04</span>
+        <span class="word">negotiation</span>
+        <span class="ipa">/nɪˌɡoʊʃiˈeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">谈判、协商；双方或多方为达成协议而进行的讨论和讨价还价</div>
+        <div class="label">词根</div><div>negoti（交易、事务）+ -ation（名词后缀）→ 就事务进行商谈</div>
+        <div class="label">词源</div><div>来自拉丁语 negotiatio（交易、买卖），源于 negotiari（做生意），由 neg-（不）+ otium（闲暇）构成，意为“没有空闲、忙于事务”；negotiation 指为达成一致而进行的商谈</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">商务谈判高频：enter into negotiations（开始谈判）；contract negotiations（合同谈判）；a negotiation strategy（谈判策略）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">enter into negotiations（开始谈判）</span><span class="chip">contract negotiations（合同谈判）</span><span class="chip">a successful negotiation（成功的谈判）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/14691624ab618706.mp3">The two companies are still in negotiation over the terms of the supply agreement.</en>
+          <zh>两家公司仍在就供货协议的条款进行谈判。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">05</span>
+        <span class="word">hiring</span>
+        <span class="ipa">/ˈhaɪərɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">招聘、雇用；企业招募并雇用新员工的过程</div>
+        <div class="label">词根</div><div>hire（雇用）+ -ing（名词后缀）→ 雇用这一行为</div>
+        <div class="label">词源</div><div>hire 源自古英语 hȳrian（雇用、租用），与古弗里西亚语 hēra 同源；hiring 指组织招募人员的活动，常见于招聘启事和人事公告</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">招聘高频：a hiring freeze（招聘冻结）；the hiring process（招聘流程）；a hiring manager（招聘经理）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a hiring freeze（招聘冻结）</span><span class="chip">the hiring process（招聘流程）</span><span class="chip">a hiring decision（录用决定）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/2d2620530f6fcf8e.mp3">The company announced a hiring freeze until sales recover next quarter.</en>
+          <zh>公司宣布在下季度销售回升之前冻结招聘。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">06</span>
+        <span class="word">human-capital</span>
+        <span class="ipa">/ˌhjuːmən ˈkæpɪtl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">人力资本；员工所拥有的知识、技能、经验和健康等能创造经济价值的资源</div>
+        <div class="label">词根</div><div>human（人的）+ capital（资本）→ 以人为载体的资本</div>
+        <div class="label">词源</div><div>human 源于拉丁语 humanus（人的）；capital 源于拉丁语 caput（头），后指本金、资本。human capital 是经济学术语，由经济学家舒尔茨等人在二十世纪推广，强调人的能力和技能是一种可投资的资本</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">人力资源管理高频：invest in human capital（投资人力资本）；human capital development（人力资本开发）；human capital management（人力资本管理）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">invest in human capital（投资人力资本）</span><span class="chip">human capital development（人力资本开发）</span><span class="chip">human capital management（人力资本管理）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b73e9825a88d4c4f.mp3">The CEO believes that investing in human capital is the key to long-term growth.</en>
+          <zh>首席执行官认为投资人力资本是长期增长的关键。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">07</span>
+        <span class="word">intern</span>
+        <span class="ipa">/ˈɪntɜːrn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">实习生；在企业或机构中短期工作以获得实践经验的学生或新人</div>
+        <div class="label">词根</div><div>无（来自拉丁语 internus“内部的”）</div>
+        <div class="label">词源</div><div>来自法语 interne（内部的；住院实习医生），源于拉丁语 internus（内部的）；原指住在医院内的实习医生，后泛指在机构内实习的人员</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">实习招聘高频：a summer intern（暑期实习生）；hire an intern（雇用实习生）；an intern program（实习项目）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a summer intern（暑期实习生）</span><span class="chip">hire an intern（雇用实习生）</span><span class="chip">an intern position（实习岗位）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/922f3e17ca081dae.mp3">Each summer intern will be paired with a mentor in the marketing department.</en>
+          <zh>每位暑期实习生都将与市场部的一位导师配对。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">08</span>
+        <span class="word">trainee</span>
+        <span class="ipa">/ˌtreɪˈniː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">受训人员、培训生；正在接受职业培训的新员工</div>
+        <div class="label">词根</div><div>train（训练）+ -ee（表示动作承受者的后缀）→ 接受训练的人</div>
+        <div class="label">词源</div><div>train 来自古法语 trainer（拖、拉），后引申为“训练”；-ee 源于法语过去分词后缀 -é。trainee 指正在接受培训的人，常见于管理培训生项目</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">员工培训高频：a management trainee（管理培训生）；a trainee program（培训生项目）；a trainee position（培训生职位）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a management trainee（管理培训生）</span><span class="chip">a trainee program（培训生项目）</span><span class="chip">a trainee position（培训生职位）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/1480dfd1ad587bd5.mp3">New trainees will complete a two-week orientation before starting work on the production line.</en>
+          <zh>新培训生在生产线上岗前将完成两周的入职培训。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">09</span>
+        <span class="word">peer-review</span>
+        <span class="ipa">/ˌpɪr rɪˈvjuː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">同行评审、同事互评；由同等职位或同领域的人评估某人的工作、成果或表现</div>
+        <div class="label">词根</div><div>peer（同辈、同行）+ review（审查、评估）→ 由同行进行的评估</div>
+        <div class="label">词源</div><div>peer 来自古法语 per（同等的人），源于拉丁语 par（相等的）；review 来自法语 revoir（再看），由 re-（再）+ voir（看）构成。peer review 原多用于学术论文评审，也用于职场中的同事互评</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">绩效与质量评估高频：a peer review process（同行评审流程）；conduct a peer review（进行同行评审）；peer review feedback（同事互评反馈）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a peer review process（同行评审流程）</span><span class="chip">conduct a peer review（进行同行评审）</span><span class="chip">peer review feedback（同事互评反馈）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/63d4ffd182c7dc10.mp3">All project reports must go through a peer review before they are sent to the client.</en>
+          <zh>所有项目报告在发送给客户之前都必须经过同行评审。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">10</span>
+        <span class="word">punctuality</span>
+        <span class="ipa">/ˌpʌŋktʃuˈæləti/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">准时、守时；按时到达或按时完成任务的品质</div>
+        <div class="label">词根</div><div>punctual（准时的）+ -ity（名词后缀）→ 准时的品质</div>
+        <div class="label">词源</div><div>punctual 来自中世纪拉丁语 punctualis，源于拉丁语 punctum（点），原有“精确到点”之意；punctuality 指在约定时间准确出现或完成</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">职场礼仪高频：punctuality is important（守时很重要）；emphasize punctuality（强调守时）；attendance and punctuality（出勤与守时）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">emphasize punctuality（强调守时）</span><span class="chip">attendance and punctuality（出勤与守时）</span><span class="chip">a lack of punctuality（不守时）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/fb9d82f034ff1725.mp3">Punctuality is highly valued in our company, especially for client meetings.</en>
+          <zh>我们公司非常重视守时，尤其是在客户会议中。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="word">payday</span>
+        <span class="ipa">/ˈpeɪdeɪ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">发薪日、工资发放日；雇主向员工支付工资的日子</div>
+        <div class="label">词根</div><div>pay（支付）+ day（日子）→ 支付工资的日子</div>
+        <div class="label">词源</div><div>pay 来自古法语 paiier（支付、使满足），源于拉丁语 pacare（使平息、安抚）；day 源自古英语 dæg。payday 由两者复合而成，指固定发放工资的日期</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬福利高频：on payday（在发薪日）；the next payday（下一个发薪日）；a payday loan（发薪日贷款）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">on payday（在发薪日）</span><span class="chip">the next payday（下一个发薪日）</span><span class="chip">before payday（发薪日之前）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a167ac86982e13a8.mp3">Salaries are deposited directly into employees&#x27; bank accounts on payday.</en>
+          <zh>工资在发薪日直接存入员工的银行账户。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="word">perquisite</span>
+        <span class="ipa">/ˈpɜːrkwɪzɪt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">额外津贴、福利待遇；工资以外的额外好处，如公司配车、俱乐部会员资格等（常简称 perk）</div>
+        <div class="label">词根</div><div>per-（完全）+ quisit（寻求、获得）+ -e → 额外获得的东西</div>
+        <div class="label">词源</div><div>来自中世纪拉丁语 perquisitum（额外获得之物），源于拉丁语 perquirere（仔细搜寻），由 per-（完全）+ quaerere（寻求）构成；后指职位附带的额外收益，口语中常缩略为 perk</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">薪酬福利高频：perquisites of the job（职位附带的福利）；salary and perquisites（工资与额外福利）；executive perquisites（高管福利）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">perquisites of the job（职位附带的福利）</span><span class="chip">salary and perquisites（工资与额外福利）</span><span class="chip">executive perquisites（高管福利）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a819c8b4118476df.mp3">A company car and free parking are among the perquisites offered to senior managers.</en>
+          <zh>公司配车和免费停车是提供给高级经理的额外福利之一。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="word">dismissal</span>
+        <span class="ipa">/dɪsˈmɪsl/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">解雇、开除；雇主终止与员工的雇佣关系；也指驳回、不予考虑</div>
+        <div class="label">词根</div><div>dismiss（解雇、解散）+ -al（名词后缀）→ 解雇这一行为</div>
+        <div class="label">词源</div><div>dismiss 来自拉丁语 dimittere（送走、解散）的过去分词 dimissus，由 dis-（分开）+ mittere（送）构成，受古法语 desmettre 影响；dismissal 指被解除职务或被打发离开</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">人事管理高频：unfair dismissal（不公平解雇）；grounds for dismissal（解雇理由）；a dismissal notice（解雇通知）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">unfair dismissal（不公平解雇）</span><span class="chip">grounds for dismissal（解雇理由）</span><span class="chip">a dismissal notice（解雇通知）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a4914e83eecf3e24.mp3">The employee filed a complaint claiming that her dismissal was unfair.</en>
+          <zh>该员工提出投诉，声称她被解雇是不公平的。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">14</span>
+        <span class="word">operating-cost</span>
+        <span class="ipa">/ˈɑːpəreɪtɪŋ kɔːst/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">运营成本、经营成本；企业维持日常运营所产生的费用，如人工、租金、水电等</div>
+        <div class="label">词根</div><div>operating（运营的）+ cost（成本）→ 运营所产生的成本</div>
+        <div class="label">词源</div><div>operate 来自拉丁语 operari（工作、劳动），源于 opus（工作）；cost 来自古法语 coster，源于拉丁语 constare（花费、价值为）。operating cost 指企业日常经营的开支</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务成本高频：reduce operating costs（降低运营成本）；annual operating costs（年度运营成本）；operating cost ratio（运营成本比率）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">reduce operating costs（降低运营成本）</span><span class="chip">annual operating costs（年度运营成本）</span><span class="chip">rising operating costs（不断上升的运营成本）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b60de84eadfd2747.mp3">Installing energy-efficient lighting helped the factory reduce its operating costs.</en>
+          <zh>安装节能照明帮助工厂降低了运营成本。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="word">overheads</span>
+        <span class="ipa">/ˈoʊvərhedz/</span>
+        <span class="pos">n. pl.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">间接费用、日常开支；企业运营中不直接归属于某一产品的费用，如租金、水电、管理费用（英式常用复数）</div>
+        <div class="label">词根</div><div>over（在上）+ head（头）→ 位于“头顶”之上的固定开支</div>
+        <div class="label">词源</div><div>由 over（在……之上）与 head（头）复合，十九世纪末在英国会计用语中指不直接计入生产成本、而是分摊到整体经营上的费用；英式英语常用复数 overheads，美式多用 overhead</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务成本高频：cut overheads（削减间接费用）；high overheads（高额间接费用）；office overheads（办公室日常开支）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">cut overheads（削减间接费用）</span><span class="chip">high overheads（高额间接费用）</span><span class="chip">office overheads（办公室日常开支）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/1d1504828b7c22aa.mp3">By moving to a smaller office, the firm was able to cut its overheads significantly.</en>
+          <zh>通过搬到更小的办公室，该公司得以大幅削减间接费用。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">16</span>
+        <span class="word">receivables</span>
+        <span class="ipa">/rɪˈsiːvəblz/</span>
+        <span class="pos">n. pl.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">应收款项、应收账款；企业因赊销商品或提供服务而应向客户收取的款项</div>
+        <div class="label">词根</div><div>receive（收到）+ -able（可……的）+ -s（复数）→ 可以收取的款项</div>
+        <div class="label">词源</div><div>receive 来自古法语 receivre，源于拉丁语 recipere（收回、接受），由 re-（回）+ capere（拿取）构成；receivables 在会计中指企业有权收回的款项</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会计高频：accounts receivables（应收账款）；collect receivables（收回应收款项）；outstanding receivables（未收回的应收款项）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">accounts receivables（应收账款）</span><span class="chip">collect receivables（收回应收款项）</span><span class="chip">outstanding receivables（未收回的应收款项）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/594f9a49371f389f.mp3">The accounting department sends reminders to customers with overdue receivables.</en>
+          <zh>会计部门会向有逾期应收款项的客户发送提醒。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">17</span>
+        <span class="word">payables</span>
+        <span class="ipa">/ˈpeɪəblz/</span>
+        <span class="pos">n. pl.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">应付款项、应付账款；企业因赊购商品或服务而应向供应商支付的款项</div>
+        <div class="label">词根</div><div>pay（支付）+ -able（可……的）+ -s（复数）→ 需要支付的款项</div>
+        <div class="label">词源</div><div>pay 来自古法语 paiier（支付），源于拉丁语 pacare（使平息、清偿）；-able 表示“可……的”。payables 在会计中指企业应付未付的款项，与 receivables 相对</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会计高频：accounts payables（应付账款）；outstanding payables（未付的应付款项）；manage payables（管理应付款项）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">accounts payables（应付账款）</span><span class="chip">outstanding payables（未付的应付款项）</span><span class="chip">manage payables（管理应付款项）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/f3ed771d97b8dd65.mp3">Please make sure all payables are settled before the end of the fiscal year.</en>
+          <zh>请确保所有应付款项在财政年度结束前结清。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">18</span>
+        <span class="word">vat</span>
+        <span class="ipa">/ˌviː eɪ ˈtiː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">增值税（value-added tax 的缩写）；对商品或服务在各流通环节新增价值征收的税</div>
+        <div class="label">词根</div><div>无（缩略词：value-added tax）</div>
+        <div class="label">词源</div><div>VAT 是 value-added tax 的首字母缩写；该税种由法国税务官员莫里斯·洛雷于二十世纪五十年代推动实施，后被欧盟及许多国家采用，按商品或服务在每个环节新增的价值征税</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">税务与发票高频：include VAT（含增值税）；VAT rate（增值税税率）；VAT invoice（增值税发票）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">prices include VAT（价格含增值税）</span><span class="chip">the VAT rate（增值税税率）</span><span class="chip">a VAT invoice（增值税发票）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b74fe2992e073864.mp3">All prices listed in the catalog include VAT unless otherwise stated.</en>
+          <zh>除非另有说明，目录中列出的所有价格均含增值税。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">19</span>
+        <span class="word">treasurer</span>
+        <span class="ipa">/ˈtreʒərər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">财务主管、司库；负责管理组织资金、财务记录和资金运作的人</div>
+        <div class="label">词根</div><div>treasure（财富、宝藏）+ -er（表示人的后缀）→ 掌管财富的人</div>
+        <div class="label">词源</div><div>来自古法语 tresorier，源于 tresor（宝藏），可追溯至拉丁语 thesaurus（宝库），再源于希腊语 thēsauros（储藏、宝库）；treasurer 指负责保管和运用资金的官员</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务职位高频：the company treasurer（公司财务主管）；the club treasurer（俱乐部司库）；elect a treasurer（选举司库）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">the company treasurer（公司财务主管）</span><span class="chip">the club treasurer（俱乐部司库）</span><span class="chip">report to the treasurer（向财务主管汇报）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/077bb3de387a2738.mp3">The treasurer will present the annual financial report at the shareholders&#x27; meeting.</en>
+          <zh>财务主管将在股东大会上提交年度财务报告。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">20</span>
+        <span class="word">bank-charge</span>
+        <span class="ipa">/ˈbæŋk tʃɑːrdʒ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">银行手续费、银行收费；银行因提供账户管理、转账或其他服务而收取的费用</div>
+        <div class="label">词根</div><div>bank（银行）+ charge（收费）→ 银行收取的费用</div>
+        <div class="label">词源</div><div>bank 来自意大利语 banca（长凳、柜台），因早期钱币兑换商在长凳上交易而得名；charge 来自古法语 chargier（装载），源于拉丁语 carricare。bank charge 指银行对客户收取的服务费用</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">银行业务高频：a monthly bank charge（每月银行手续费）；avoid bank charges（避免银行手续费）；incur a bank charge（产生银行手续费）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a monthly bank charge（每月银行手续费）</span><span class="chip">avoid bank charges（避免银行手续费）</span><span class="chip">waive the bank charge（免除银行手续费）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0a113fd6aed6af01.mp3">Customers can avoid the monthly bank charge by keeping a minimum balance in their accounts.</en>
+          <zh>客户只要在账户中保持最低余额，就可以避免每月的银行手续费。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">21</span>
+        <span class="word">single-room</span>
+        <span class="ipa">/ˌsɪŋɡl ˈruːm/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">单人间；酒店中供一人入住、通常配一张单人床或双人床的客房</div>
+        <div class="label">词根</div><div>single（单一的）+ room（房间）→ 供一人使用的房间</div>
+        <div class="label">词源</div><div>single 来自古法语 sengle，源于拉丁语 singulus（单个的）；room 源自古英语 rūm（空间）。single room 是酒店预订中表示一人入住客房的常用说法</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店预订高频：book a single room（预订单人间）；a single room rate（单人间价格）；reserve a single room（预订单人间）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">book a single room（预订单人间）</span><span class="chip">a single room rate（单人间价格）</span><span class="chip">a single room for two nights（住两晚的单人间）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b5d3d15b78bc164b.mp3">I would like to book a single room for three nights, checking in on Thursday.</en>
+          <zh>我想预订一间单人间，住三晚，周四入住。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">22</span>
+        <span class="word">double-room</span>
+        <span class="ipa">/ˌdʌbl ˈruːm/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">双人间；酒店中供两人入住、配一张双人床或两张单人床的客房</div>
+        <div class="label">词根</div><div>double（双倍的）+ room（房间）→ 供两人使用的房间</div>
+        <div class="label">词源</div><div>double 来自古法语 doble，源于拉丁语 duplus（两倍的），由 duo（二）构成；room 源自古英语 rūm（空间）。double room 是酒店预订中表示两人入住客房的常用说法</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店预订高频：book a double room（预订双人间）；upgrade to a double room（升级到双人间）；a double room with a view（带景观的双人间）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">book a double room（预订双人间）</span><span class="chip">upgrade to a double room（升级到双人间）</span><span class="chip">a double room with a sea view（海景双人间）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ff1a1e0f8407cc4e.mp3">The couple reserved a double room with a sea view for their anniversary weekend.</en>
+          <zh>这对夫妇为他们的周年纪念周末预订了一间海景双人间。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">23</span>
+        <span class="word">time-zone</span>
+        <span class="ipa">/ˈtaɪm zoʊn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">时区；地球上采用同一标准时间的区域</div>
+        <div class="label">词根</div><div>time（时间）+ zone（区域）→ 使用同一时间的区域</div>
+        <div class="label">词源</div><div>time 源自古英语 tīma（时间）；zone 来自拉丁语 zona，源于希腊语 zōnē（腰带、地带）。时区制度于十九世纪末随铁路和电报发展而确立，time zone 指采用统一标准时间的地区</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">国际商务与差旅高频：different time zones（不同时区）；across time zones（跨时区）；a time zone difference（时差）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">different time zones（不同时区）</span><span class="chip">across time zones（跨时区）</span><span class="chip">adjust to a new time zone（适应新时区）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/39e0fe1d8c883e47.mp3">Because our team works across several time zones, we schedule calls early in the morning.</en>
+          <zh>由于我们的团队分布在多个时区，我们把电话会议安排在清晨。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">24</span>
+        <span class="word">left-luggage</span>
+        <span class="ipa">/ˌleft ˈlʌɡɪdʒ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">行李寄存；车站、机场等场所供旅客临时存放行李的服务或处所（英式用语）</div>
+        <div class="label">词根</div><div>left（留下的）+ luggage（行李）→ 留下寄存的行李</div>
+        <div class="label">词源</div><div>left 是 leave（留下）的过去分词，源自古英语 lǣfan；luggage 由 lug（拖、拉）+ -age 构成，原指拖运的行李。left-luggage 是英式英语，指旅客暂时留下的行李及其寄存处，美式常用 baggage check 或 luggage storage</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">车站与机场高频：a left-luggage office（行李寄存处）；left-luggage lockers（行李寄存柜）；the left-luggage facility（行李寄存设施）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a left-luggage office（行李寄存处）</span><span class="chip">left-luggage lockers（行李寄存柜）</span><span class="chip">the left-luggage facility（行李寄存设施）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/5aa59db866162b68.mp3">You can leave your suitcases at the left-luggage office while you explore the city.</en>
+          <zh>游览城市期间，您可以把行李箱存放在行李寄存处。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">25</span>
+        <span class="word">binder-clip</span>
+        <span class="ipa">/ˈbaɪndər klɪp/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">长尾夹、燕尾夹；用来夹住一叠纸张的带金属手柄的夹子</div>
+        <div class="label">词根</div><div>binder（装订物）+ clip（夹子）→ 用于装订纸张的夹子</div>
+        <div class="label">词源</div><div>bind 源自古英语 bindan（捆绑）；clip 源自古英语 clyppan（拥抱、夹住）。binder clip 指带有可折叠金属手柄、能夹住较厚纸叠的办公夹子</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公用品高频：a box of binder clips（一盒长尾夹）；hold papers with a binder clip（用长尾夹夹住文件）；large binder clips（大号长尾夹）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a box of binder clips（一盒长尾夹）</span><span class="chip">hold papers with a binder clip（用长尾夹夹住文件）</span><span class="chip">large binder clips（大号长尾夹）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/3b7e19a2dee72407.mp3">Please use a binder clip to keep the contract pages together instead of stapling them.</en>
+          <zh>请用长尾夹把合同页夹在一起，不要用订书钉装订。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">26</span>
+        <span class="word">file-folder</span>
+        <span class="ipa">/ˈfaɪl ˌfoʊldər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">文件夹；用来分类存放和整理文件的折叠纸夹</div>
+        <div class="label">词根</div><div>file（档案、文件）+ folder（折叠夹）→ 存放档案的折叠夹</div>
+        <div class="label">词源</div><div>file 来自法语 fil（线），源于拉丁语 filum（线），因旧时用线串起文件归档而得名；folder 来自 fold（折叠），源自古英语 fealdan。file folder 指可折叠、用于分类存放文件的纸夹</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公用品与文件管理高频：a manila file folder（马尼拉纸文件夹）；label a file folder（给文件夹贴标签）；keep documents in a file folder（把文件放在文件夹中）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a manila file folder（马尼拉纸文件夹）</span><span class="chip">label a file folder（给文件夹贴标签）</span><span class="chip">keep documents in a file folder（把文件放在文件夹中）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/63fc48680ebe9894.mp3">Each client&#x27;s documents are kept in a separate file folder labeled with the account number.</en>
+          <zh>每位客户的文件都单独存放在一个标有账户编号的文件夹中。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">27</span>
+        <span class="word">branding</span>
+        <span class="ipa">/ˈbrændɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">品牌建设、品牌塑造；通过名称、标志、设计和宣传塑造品牌形象的过程</div>
+        <div class="label">词根</div><div>brand（品牌）+ -ing（名词后缀）→ 打造品牌的过程</div>
+        <div class="label">词源</div><div>brand 源自古英语 brand（燃烧、烙印），源于古诺尔斯语 brandr；原指给牲畜烙上的印记以表明归属，后引申为商品的商标和品牌；branding 指塑造品牌形象的活动</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">市场营销高频：a branding strategy（品牌策略）；branding campaign（品牌推广活动）；corporate branding（企业品牌建设）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a branding strategy（品牌策略）</span><span class="chip">a branding campaign（品牌推广活动）</span><span class="chip">corporate branding（企业品牌建设）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a46720ba91d5b084.mp3">The agency was hired to develop a new branding strategy for the online retailer.</en>
+          <zh>该代理机构受聘为这家在线零售商制定新的品牌策略。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">28</span>
+        <span class="word">market-trend</span>
+        <span class="ipa">/ˈmɑːrkɪt trend/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">市场趋势；市场在需求、价格、消费偏好等方面的发展方向或变化态势</div>
+        <div class="label">词根</div><div>market（市场）+ trend（趋势）→ 市场的走向</div>
+        <div class="label">词源</div><div>market 来自古北方法语 market，源于拉丁语 mercatus（交易、市场）；trend 源自古英语 trendan（转动、转向），后指事物发展的方向。market trend 指市场变化的总体走向</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">市场分析高频：follow market trends（追随市场趋势）；analyze market trends（分析市场趋势）；current market trends（当前市场趋势）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">follow market trends（追随市场趋势）</span><span class="chip">analyze market trends（分析市场趋势）</span><span class="chip">current market trends（当前市场趋势）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/2d238a202fa69791.mp3">The report analyzes current market trends in the electric vehicle industry.</en>
+          <zh>该报告分析了电动汽车行业当前的市场趋势。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">29</span>
+        <span class="word">telemarketing</span>
+        <span class="ipa">/ˈtelimɑːrkɪtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">电话营销；通过电话向潜在客户推销产品或服务的营销方式</div>
+        <div class="label">词根</div><div>tele-（远距离）+ marketing（营销）→ 远程进行的营销</div>
+        <div class="label">词源</div><div>tele- 源于希腊语 tēle（远）；marketing 来自 market（市场）。telemarketing 一词出现于二十世纪后期，指借助电话进行的销售和推广活动</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">销售推广高频：a telemarketing campaign（电话营销活动）；a telemarketing firm（电话营销公司）；telemarketing calls（电话营销来电）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a telemarketing campaign（电话营销活动）</span><span class="chip">a telemarketing firm（电话营销公司）</span><span class="chip">telemarketing calls（电话营销来电）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/fb6832b263fe39bb.mp3">The insurance company launched a telemarketing campaign to reach new customers.</en>
+          <zh>这家保险公司发起了一场电话营销活动以接触新客户。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">30</span>
+        <span class="word">renewal-option</span>
+        <span class="ipa">/rɪˈnuːəl ˌɑːpʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">续约选择权、续期选项；合同中允许一方在期满后选择延长合同期限的条款或权利</div>
+        <div class="label">词根</div><div>renewal（续签、更新）+ option（选择权）→ 选择续签的权利</div>
+        <div class="label">词源</div><div>renew 由 re-（再）+ new（新）构成，renewal 指续签、更新；option 来自拉丁语 optio（选择），源于 optare（选择）。renewal option 是租赁和合同中常见的条款，允许在原期限届满后续期</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同条款高频：exercise a renewal option（行使续约选择权）；a lease renewal option（租约续期选择权）；include a renewal option（包含续约选择权）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">exercise a renewal option（行使续约选择权）</span><span class="chip">a lease renewal option（租约续期选择权）</span><span class="chip">include a renewal option（包含续约选择权）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ee07b75c752a2781.mp3">The lease includes a renewal option that allows the tenant to extend the term for two more years.</en>
+          <zh>该租约包含续期选择权，允许租户将租期再延长两年。</zh>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    托业商务高频 · 每日 30 词 · Quiet Paper · 风
+  </footer>
+</div>
+<script src="../assets/speak.js" defer></script>
+</body>
+</html>
