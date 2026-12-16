@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日托业单词 · 12/16 ×30</title>
+<style>
+
+
+
+
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #F2EDE6;
+    --bg-card: #FFFcf8;
+    --accent: #3D7A5C;
+    --accent-soft: #E4EFE8;
+    --text-primary: #0f0e0e;
+    --text-body: #4a525a;
+    --text-muted: #8b949e;
+    --rule: #E6E0D6;
+    --dark: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FAF7F2;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  #sheet {
+    width: min(816px, 100%);
+    margin: 0 auto;
+    background: var(--bg-page);
+    padding: 0 0 40px;
+    min-height: 100vh;
+  }
+  .cover {
+    background: var(--dark);
+    color: #f5f2ec;
+    padding: 36px 44px 32px;
+  }
+  .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8b5a0;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #b8b2a8;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    gap: 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #7a8078;
+  }
+  .list { padding: 28px 44px 0; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(15,14,14,0.03);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .word {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .ipa {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .pos {
+    margin-left: 2px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding-top: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .meaning { color: var(--text-primary); font-weight: 500; }
+  .collos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-primary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+  .ex { margin-top: 2px; }
+  .ex en {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .ex zh {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .footer {
+    margin: 22px 44px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .kaodian {
+    color: var(--text-primary);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .label.kaodian-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-bar {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 0 18px;
+  }
+
+</style>
+<link rel="stylesheet" href="../assets/speak.css" />
+</head>
+<body>
+<div id="sheet">
+  <header class="cover">
+    <div class="tag">TOEIC · Daily Vocab</div>
+    <h1>今日托业单词</h1>
+    <p class="sub">商务高频 ×30 · 词义 / 词根 / 词源 / 考点 / 搭配 / 例句</p>
+    <div class="meta">
+      <span>2026.12.16</span>
+      <span>风</span>
+    </div>
+  </header>
+
+  <div class="list">
+    <div class="accent-bar"></div>
+    <article class="card">
+      <div class="head">
+        <span class="num">01</span>
+        <span class="word">screening</span>
+        <span class="ipa">/ˈskriːnɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">筛选、审查；对应聘者、文件或申请进行初步审核，以决定是否进入下一轮</div>
+        <div class="label">词根</div><div>screen（筛、遮）+ -ing（名词后缀）→ 把不合格的筛掉</div>
+        <div class="label">词源</div><div>screen 源自古法语 escren（屏风、遮挡物），后引申为筛网；screening 指用筛子过滤，职场中指对应聘者或材料做初步筛选</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR 高频：initial screening（初步筛选）；resume screening（简历筛选）；security screening（安全检查）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">initial screening（初步筛选）</span><span class="chip">resume screening（简历筛选）</span><span class="chip">candidate screening（候选人筛选）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e233e7971a7579c9.mp3">Human resources completed the initial screening of applications before scheduling interviews.</en>
+          <zh>人力资源部在安排面试前完成了申请材料的初步筛选。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">02</span>
+        <span class="word">interviewee</span>
+        <span class="ipa">/ˌɪntərvjuːˈiː/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">面试者、受访者；接受面试或访谈的人</div>
+        <div class="label">词根</div><div>interview（面试）+ -ee（承受动作的人）→ 被面试的人</div>
+        <div class="label">词源</div><div>interview 来自法语 entrevue（会面），由 entre-（相互）+ voir（看见）构成；-ee 来自法语过去分词后缀，表示动作的承受者</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR 招聘高频：a prospective interviewee（准面试者）；与 interviewer（面试官）相对；the interviewee&#x27;s responses（受访者的回答）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a prospective interviewee（准面试者）</span><span class="chip">prepare the interviewee（让受访者做好准备）</span><span class="chip">the interviewee&#x27;s responses（受访者的回答）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0cffa856f7d2eeaa.mp3">Each interviewee was asked to describe a project they had managed from start to finish.</en>
+          <zh>每位面试者都被要求描述一个自己从头到尾负责的项目。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">03</span>
+        <span class="word">governance</span>
+        <span class="ipa">/ˈɡʌvərnəns/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">治理、管理机制；公司或组织制定规则、监督决策并承担责任的方式</div>
+        <div class="label">词根</div><div>govern（统治、管理）+ -ance（名词后缀）→ 管理与监督的方式</div>
+        <div class="label">词源</div><div>由 govern 加名词后缀 -ance 构成；govern 来自古法语 governer，源出拉丁语 gubernare（掌舵、管理），后者借自希腊语 kybernan（掌舵）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">公司治理高频：corporate governance（公司治理）；good governance（良好治理）；governance structure（治理结构）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">corporate governance（公司治理）</span><span class="chip">good governance（良好治理）</span><span class="chip">a governance structure（治理结构）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d4c8afa79e09992c.mp3">The board reviewed its corporate governance practices before publishing the annual report.</en>
+          <zh>董事会在发布年度报告之前审查了公司的治理做法。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">04</span>
+        <span class="word">certification</span>
+        <span class="ipa">/ˌsɜːrtɪfɪˈkeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">认证、资格证书；由权威机构确认某人具备某项技能或某产品符合标准的证明</div>
+        <div class="label">词根</div><div>cert（确定）+ -ify（使成为）+ -ation（名词后缀）→ 使之确定并加以证明</div>
+        <div class="label">词源</div><div>来自拉丁语 certificare（证明、确认），由 certus（确定的）+ facere（做）构成，经古法语 certification 进入英语</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR 与合规高频：professional certification（专业认证）；obtain certification（获得认证）；certification requirements（认证要求）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">professional certification（专业认证）</span><span class="chip">obtain certification（获得认证）</span><span class="chip">a certification program（认证课程）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/148df3465793c6b0.mp3">The new safety certification is required for all technicians who work on the production line.</en>
+          <zh>所有在生产线上工作的技术人员都必须取得新的安全认证。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">05</span>
+        <span class="word">tardiness</span>
+        <span class="ipa">/ˈtɑːrdinəs/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">迟到、拖拉；上班、开会或交付未能按时到达或完成</div>
+        <div class="label">词根</div><div>tardy（迟到的）+ -ness（名词后缀）→ 迟到的状态</div>
+        <div class="label">词源</div><div>tardy 来自法语 tardif（迟缓的），源出拉丁语 tardus（慢的）；-ness 为古英语名词后缀，表示状态</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR 考勤高频：habitual tardiness（经常迟到）；a tardiness policy（迟到规定）；report tardiness（报告迟到情况）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">habitual tardiness（经常迟到）</span><span class="chip">a tardiness policy（迟到规定）</span><span class="chip">report tardiness（报告迟到情况）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/21d2c9c22586dae4.mp3">Repeated tardiness may be noted in an employee&#x27;s attendance record and discussed during the annual review.</en>
+          <zh>多次迟到可能会被记入员工的考勤记录，并在年度考核中讨论。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">06</span>
+        <span class="word">assessment</span>
+        <span class="ipa">/əˈsesmənt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">评估、考核；对员工表现、风险、需求或价值作出的系统性判断</div>
+        <div class="label">词根</div><div>assess（评估）+ -ment（名词后缀）→ 评估的行为或结果</div>
+        <div class="label">词源</div><div>assess 来自拉丁语 assessus，是 assidere（坐在旁边）的过去分词，后引申为估定税额；assessment 即评估、核定</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">HR 与绩效高频：performance assessment（绩效评估）；needs assessment（需求评估）；risk assessment（风险评估）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">performance assessment（绩效评估）</span><span class="chip">risk assessment（风险评估）</span><span class="chip">conduct an assessment（进行评估）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/c1551af09b48e930.mp3">Managers will complete a performance assessment for each team member before the end of the quarter.</en>
+          <zh>经理们将在本季度结束前为每位团队成员完成绩效评估。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">07</span>
+        <span class="word">compliant</span>
+        <span class="ipa">/kəmˈplaɪənt/</span>
+        <span class="pos">adj.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">合规的、符合规定的；遵守法律、合同、标准或公司政策</div>
+        <div class="label">词根</div><div>comply（遵守）+ -ant（形容词后缀）→ 遵守规定的</div>
+        <div class="label">词源</div><div>由 comply 加形容词后缀 -ant 构成；comply 来自意大利语 complire，源出拉丁语 complere（完成、满足），后指遵从要求</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同与合规高频：be compliant with regulations（符合法规）；fully compliant（完全合规）；non-compliant（不合规的）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">be compliant with regulations（符合法规）</span><span class="chip">fully compliant（完全合规）</span><span class="chip">a compliant process（合规流程）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ae644ca6c0c3dbc2.mp3">The audit confirmed that the new billing process is compliant with industry regulations.</en>
+          <zh>审计确认新的开票流程符合行业法规。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">08</span>
+        <span class="word">proprietary</span>
+        <span class="ipa">/prəˈpraɪəteri/</span>
+        <span class="pos">adj.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">专有的；归某公司所有、受法律保护且不得擅自使用的</div>
+        <div class="label">词根</div><div>propri（自己的）+ -etary（形容词后缀）→ 属于所有者的</div>
+        <div class="label">词源</div><div>来自晚期拉丁语 proprietarius（所有者的），源出 proprietas（所有权），再源出 proprius（自己的、特有的）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同与知识产权高频：proprietary information（专有信息）；proprietary software（专有软件）；proprietary rights（专有权）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">proprietary information（专有信息）</span><span class="chip">proprietary software（专有软件）</span><span class="chip">proprietary rights（专有权）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/432d765db616c81e.mp3">Employees must not share proprietary information with outside vendors without written approval.</en>
+          <zh>未经书面批准，员工不得与外部供应商分享专有信息。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">09</span>
+        <span class="word">renegotiate</span>
+        <span class="ipa">/ˌriːnɪˈɡoʊʃieɪt/</span>
+        <span class="pos">v.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">重新谈判；对已达成的合同、价格或条款再次协商，以期修改</div>
+        <div class="label">词根</div><div>re-（再次）+ negotiate（谈判）→ 再次谈判</div>
+        <div class="label">词源</div><div>由前缀 re-（再次）加 negotiate 构成；negotiate 来自拉丁语 negotiari（做生意），源出 negotium（事务），由 nec（不）+ otium（闲暇）构成</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同高频：renegotiate a contract（重新谈判合同）；renegotiate the terms（重新协商条款）；renegotiate the price（重新议价）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">renegotiate a contract（重新谈判合同）</span><span class="chip">renegotiate the terms（重新协商条款）</span><span class="chip">renegotiate the price（重新议价）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ef88fd8ca7b8d04a.mp3">Both companies agreed to renegotiate the supply contract after raw material costs rose sharply.</en>
+          <zh>原材料成本大幅上涨后，两家公司同意重新谈判供应合同。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">10</span>
+        <span class="word">bargaining</span>
+        <span class="ipa">/ˈbɑːrɡənɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">讨价还价、谈判；买卖双方或劳资双方就价格、工资或条件进行协商</div>
+        <div class="label">词根</div><div>bargain（交易、议价）+ -ing（名词后缀）→ 议价的过程</div>
+        <div class="label">词源</div><div>bargain 来自古法语 bargaignier（讨价还价、交易）；bargaining 指协商价格或条件的过程</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">劳资与采购高频：collective bargaining（集体谈判）；bargaining power（议价能力）；a bargaining session（议价会议）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">collective bargaining（集体谈判）</span><span class="chip">bargaining power（议价能力）</span><span class="chip">a bargaining session（议价会议）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/19852e6c8318a129.mp3">The union entered collective bargaining with management to discuss wages and working hours.</en>
+          <zh>工会与管理层进入集体谈判，讨论工资和工作时间。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="word">stockholder</span>
+        <span class="ipa">/ˈstɑːkhoʊldər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">股东；持有公司股份的个人或机构，与 shareholder 同义</div>
+        <div class="label">词根</div><div>stock（股份）+ holder（持有者）→ 持有股份的人</div>
+        <div class="label">词源</div><div>由 stock（本金、股份）与 holder（持有人）复合而成；stock 源自古英语 stocc（树干、桩），后指资本份额</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务与公司治理高频：a stockholder meeting（股东大会）；a major stockholder（大股东）；stockholder equity（股东权益）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a stockholder meeting（股东大会）</span><span class="chip">a major stockholder（大股东）</span><span class="chip">stockholder equity（股东权益）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e0f70d7e0b472cd5.mp3">The board will present the annual results to stockholders at the meeting next month.</en>
+          <zh>董事会将在下个月的会议上向股东报告年度业绩。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="word">infringement</span>
+        <span class="ipa">/ɪnˈfrɪndʒmənt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">侵权、侵犯；未经授权使用他人的专利、商标、版权或违反协议的行为</div>
+        <div class="label">词根</div><div>infringe（侵犯）+ -ment（名词后缀）→ 侵犯的行为</div>
+        <div class="label">词源</div><div>由 infringe 加名词后缀 -ment 构成；infringe 来自拉丁语 infringere（折断、违反），由 in-（进入）+ frangere（打碎）构成</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">合同与知识产权高频：copyright infringement（版权侵权）；trademark infringement（商标侵权）；patent infringement（专利侵权）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">copyright infringement（版权侵权）</span><span class="chip">trademark infringement（商标侵权）</span><span class="chip">patent infringement（专利侵权）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ca631c7a8fbcbedc.mp3">The legal team filed a complaint after discovering a trademark infringement on a competitor&#x27;s website.</en>
+          <zh>法务团队在竞争对手的网站上发现商标侵权后提起了投诉。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="word">reconciliation</span>
+        <span class="ipa">/ˌrekənsɪliˈeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">对账、核对；将账目、报表或记录相互比对，找出并解释差异；也指和解</div>
+        <div class="label">词根</div><div>re-（再次）+ concil（联合）+ -ation（名词后缀）→ 使双方重新一致</div>
+        <div class="label">词源</div><div>来自拉丁语 reconciliatio（和解），源出 reconciliare（使和好），由 re-（再次）+ conciliare（联合、赢得）构成；会计上指使两套账目重新一致</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务高频：bank reconciliation（银行对账）；account reconciliation（账户核对）；monthly reconciliation（月度对账）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">bank reconciliation（银行对账）</span><span class="chip">account reconciliation（账户核对）</span><span class="chip">monthly reconciliation（月度对账）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e7e4898a727b3d24.mp3">The accountant completed the monthly reconciliation and explained the small difference between the two ledgers.</en>
+          <zh>会计完成了月度对账，并解释了两套账簿之间的微小差异。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">14</span>
+        <span class="word">variance</span>
+        <span class="ipa">/ˈveriəns/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">差异、偏差；实际结果与预算、计划或标准之间的差额</div>
+        <div class="label">词根</div><div>vary（变化）+ -ance（名词后缀）→ 变化产生的差异</div>
+        <div class="label">词源</div><div>来自古法语 variance，源出拉丁语 variantia，由 variare（变化）构成；财务上指预算与实际之间的差异</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务与预算高频：budget variance（预算差异）；cost variance（成本差异）；variance analysis（差异分析）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">budget variance（预算差异）</span><span class="chip">cost variance（成本差异）</span><span class="chip">variance analysis（差异分析）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/1c478af97ad01aa3.mp3">The finance team reviewed the budget variance and found that travel costs were higher than planned.</en>
+          <zh>财务团队审查了预算差异，发现差旅费用高于计划。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="word">fluctuation</span>
+        <span class="ipa">/ˌflʌktʃuˈeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">波动、起伏；价格、汇率、销量或需求在一段时间内上下变动</div>
+        <div class="label">词根</div><div>fluct（流动）+ -uation（名词后缀）→ 像波浪一样起伏</div>
+        <div class="label">词源</div><div>来自拉丁语 fluctuatio（波动），源出 fluctuare（起伏、波动），与 fluctus（波浪）同源，根为 fluere（流动）</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务与市场高频：price fluctuation（价格波动）；currency fluctuation（汇率波动）；market fluctuation（市场波动）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">price fluctuation（价格波动）</span><span class="chip">currency fluctuation（汇率波动）</span><span class="chip">market fluctuation（市场波动）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/0b557c0abf5d3dac.mp3">The purchasing department monitors currency fluctuation closely before placing large overseas orders.</en>
+          <zh>采购部门在下达大额海外订单前会密切关注汇率波动。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">16</span>
+        <span class="word">volatility</span>
+        <span class="ipa">/ˌvɑːləˈtɪləti/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">波动性、不稳定性；价格、市场或形势在短时间内大幅变化的程度</div>
+        <div class="label">词根</div><div>volat（飞）+ -ility（名词后缀）→ 变化不定、难以稳定</div>
+        <div class="label">词源</div><div>来自拉丁语 volatilis（能飞的），源出 volare（飞）；后引申为容易变化、不稳定，金融中指波动程度</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">财务与市场高频：market volatility（市场波动性）；price volatility（价格波动性）；high volatility（高波动）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">market volatility（市场波动性）</span><span class="chip">price volatility（价格波动性）</span><span class="chip">high volatility（高波动）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/3e520a35be051531.mp3">Investors remained cautious because of continued volatility in commodity prices.</en>
+          <zh>由于大宗商品价格持续波动，投资者仍然保持谨慎。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">17</span>
+        <span class="word">workflow</span>
+        <span class="ipa">/ˈwɜːrkfloʊ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">工作流程；一项工作从开始到完成所经过的步骤、顺序和责任分工</div>
+        <div class="label">词根</div><div>work（工作）+ flow（流动）→ 工作流动的路径</div>
+        <div class="label">词源</div><div>由 work 与 flow 复合而成的现代英语词，20 世纪起用于描述办公室和工厂中工作的流转顺序</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公与流程高频：streamline the workflow（简化工作流程）；workflow management（流程管理）；an approval workflow（审批流程）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">streamline the workflow（简化工作流程）</span><span class="chip">workflow management（流程管理）</span><span class="chip">an approval workflow（审批流程）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/eaa50ba21d93c6e1.mp3">The new software is designed to streamline the workflow between the sales and finance teams.</en>
+          <zh>这款新软件旨在简化销售团队与财务团队之间的工作流程。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">18</span>
+        <span class="word">presenter</span>
+        <span class="ipa">/prɪˈzentər/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">报告人、演示者；在会议、培训或发布会上发言并展示内容的人</div>
+        <div class="label">词根</div><div>present（展示）+ -er（表示人）→ 进行展示的人</div>
+        <div class="label">词源</div><div>由 present（提出、展示）加表示人的后缀 -er 构成；present 来自拉丁语 praesentare（呈现），由 prae-（在前）+ esse（存在）的相关形式构成</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">会议高频：the keynote presenter（主题演讲人）；a guest presenter（特邀报告人）；introduce the presenter（介绍报告人）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">the keynote presenter（主题演讲人）</span><span class="chip">a guest presenter（特邀报告人）</span><span class="chip">introduce the presenter（介绍报告人）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/ceb46f1b785b1244.mp3">The presenter asked the audience to hold their questions until the end of the demonstration.</en>
+          <zh>报告人请听众把问题留到演示结束之后再提。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">19</span>
+        <span class="word">bulletin</span>
+        <span class="ipa">/ˈbʊlətɪn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">公告、简报；向员工、客户或公众发布的简短正式通知</div>
+        <div class="label">词根</div><div>无（整体借入，不宜拆分）</div>
+        <div class="label">词源</div><div>来自法语 bulletin，源出意大利语 bullettino（简短的官方文件），是 bulla（印章、文书）的指小形式；后指简短公告或新闻简报</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公与通知高频：a staff bulletin（员工公告）；a bulletin board（公告栏）；issue a bulletin（发布公告）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a staff bulletin（员工公告）</span><span class="chip">a bulletin board（公告栏）</span><span class="chip">issue a bulletin（发布公告）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/4053c6cb5b5c32e3.mp3">The facilities team posted a bulletin about the elevator maintenance scheduled for this weekend.</en>
+          <zh>后勤团队张贴了一则关于本周末电梯维护的公告。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">20</span>
+        <span class="word">dashboard</span>
+        <span class="ipa">/ˈdæʃbɔːrd/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">仪表盘、数据看板；集中展示关键指标、进度或业绩的可视化界面</div>
+        <div class="label">词根</div><div>dash（挡泥板）+ board（板）→ 原指车前挡板，后指集中显示信息的面板</div>
+        <div class="label">词源</div><div>原指马车上防止泥水溅到驾驶者身上的挡板，后指汽车仪表板；现代商务中指汇总关键数据的可视化面板</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公与数据分析高频：a sales dashboard（销售看板）；a performance dashboard（绩效仪表盘）；update the dashboard（更新数据看板）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a sales dashboard（销售看板）</span><span class="chip">a performance dashboard（绩效仪表盘）</span><span class="chip">update the dashboard（更新数据看板）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/b7e7e87c513b2ab1.mp3">The manager checks the sales dashboard each morning to see which regions met their targets.</en>
+          <zh>经理每天早上查看销售看板，了解哪些地区完成了目标。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">21</span>
+        <span class="word">metric</span>
+        <span class="ipa">/ˈmetrɪk/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">指标、衡量标准；用来衡量业绩、效率或质量的量化标准</div>
+        <div class="label">词根</div><div>metr（测量）+ -ic（后缀）→ 用于测量的标准</div>
+        <div class="label">词源</div><div>来自希腊语 metron（测量、尺度），经拉丁语 metricus 进入英语；商务中指可量化的考核指标</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">绩效与营销高频：a key metric（关键指标）；a performance metric（绩效指标）；track a metric（跟踪指标）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a key metric（关键指标）</span><span class="chip">a performance metric（绩效指标）</span><span class="chip">track a metric（跟踪指标）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/a98d4ec6be185d84.mp3">Customer satisfaction is a key metric that the service team reports to senior management every week.</en>
+          <zh>客户满意度是服务团队每周向高层汇报的一项关键指标。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">22</span>
+        <span class="word">declaration</span>
+        <span class="ipa">/ˌdekləˈreɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">申报、声明；向海关、税务或有关部门正式申报的文件或陈述</div>
+        <div class="label">词根</div><div>de-（完全）+ clar（清楚）+ -ation（名词后缀）→ 公开说清楚</div>
+        <div class="label">词源</div><div>来自拉丁语 declaratio（宣布），源出 declarare（表明、宣布），由 de-（加强）+ clarus（清楚的）构成</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">旅行与海关高频：a customs declaration（海关申报单）；a tax declaration（纳税申报）；fill out a declaration（填写申报单）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a customs declaration（海关申报单）</span><span class="chip">a tax declaration（纳税申报）</span><span class="chip">fill out a declaration（填写申报单）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/d65e50fa9d0a434f.mp3">Passengers must complete a customs declaration before leaving the arrivals area.</en>
+          <zh>乘客在离开到达区之前必须填写海关申报单。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">23</span>
+        <span class="word">complimentary</span>
+        <span class="ipa">/ˌkɑːmplɪˈmentəri/</span>
+        <span class="pos">adj.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">免费赠送的；酒店、航空或活动方免费提供的服务或物品；也指赞美的</div>
+        <div class="label">词根</div><div>compliment（赞美、赠礼）+ -ary（形容词后缀）→ 作为礼遇赠送的</div>
+        <div class="label">词源</div><div>由 compliment 加 -ary 构成；compliment 来自意大利语 complimento，源出拉丁语 complementum（补足），后指礼节性的赞美或赠送</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">酒店与差旅高频：complimentary breakfast（免费早餐）；a complimentary shuttle（免费班车）；注意与 complementary（互补的）区分</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">complimentary breakfast（免费早餐）</span><span class="chip">a complimentary shuttle（免费班车）</span><span class="chip">complimentary tickets（赠票）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/32c71b338e7788dd.mp3">Guests staying more than two nights receive complimentary breakfast and airport shuttle service.</en>
+          <zh>入住超过两晚的客人可享受免费早餐和机场班车服务。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">24</span>
+        <span class="word">commuting</span>
+        <span class="ipa">/kəˈmjuːtɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">通勤；每天往返于住所与工作地点之间的出行</div>
+        <div class="label">词根</div><div>com-（完全）+ mut（交换）+ -ing（名词后缀）→ 定期往返</div>
+        <div class="label">词源</div><div>commute 来自拉丁语 commutare（交换、改变），由 com-（完全）+ mutare（改变）构成；原指以定期票替代单次购票，后指定期往返上下班</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">办公与出行高频：daily commuting（日常通勤）；commuting time（通勤时间）；a commuting allowance（通勤补贴）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">daily commuting（日常通勤）</span><span class="chip">commuting time（通勤时间）</span><span class="chip">a commuting allowance（通勤补贴）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/8919b0bf58893450.mp3">The company introduced flexible hours to reduce commuting time during the morning rush.</en>
+          <zh>公司实行弹性工作时间，以减少早高峰的通勤时间。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">25</span>
+        <span class="word">demographic</span>
+        <span class="ipa">/ˌdeməˈɡræfɪk/</span>
+        <span class="pos">n./adj.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">人口统计特征；按年龄、收入、地区等划分的消费群体特征，常用复数 demographics；作形容词时指人口统计的</div>
+        <div class="label">词根</div><div>demo（人民）+ graph（书写、记录）+ -ic（后缀）→ 记录人口的</div>
+        <div class="label">词源</div><div>来自希腊语 dēmos（人民）+ graphein（书写）；demography 指人口统计学，demographic 指人口特征或与之相关的</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">营销高频：the target demographic（目标人群）；demographic data（人口统计数据）；key demographics（主要人群特征）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">the target demographic（目标人群）</span><span class="chip">demographic data（人口统计数据）</span><span class="chip">key demographics（主要人群特征）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/9014ed00f5f725db.mp3">The marketing team adjusted the campaign after reviewing demographic data from the latest customer survey.</en>
+          <zh>营销团队在查看最新客户调查的人口统计数据后调整了宣传活动。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">26</span>
+        <span class="word">segment</span>
+        <span class="ipa">/ˈseɡmənt/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">细分市场、部分；按共同特征划分出的一部分客户或市场</div>
+        <div class="label">词根</div><div>seg（切割）+ -ment（名词后缀）→ 切分出来的部分</div>
+        <div class="label">词源</div><div>来自拉丁语 segmentum（切下的部分），源出 secare（切割）；营销中指被划分出来的市场或客户群体</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">营销高频：a market segment（细分市场）；a customer segment（客户群）；the target segment（目标细分市场）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a market segment（细分市场）</span><span class="chip">a customer segment（客户群）</span><span class="chip">the target segment（目标细分市场）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/94d3a3d0fcfe7565.mp3">The new product is aimed at a younger market segment that prefers online shopping.</en>
+          <zh>这款新产品面向更年轻、更偏好网上购物的细分市场。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">27</span>
+        <span class="word">penetration</span>
+        <span class="ipa">/ˌpenəˈtreɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">渗透；产品或品牌进入并占据某一市场的程度</div>
+        <div class="label">词根</div><div>penetr（进入）+ -ation（名词后缀）→ 进入的程度</div>
+        <div class="label">词源</div><div>来自拉丁语 penetratio，源出 penetrare（进入、穿透），与 penitus（内部地）有关；营销中指市场渗透</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">营销高频：market penetration（市场渗透）；a penetration rate（渗透率）；penetration pricing（渗透定价）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">market penetration（市场渗透）</span><span class="chip">a penetration rate（渗透率）</span><span class="chip">penetration pricing（渗透定价）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/cbc9e32ea39f1ed4.mp3">The company lowered its launch price to increase market penetration in the first six months.</en>
+          <zh>公司降低了上市价格，以提高前六个月的市场渗透率。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">28</span>
+        <span class="word">partnership</span>
+        <span class="ipa">/ˈpɑːrtnərʃɪp/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">合伙、合作关系；两方或多方为共同商业目标而建立的合作；也指合伙企业</div>
+        <div class="label">词根</div><div>partner（伙伴）+ -ship（表示关系或状态）→ 伙伴关系</div>
+        <div class="label">词源</div><div>partner 来自古法语 parçonier（共有者），源出拉丁语 partitio（分割）；-ship 为古英语后缀，表示状态或关系</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">商务合作高频：a business partnership（商业合作）；a strategic partnership（战略合作）；enter into a partnership（建立合作关系）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">a business partnership（商业合作）</span><span class="chip">a strategic partnership（战略合作）</span><span class="chip">enter into a partnership（建立合作关系）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/77e769ddba430ee1.mp3">The two firms formed a strategic partnership to develop software for small businesses.</en>
+          <zh>两家公司建立了战略合作关系，共同为小企业开发软件。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">29</span>
+        <span class="word">purchasing</span>
+        <span class="ipa">/ˈpɜːrtʃəsɪŋ/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">采购；为企业购买原材料、设备、商品或服务的活动或部门</div>
+        <div class="label">词根</div><div>purchase（购买）+ -ing（名词后缀）→ 购买的行为</div>
+        <div class="label">词源</div><div>purchase 来自古法语 porchacier（追求、获得），后指通过交易获得；purchasing 指组织的采购活动</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">采购与供应链高频：the purchasing department（采购部）；a purchasing manager（采购经理）；purchasing costs（采购成本）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">the purchasing department（采购部）</span><span class="chip">a purchasing manager（采购经理）</span><span class="chip">purchasing costs（采购成本）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/e02c90615fb78f11.mp3">All equipment requests must be approved by the purchasing department before an order is placed.</en>
+          <zh>所有设备申请必须经采购部批准后才能下单。</zh>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="head">
+        <span class="num">30</span>
+        <span class="word">specification</span>
+        <span class="ipa">/ˌspesɪfɪˈkeɪʃn/</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="grid">
+        <div class="label">词义</div><div class="meaning">规格、技术说明；对产品、工程或服务的技术要求所作的详细说明，常用复数 specifications</div>
+        <div class="label">词根</div><div>speci（种类）+ fic（做）+ -ation（名词后缀）→ 把具体要求写明</div>
+        <div class="label">词源</div><div>来自中世纪拉丁语 specificatio，源出 specificare（详细说明），由 species（种类、外观）+ facere（做）构成</div>
+        <div class="label kaodian-label">考点</div><div class="kaodian">采购与合同高频：technical specifications（技术规格）；meet specifications（符合规格）；product specifications（产品规格）</div>
+        <div class="label">搭配</div>
+        <div class="collos">
+          <span class="chip">technical specifications（技术规格）</span><span class="chip">meet specifications（符合规格）</span><span class="chip">product specifications（产品规格）</span>
+        </div>
+        <div class="label">例句</div>
+        <div class="ex">
+          <en data-audio="ex/c472df23dbc2ca84.mp3">The delivered parts must meet the technical specifications listed in the purchase agreement.</en>
+          <zh>交付的零件必须符合采购协议中列出的技术规格。</zh>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    托业商务高频 · 每日 30 词 · Quiet Paper · 风
+  </footer>
+</div>
+<script src="../assets/speak.js" defer></script>
+</body>
+</html>
